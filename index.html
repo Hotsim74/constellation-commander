@@ -86,6 +86,10 @@ details.panel summary{cursor:pointer;list-style:none}details.panel summary::-web
 .cell.fog::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 3px,transparent 3px 7px)}
 .cell.lit{box-shadow:inset 0 0 0 2px var(--ok)}
 .cell.sel{box-shadow:inset 0 0 0 3px var(--you)}
+.board .cell.ssel{z-index:7}
+.board .cell.ssel::after{content:'';position:absolute;inset:-4px;z-index:6;pointer-events:none;border:4px solid #ff3b40;border-radius:8px;box-shadow:0 0 0 2px #fff,0 0 12px 3px rgba(255,59,64,.9);animation:sselp .8s ease-in-out infinite alternate}
+@keyframes sselp{from{opacity:.7}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.board .cell.ssel::after{animation:none}}
 /* v1.98: the squares a touched ship can reach light up whole (was a small amber dot): a bright edge, a glow inside, a warm wash.
    Red (take) and green (stack) glow the same way. A square in the fog gets a dim dashed edge. */
 .cell.mv{box-shadow:inset 0 0 0 2px rgba(255,196,92,.95),inset 0 0 13px 3px rgba(232,166,59,.7);background-image:linear-gradient(rgba(232,166,59,.26),rgba(232,166,59,.26));animation:mvglow 1.1s ease-in-out infinite alternate}
@@ -201,7 +205,15 @@ details.panel summary{cursor:pointer;list-style:none}details.panel summary::-web
 @keyframes jpulse{from{opacity:.6}to{opacity:1}}
 .jfield::after{content:attr(data-t);position:absolute;left:50%;top:0;transform:translate(-50%,-55%);min-width:11%;padding:0 3%;border-radius:9px;background:#0e131a;border:1px solid #ffb84a;color:#ffd27a;font:700 clamp(8px,2.4vw,12px)/1.5 var(--mono);text-align:center;font-style:normal}
 .jfield.s2::after{border-color:#00e5ff;color:#9df3ff}
-@media (prefers-reduced-motion:reduce){.jfield{animation:none}}
+.jfield.jghost{z-index:5;border:3px dotted #fff3d6;background:rgba(255,226,168,.10);animation:jghost .7s ease-in-out infinite alternate}
+.jfield.jghost::after{content:none}
+@keyframes jghost{from{opacity:.55}to{opacity:1}}
+.board.fielding{touch-action:none}
+.hintbox{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;z-index:4;pointer-events:none;border:4px dotted #7dffb0;border-radius:10px;background:rgba(62,194,122,.14);box-shadow:0 0 0 2px rgba(6,9,13,.75),0 0 10px rgba(125,255,176,.55);animation:jghost .9s ease-in-out infinite alternate}
+.hintbox.hz{width:calc(200% + 1px)}.hintbox.vt{height:calc(200% + 1px)}
+.legend .hintbox,.bark .hintbox,.ghost.fly .hintbox{display:none}
+@media (prefers-reduced-motion:reduce){.hintbox{animation:none}}
+@media (prefers-reduced-motion:reduce){.jfield,.jfield.jghost{animation:none}}
 .legend .jfield,.bark .jfield,.ghost.fly .jfield{display:none}
 .board .dr.jam{filter:saturate(.35) brightness(.8)}
 .dr.on0{filter:drop-shadow(0 0 3px rgba(229,72,77,1)) drop-shadow(0 0 9px rgba(229,72,77,.85))}.dr.on1{filter:drop-shadow(0 0 3px rgba(240,165,43,1)) drop-shadow(0 0 9px rgba(240,165,43,.85))}.dr.on2{filter:drop-shadow(0 0 3px rgba(62,194,122,1)) drop-shadow(0 0 9px rgba(62,194,122,.85))}.dr.on3{filter:drop-shadow(0 0 3px rgba(63,143,240,1)) drop-shadow(0 0 9px rgba(63,143,240,.85))}.dr.on4{filter:drop-shadow(0 0 3px rgba(176,108,232,1)) drop-shadow(0 0 9px rgba(176,108,232,.85))}
@@ -1300,6 +1312,7 @@ const FR={
 ". Tap a marked square to move, red to take, green to stack.": ". Touchez une case marquée pour déplacer, rouge pour prendre, verte pour empiler.",
 "An asteroid. A missile clears it.": "Un astéroïde. Un missile le dégage.",
 "Now tap a star next to it to swap.": "Touchez maintenant une étoile voisine pour échanger.",
+"Now tap a star next to it to swap. Tap the star in the red box again to let go.": "Touchez maintenant une étoile voisine pour échanger. Touchez de nouveau l'étoile dans le cadre rouge pour la lâcher.",
 "slides the diagonals": "glisse en diagonale",
 "no free rides": "pas de pas gratuits",
 "rides {0}": "suit les étoiles de couleur {0}",
@@ -1527,6 +1540,7 @@ const FR={
 ", a bomb missile loaded": ", un missile-bombe chargé",
 "{0}'s bomb missile": "Le missile-bombe de {0}",
 "Stuck? The two green stars make a line.": "Bloqué ? Les deux étoiles vertes font une ligne.",
+"Stuck? Swap the two stars inside the dotted line.": "Bloqué ? Échangez les deux étoiles dans le cadre en pointillé.",
 "You win": "Vous gagnez",
 "The bot wins": "Le bot gagne",
 "Game over.": "Partie terminée.",
@@ -2592,6 +2606,7 @@ const ES={
 "An asteroid. A missile clears it.": "Un asteroide. Un misil lo despeja.",
 "That star is on the bot's land. You can only swap stars on open land or your own.": "Esa estrella está en terreno del bot. Solo puedes intercambiar estrellas en terreno libre o tuyo.",
 "Now tap a star next to it to swap.": "Ahora toca una estrella contigua para intercambiar.",
+"Now tap a star next to it to swap. Tap the star in the red box again to let go.": "Ahora toca una estrella contigua para intercambiar. Toca otra vez la estrella del recuadro rojo para soltarla.",
 "slides the diagonals": "se desliza por las diagonales",
 "no free rides": "sin viajes libres",
 "rides {0}": "viaja por {0}",
@@ -2679,6 +2694,7 @@ const ES={
 "The game": "La partida",
 "Why?": "¿Por qué?",
 "Stuck? The two green stars make a line.": "¿Atascado? Las dos estrellas verdes forman una línea.",
+"Stuck? Swap the two stars inside the dotted line.": "¿Atascado? Intercambia las dos estrellas dentro de la línea de puntos.",
 "You ran out of move time. Turn passes.": "Se te acabó el tiempo del movimiento. Pasa el turno.",
 "Reloading…": "Recargando…",
 "Game copied as text.": "Partida copiada como texto.",
@@ -3697,8 +3713,8 @@ const ES={
 // ================= Constellation Commander, one board =================
 // Rules: see rules.html (second draft, 2026-09-27). One 11x11 board, stars born at the seam row,
 // fog of war, drones born where the shape was made, free rides on their own star color.
-const VERSION='1.145.0';
-const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
+const VERSION='1.146.0';
+const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
 let simQuiet=false; // true while the bot tries a move on a copy of the board: no sounds, no boss lines, no ratings
 const N=11,KINDS=5,ROCK=9,SEAM=5,YOU=1,BOT=2,MAXP=3,MAXD=9,RANGE=5,WIN_DEFAULT=69,HUNTER_STEPS=2,FUSE=3;
 const KNAME=LANG==='fr'?KNAME_FR:LANG==='es'?KNAME_ES:['red','gold','green','blue','violet'];
@@ -4691,13 +4707,19 @@ function onCell(r,c){
     if(T.has(k)){const tt=T.get(k);
       if(tt==='merge'){if(wasPending&&wasPending.d===sd&&wasPending.r===r&&wasPending.c===c){humanMove(sd,r,c);return;} /* a second tap on the green square confirms */const o=droneAt(r,c);pending={d:sd,r,c};mode='confirm';setStatus(stackAsk(sd,o));renderBoard();renderActions();return;}
       humanMove(sd,r,c);return;}}
-  if(d&&d.side===YOU){sel={id:d.id};mode=null;aimList=[];sfx('tap');showTip(d);setStatus(describe(d)+t('. Tap a marked square to move, red to take, green to stack.'));renderBoard();renderActions();return;}
-  if(d){sel=null;peek=(peek&&peek.id===d.id)?null:{id:d.id};showTip(d);setStatus(peek?t`That is ${own(BOT,d.kind)}. Blue dots: where it can go. Red: what it can take.`:t`That is ${own(BOT,d.kind)}.`);renderBoard();renderActions();return;}
+  /* v1.146.0 (user: "click a star and a red box shows around the star you clicked then you can move any star you want and if you don't want
+     to move a star you just click the red box star and the drones show back up"). While a star is in the red box every tap is a star tap,
+     on a drone's square too: the star beside it swaps, any other star takes the red box, and the red-box star itself lets go. Before, a tap
+     on your own drone took the drone, so the star under it could not be swapped by tapping. */
+  const starUp=!!(sel&&sel.star);
+  if(starUp&&sel.star[0]===r&&sel.star[1]===c){sel=null;sfx('tap');setStatus(t('Swap two stars side by side, or tap one of your drones.'));renderBoard();renderActions();return;}
+  if(d&&d.side===YOU&&!starUp){sel={id:d.id};mode=null;aimList=[];sfx('tap');showTip(d);setStatus(describe(d)+t('. Tap a marked square to move, red to take, green to stack.'));renderBoard();renderActions();return;}
+  if(d&&!starUp){sel=null;peek=(peek&&peek.id===d.id)?null:{id:d.id};showTip(d);setStatus(peek?t`That is ${own(BOT,d.kind)}. Blue dots: where it can go. Red: what it can take.`:t`That is ${own(BOT,d.kind)}.`);renderBoard();renderActions();return;}
   if(S.grid[r][c]===ROCK){sel=null;setStatus(t('An asteroid. A missile clears it.'));renderBoard();renderActions();return;}
   if(isWall(r,c)||isCmd(r,c)){sel=null;renderBoard();renderActions();return;}
   if(S.own[k]===BOT){sel=null;setStatus(t("That star is on the bot's land. You can only swap stars on open land or your own."));renderBoard();renderActions();return;}
   if(sel&&sel.star){const a=sel.star;if(Math.abs(a[0]-r)+Math.abs(a[1]-c)===1){humanSwap(a,[r,c]);return;}}
-  sel={star:[r,c]};sfx('tap');setStatus(t('Now tap a star next to it to swap.'));renderBoard();renderActions();
+  sel={star:[r,c]};sfx('tap');setStatus(t('Now tap a star next to it to swap. Tap the star in the red box again to let go.'));renderBoard();renderActions();
 }
 function describe(d){const rides=d.kind==='S'?t('slides the diagonals'):d.kind==='H'?t('moves up to 3 squares'):d.kind==='X'?t('no free rides'):t('rides {0}',d.colors.map(k=>KNAME[k]).join(t(' and ')));
   const parts=[cap(own(d.side,d.kind))+(d.kind==='S'?(d.sq?t(' (white)'):t(' (red)')):'')+(d.charge?(S.jam?t(', holding a field'):t(', holding a shield')):'')+(jammed(d)?t(', inside an enemy field: 1 square a turn, no missiles'):'')+(d.shield?t(', shielded ({0} turns)',Math.min(SHIELD_TURNS,d.shield)):'')+(d.bombAmmo?t(', a bomb missile loaded'):'')];if(d.power>1)parts.push(t('power {0}',d.power));if(d.kind==='C')parts.push(t('{0} claim{1}',d.claims,d.claims===1?'':'s'));if(d.fuse!=null)parts.push(t('{0} turn{1} to go',d.fuse,d.fuse===1?'':'s'));parts.push(rides);return parts.join(', ');}
@@ -4727,9 +4749,19 @@ function badgesPlain(d){if(d.kind==='S')return `<span class="badge ${d.sq?'w':'r
 var starDrag=false;function seeThru(){$('board').classList.toggle('seethru',!!((sel&&sel.star)||starDrag));}
 /* v1.119.0: a field lies on the board, not on a drone: one dashed square over its 3 x 3, with the turns left in its corner. Drawn into the
    middle square, before the ship holder, which must stay that square's last child. */
-function drawFields(){const b=$('board');if(!b)return;for(const el of [...b.querySelectorAll('.jfield')])el.remove();if(!S||!S.jam||!S.fields)return;
+/* v1.146.0 (user: "it would be nice if your pointer or finger place turned into the dotted lines so you know you pushed the button it just
+   acted like I did nothing when I pushed it"). Pressing Place the field puts a dotted 3 x 3 outline on the board, around the siege at first.
+   It follows the mouse pointer, or a finger held on the board; a click or a tap places the field there, and so does lifting a finger
+   that slid to another square. fieldAt is the square at its middle; null means the siege's own square. */
+let fieldAt=null;
+function fieldGhost(){const b=$('board');if(!b)return;for(const el of [...b.querySelectorAll('.jghost')])el.remove();
+  const sd=S&&mode==='field'&&sel&&sel.id?S.drones.find(x=>x.id===sel.id):null;b.classList.toggle('fielding',!!sd);if(!sd)return;
+  const p=fieldAt||[sd.r,sd.c];const ce=cellEl(p[0],p[1]);if(!ce||!ce.lastChild)return;const el=document.createElement('i');el.className='jfield jghost';ce.insertBefore(el,ce.lastChild);}
+function drawHint(){const b=$('board');if(!b)return;for(const el of [...b.querySelectorAll('.hintbox')])el.remove();if(!hintShow)return;
+  const [a,q]=hintShow;const ce=cellEl(a[0],a[1]);if(!ce||!ce.lastChild)return;const el=document.createElement('i');el.className='hintbox '+(q[0]===a[0]?'hz':'vt');ce.insertBefore(el,ce.lastChild);}
+function drawFields(){const b=$('board');if(!b)return;for(const el of [...b.querySelectorAll('.jfield')])el.remove();fieldGhost();if(!S||!S.jam||!S.fields)return;
   for(const f of S.fields){const ce=cellEl(f.r,f.c);if(!ce||!ce.lastChild)continue;const el=document.createElement('i');el.className='jfield s'+f.side;el.dataset.t=Math.min(FIELD_TURNS,f.t);ce.insertBefore(el,ce.lastChild);}}
-function renderBoard(gone,born,mark,fall){seeThru();drawFields();
+function renderBoard(gone,born,mark,fall){seeThru();drawFields();drawHint();
   if(!S)return;if(S.tut)renderGuide();
   const sd=sel&&sel.id?S.drones.find(x=>x.id===sel.id):null;
   const T=sd&&!mode?targets(sd):null;
@@ -4744,14 +4776,14 @@ function renderBoard(gone,born,mark,fall){seeThru();drawFields();
     if(seen){if(S.own[k])cls+=' own'+S.own[k];if(isWall(r,c))cls+=' wall'+S.wall[k];if(isCmd(r,c))cls+=(S.cmd[1][0]===r&&S.cmd[1][1]===c)?' cmd1':' cmd2';}
     if(!seen)cls+=' fog';
     {const du=droneAt(r,c);if(du&&(du.side===YOU||seen)&&isStar(S.grid[r][c]))cls+=' under u'+S.grid[r][c];} /* v1.96: the star under a drone shows as a square frame in its color */
-    if(sel&&sel.star&&sel.star[0]===r&&sel.star[1]===c)cls+=' sel';
+    if(sel&&sel.star&&sel.star[0]===r&&sel.star[1]===c)cls+=' ssel';
     if(mark&&mark.some(([a,b])=>a===r&&b===c))cls+=' sel';
     if(T&&T.has(k)){const t=T.get(k);cls+=t==='take'?' tk':t==='merge'?' st':t==='dark'?' mv dark':' mv';}
     if(warpT&&warpT.has(k))cls+=' warpto';
     if(PT&&PT.has(k))cls+=PT.get(k)==='take'?' pk tk':' pk';
     if(mode==='aim'&&sd&&seen&&inRange(sd,r,c)&&!(sd.r===r&&sd.c===c)){const o=droneAt(r,c);if((o&&o.side===BOT)||(!o&&v>=0))cls+=aimList.some(t=>t.r===r&&t.c===c)?' aimed':' aim';}
     if(tutL&&tutL.has(k))cls+=' lit hint';
-    if(hintShow&&hintShow.some(([a,b])=>a===r&&b===c))cls+=' lit hint';
+    /* v1.146.0: the hint is one dotted box around both stars, drawn by drawHint; the two squares no longer pulse green */
     el.className=cls;
     gem.className=v===ROCK?'asteroid v'+((r*7+c)%4):isStar(v)?'gem g'+v:'gem';if(!isStar(v)&&v!==ROCK)gem.className='gem';
     if(gone&&gone.has(k))gem.classList.add('gone');
@@ -4797,7 +4829,7 @@ function renderActions(){
   if(mine&&sd){
     if(canShoot(sd)&&mode!=='aim')acts.push('<button data-a="aim" class="'+(sd.bombAmmo?'danger':'')+'">'+(sd.bombAmmo?t('Fire the bomb missile'):t`Fire missile${shotsOf(sd)===2?'s':''} (${ammoOf(sd)} loaded)`)+'</button>');
     if(sd.kind==='G'&&sd.power>=MAXP&&throwCells(sd).length)acts.push('<button data-a="throw" class="danger">'+t('Throw at a drone')+'</button>');
-    if(S.jam&&sd.kind==='X'&&sd.charge)acts.push('<button data-a="field" class="primary">'+t('Place the field')+'</button>');
+    if(S.jam&&sd.kind==='X'&&sd.charge&&mode!=='field')acts.push('<button data-a="field" class="primary">'+t('Place the field')+'</button>');
     if(sd.kind==='X'&&sd.charge&&shieldCells(sd).length)acts.push('<button data-a="shield" class="primary">'+t('Shield a drone')+'</button>');
     if(mode==='aim'&&aimList.length)acts.push('<button data-a="firenow" class="primary">'+t('Fire now')+'</button>');
     if(sd.kind==='C'&&sd.claims>0)acts.push(`<button data-a="claim" class="primary" ${claimGain(sd)?'':'disabled'}>`+t`Claim the 3 × 3 here (${claimGain(sd)} to take)`+'</button>');
@@ -4828,7 +4860,7 @@ $('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   else if(a==='fire'){if(canFire(sd))humanFireSiege(sd);}
   else if(a==='ram'){if(shieldedBy(sd))humanRam(sd);}
   else if(a==='throw'){if(sd.power>=MAXP&&throwCells(sd).length){mode='throw';setStatus(t('Tap the enemy drone beside the guard to throw at it. Both are destroyed.'));renderBoard();renderActions();}}
-  else if(a==='field'){if(S.jam&&sd&&sd.charge){mode='field';setStatus(t('Tap the square for the middle of the field. It covers the 3 × 3 around it for eight turns.'));renderBoard();renderActions();}}
+  else if(a==='field'){if(S.jam&&sd&&sd.charge){mode='field';fieldAt=null;setStatus(t('Tap the square for the middle of the field. It covers the 3 × 3 around it for eight turns.'));renderBoard();renderActions();}}
   else if(a==='shield'){if(sd.charge&&shieldCells(sd).length){mode='shield';setStatus(t('Tap one of your drones beside the siege to shield it for six turns. Not the Command drone.'));renderBoard();renderActions();}}
   else if(a==='ok'){if(mode==='confirm'&&pending){const p=pending;pending=null;mode=null;if(S.drones.includes(p.d)&&droneAt(p.r,p.c))humanMove(p.d,p.r,p.c);else renderAll();}}
 });
@@ -5036,7 +5068,7 @@ let drag=null,dragDrop=0; /* dragDrop: the id of a drone just dropped by hand; m
   const starOk=(r,c)=>inb(r,c)&&isStar(S.grid[r][c])&&!droneAt(r,c)&&vis(YOU,r,c)&&S.own[key(r,c)]!==BOT;
   b.addEventListener('pointerdown',e=>{if(!swipeOn||rockWait||busy||!S||S.over||S.turn!==YOU||netSpec()||drag)return;if(e.pointerType==='mouse'&&e.button!==0)return;
     const cell=e.target.closest('.cell');if(!cell)return;const i=cells.indexOf(cell);if(i<0)return;const [r,c]=rc(i);const d=droneAt(r,c);let kind=null;
-    if(d&&d.side===YOU){if(mode==='aim'||mode==='warp'||mode==='turret'||mode==='shield'||mode==='throw'||mode==='rock'||mode==='field')return;kind='drone';}
+    if(d&&d.side===YOU){if(mode==='aim'||mode==='warp'||mode==='turret'||mode==='shield'||mode==='throw'||mode==='rock'||mode==='field'||(sel&&sel.star))return;kind='drone';}
     else if(!d&&isStar(S.grid[r][c])&&mode!=='rock'&&mode!=='field'&&S.own[key(r,c)]!==BOT&&vis(YOU,r,c))kind='star';else return;
     const [cx,cy]=mid(cell);
     drag={k:i,r,c,x:e.clientX,y:e.clientY,id:e.pointerId,kind,d,on:false,ghost:null,over:-1,w:cell.offsetWidth||40,cx,cy,dir:null,nb:-1,p:0,step:0};starDrag=kind==='star';seeThru();if(e.pointerType==='mouse')e.preventDefault();},{passive:false});
@@ -5078,9 +5110,20 @@ let drag=null,dragDrop=0; /* dragDrop: the id of a drone just dropped by hand; m
     back();setTimeout(()=>{sel=null;mode=null;humanSwap(a,q);},175);}; /* no line, or not this lesson's swap: both slide back, and humanSwap says why */
   b.addEventListener('pointermove',move,{passive:false});window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
   b.addEventListener('dragstart',e=>e.preventDefault());})();
+/* v1.146.0: the dotted outline of a field being placed follows the pointer, or a finger held on the board. */
+(()=>{const b=$('board');let down=-1;
+  const at=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const cell=el&&el.closest&&el.closest('.cell');return cell?cells.indexOf(cell):-1;};
+  const live=()=>mode==='field'&&S&&!S.over&&S.turn===YOU&&!busy&&!netSpec();
+  const show=i=>{if(i<0)return false;const sd=sel&&sel.id?S.drones.find(x=>x.id===sel.id):null;const [r,c]=rc(i);if(!sd||!fieldOk(sd,r,c))return false;
+    if(!fieldAt||fieldAt[0]!==r||fieldAt[1]!==c){fieldAt=[r,c];fieldGhost();}return true;};
+  b.addEventListener('pointerdown',e=>{if(!live())return;down=at(e);show(down);});
+  b.addEventListener('pointermove',e=>{if(!live())return;if(e.pointerType==='mouse'||down>=0)show(at(e));});
+  window.addEventListener('pointerup',e=>{const d0=down;down=-1;if(d0<0||!live()||e.pointerType==='mouse')return;const i=at(e);
+    if(i>=0&&i!==d0&&show(i)){const [r,c]=rc(i);onCell(r,c);}}); /* a finger that slid to another square: the field goes where it lifted. On the same square the tap does it. */
+  window.addEventListener('pointercancel',()=>{down=-1;});})();
 /* v1.98: the squares light the moment the finger lands on your ship, not when it lifts. Only when nothing else is going on
    (no aim, warp, throw, stack question), and never on a square the ship already in hand could stack onto: that tap keeps its meaning. */
-$('board').addEventListener('pointerdown',e=>{if(rockWait||busy||!S||S.over||S.turn!==YOU||netSpec()||mode||Date.now()-swDone<350)return;if(e.pointerType==='mouse'&&e.button!==0)return;
+$('board').addEventListener('pointerdown',e=>{if(rockWait||busy||!S||S.over||S.turn!==YOU||netSpec()||mode||(sel&&sel.star)||Date.now()-swDone<350)return;if(e.pointerType==='mouse'&&e.button!==0)return;
   const cell=e.target.closest('.cell');if(!cell)return;const i=cells.indexOf(cell);if(i<0)return;const [r,c]=rc(i);const d=droneAt(r,c);if(!d||d.side!==YOU)return;
   if(sel&&sel.id===d.id)return;const sd=sel&&sel.id?S.drones.find(x=>x.id===sel.id):null;if(sd&&targets(sd).has(key(r,c)))return;
   sel={id:d.id};aimList=[];pending=null;renderBoard();renderActions();});
@@ -5136,12 +5179,21 @@ setInterval(async()=>{try{if(!S||S.over||S.story||S.tut||S.lesson||online||busy|
    option"). The hint was automatic: bot skill 50 or under, 30 seconds. It is a Settings box now, Swap hint, under New player: ticked, the best
    swap lights up after 1 minute without a move, at any skill; unticked, never. Until the box has been touched it follows the New player
    switch: on while the game still counts you as a new player, off after. (cc_hint: '1' on, '0' off.) */
-const HINT_MS=60000;
+const HINT_MS=60000,HINT_STAY=15000;
 function hintOn(){let v=null;try{v=localStorage.getItem('cc_hint');}catch(_){}if(v!=null)return v==='1';try{return !!storyGate();}catch(_){return false;}}
-let hintAt=0,hintTurn=-1,hintShow=null;
+let hintAt=0,hintTurn=-1,hintShow=null,hintSince=0;
 function armHint(){if(!S)return;const tn=S.turn===YOU?S.turnNo:-1;if(tn!==hintTurn){hintTurn=tn;hintAt=Date.now();hintShow=null;}}
-setInterval(()=>{if(!S||S.over||S.tut||S.lesson||busy||online||S.turn!==YOU||hintShow||!hintOn())return; /* v1.117.0: no "Stuck?" hint in a lesson; it pointed at a swap the lesson does not allow */if(Date.now()-hintAt<HINT_MS)return;
-  const bs=bestSwap();if(!bs){hintAt=Date.now();return;}hintShow=[bs.a,bs.b];sfx('hint');renderBoard();if(!sel&&!mode)setStatus(t('Stuck? The two green stars make a line.'));},1000);
+/* v1.146.0 (user: "when you have best swap on it would be nice if it just made a dotted line around the move and stayed there 15 seconds then
+   moved on to a move just as good or stayed at the spot"). The hint is a dotted line around the two stars. Every 15 seconds it moves on to
+   the next swap of the same worth (shapeValue), in board order, and comes round again; with no other swap as good it stays. The list is
+   read again each time, since a missile may have changed the board. It does not move while the player has something in hand. */
+function hintBest(){const L=validSwaps(YOU);if(!L.length)return [];const v=L.map(s=>shapeValue(s.sh,YOU)),m=Math.max(...v);return L.filter((s,i)=>v[i]===m);}
+setInterval(()=>{if(!S||S.over||S.tut||S.lesson||busy||online||S.turn!==YOU||!hintOn())return; /* v1.117.0: no "Stuck?" hint in a lesson; it pointed at a swap the lesson does not allow */
+  if(hintShow){if(Date.now()-hintSince<HINT_STAY||drag||sel||mode)return;hintSince=Date.now();const L=hintBest();if(!L.length){hintShow=null;renderBoard();return;}
+    const i=L.findIndex(s=>s.a[0]===hintShow[0][0]&&s.a[1]===hintShow[0][1]&&s.b[0]===hintShow[1][0]&&s.b[1]===hintShow[1][1]);if(i>=0&&L.length===1)return;
+    const nx=L[(i+1)%L.length];hintShow=[nx.a,nx.b];renderBoard();return;}
+  if(Date.now()-hintAt<HINT_MS)return;
+  const bs=hintBest()[0];if(!bs){hintAt=Date.now();return;}hintShow=[bs.a,bs.b];hintSince=Date.now();sfx('hint');renderBoard();if(!sel&&!mode)setStatus(t('Stuck? Swap the two stars inside the dotted line.'));},1000);
 
 // ---------- clocks ----------
 setInterval(()=>{if(!S||S.over||!S.timers||busy)return;const tn=S.turn;S.clock[tn]-=250;if(S.clock[tn]<=0){S.clock[tn]=0;if(netGuest()||netSpec())return;gameOver(other(tn),t`${who(tn)} ran out of time.`);save();renderAll();return;}
@@ -6859,7 +6911,7 @@ async function lessonDemoField(){const gid=S.gid,P=FIELD_SIDE.L;const here=()=>S
     await say(0,5400);if(!here())return;
     await say(1,5000);if(!here())return;await humanMove(b,x.r,x.c);if(!here())return;
     sel={id:x.id};mode=null;await say(2,5600);if(!here())return;await lessonPress('field');if(!here())return;
-    mode='field';await say(3,4800);if(!here())return;mode=null;await humanField(x,P.t[0],P.t[1]);sel=null;if(!here())return;
+    mode='field';fieldAt=[P.t[0],P.t[1]];await say(3,4800);if(!here())return;mode=null;await humanField(x,P.t[0],P.t[1]);sel=null;if(!here())return;
     await say(4,5600);if(!here())return;
     await say(5,5200);if(!here())return;
     await say(6,2000);if(!here())return;S.lesson.phase='do';sel=null;mode=null;}
