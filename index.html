@@ -519,6 +519,11 @@ body.lwatch #board,body.lwatch #acts{pointer-events:none}
 #copyBox{z-index:90}
 #copyTx{display:block;width:100%;height:min(46vh,340px);box-sizing:border-box;background:#0a0e14;color:#e8eef6;border:1px solid var(--you);border-radius:4px;padding:8px;font-family:var(--mono);font-size:12px;line-height:1.35;resize:vertical;user-select:text;-webkit-user-select:text}
 .copyRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+/* v1.147.0: the list of saved finished games */
+.recc{max-width:560px!important}#recBox{z-index:90}#recList{max-height:62vh;overflow:auto;margin:8px 0}
+.recRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.recInfo{flex:1 1 210px;min-width:0}.recInfo b{display:block}.recInfo b.w1{color:var(--you)}.recInfo b.w2{color:var(--bot)}.recInfo span{font-size:13px;color:var(--mute)}
+.recBtns{display:flex;gap:8px}.recBtns button{animation:none}
 .copyRow button{flex:1 1 120px;animation:none}
 .ov .disp{font-family:var(--mono);font-size:14px;color:#f1e4c8;margin:0 0 12px}
 .sectors{display:flex;flex-direction:column;gap:6px}
@@ -654,6 +659,7 @@ body.replay{padding-bottom:170px}body.replay .acts,body.replay header button,bod
   <div class="field"><span class="lbl">Handicap</span><label><input type="checkbox" id="inAuto" checked> asteroids from ratings</label></div>
   <div class="field"><span class="lbl">Your asteroids</span><input type="number" id="inRock1" min="0" max="20" value="6"></div>
   <div class="field"><span class="lbl">Bot asteroids</span><input type="number" id="inRock2" min="0" max="20" value="6"></div>
+  <div class="field"><span class="lbl">Thrown asteroids</span><label><select id="inThrow"><option value="0">off</option><option value="5">5 stars</option><option value="6">6 stars</option><option value="7" selected>7 stars</option></select> A shape with at least this many stars that pays nothing pays an asteroid to throw, for you and for the bot. Fewer stars means more throws. Counts from your next new game.</label></div>
   <h3 class="sgrp">Rules</h3>
   <div class="field"><span class="lbl">Hunters</span><label><input type="checkbox" id="inHWreck" checked> reload from wrecks: a hunter is born with 2 missiles and takes one from each wreck it stands on. Untick for the old rule, loading at the Command drone. Counts from your next new game.</label></div>
   <div class="field"><span class="lbl">Siege field</span><label><input type="checkbox" id="inJam" checked> a bomb stacked onto a siege drone lets it place a field: tap the siege, press Place the field, then tap a square. For eight turns, enemy drones in the 3 × 3 around that square move only 1 square a turn and cannot fire. Untick for the old rule, a shield on one drone. Counts from your next new game.</label></div>
@@ -662,10 +668,8 @@ body.replay{padding-bottom:170px}body.replay .acts,body.replay header button,bod
   <div class="field"><span class="lbl">Lines of 3</span><label><input type="checkbox" id="inSwap3" checked> a swap may make a plain line of 3, which clears and builds nothing. Untick and every swap must build a drone; if you have only your Command drone and no such swap, the stars are reshuffled. Counts from your next new game.</label></div>
   <div class="field" hidden><span class="lbl">Salvage</span><label><input type="checkbox" id="inSalvage"> missiles stay in the wreck until a drone stands on it</label></div>
   <h3 class="sgrp">Your games</h3>
-  <div class="field"><span class="lbl">Replay</span><button type="button" id="btnRecWatch">Watch this game</button> <button type="button" id="btnRecCopy">Copy replay</button> <button type="button" id="btnRecPaste">Paste replay</button></div>
+  <div class="field"><span class="lbl">Replay</span><button type="button" id="btnRecWatch">Watch this game</button> <button type="button" id="btnRecList">Saved games</button> <button type="button" id="btnRecCopy">Copy replay</button> <button type="button" id="btnRecPaste">Paste replay</button></div>
   <div class="field"><span class="lbl">Saved game</span><button type="button" id="btnSaveCopy">Copy save</button> <button type="button" id="btnSavePaste">Paste save</button></div>
-  <button type="button" id="btnCopy">Copy as text</button>
-  <button type="button" id="btnCopyLast" hidden>Copy last finished game</button>
   <h3 class="sgrp">Sound and screen</h3>
   <div class="field"><span class="lbl">Music</span><label><input type="checkbox" id="inMusic" checked> follows the game</label></div>
   <div class="field"><span class="lbl">Sound</span><label><input type="checkbox" id="inSound" checked> sound effects and story voices</label></div>
@@ -690,7 +694,7 @@ body.replay{padding-bottom:170px}body.replay .acts,body.replay header button,bod
 <main>
   <div class="boardwrap">
     <div class="landbar" id="landbar"><span class="lbY"><span id="lbN1"></span><b id="lb1"></b></span><span class="lbT" id="lbT"></span><span class="lbB"><b id="lb2"></b><span id="lbN2"></span></span></div>
-    <div class="board" id="board"><div id="telepop" class="telepop" hidden><div class="tp"><b>This game sends play notes</b><p id="teleNew" hidden></p><p>To make the game better, it sends us short anonymous play notes: how long you play, which modes you try (story, free play, two phones, the coached game), which lessons and the film you open and finish, how your games end and how many turns they take, the order you did those in, what you change in Settings, whether an invite link brought you here, and the game version. A random install number tells returning players apart.</p><p>No name, no email, no location, nothing you type. You can turn the notes off any time in Settings, under Share play notes.</p><div class="rb"><button type="button" id="teleYes" class="primary">OK, I accept</button><button type="button" id="teleNo" hidden>No thanks</button></div></div></div><div id="setpop" class="telepop" hidden><div class="tp"><b id="setpopH"></b><p id="setpopP"></p><p id="setpopL" hidden></p><div class="rb"><button type="button" id="setpopGo" class="primary"></button><button type="button" id="setpopNo"></button></div></div></div><div id="rockpop" class="rockpop" hidden><i class="asteroid v1"></i><div class="rk"><b>Asteroid ready<span id="rockN"></span></b><p>Use your Command drone's mass driver and throw an asteroid. Save this mission from becoming a catastrophe.</p><p class="rq">Pick a block of nine squares to fire at.</p><div class="rb"><button type="button" id="rockPick" class="primary">Pick the block</button><button type="button" id="rockLater">Later</button></div></div></div><div id="casino" class="casino" hidden><div class="cz"><b>Lucky Ladder</b><p id="czText"></p><div id="czLadder" class="czLadder" hidden></div><div id="czDice" class="czDice" hidden></div><div id="czStage" class="czStage" hidden></div><p id="czSay" class="czSay"></p><div id="czCards" class="czCards" hidden></div><p id="czHelp" class="czHelp" hidden></p><div id="czBtns" class="rb"></div></div></div><div id="bark" class="bark" hidden><div class="dr s2"></div><div class="bk"><b id="barkWho"></b><span id="barkText"></span></div></div><div id="over"><div class="card"><h2 id="overTitle"></h2><div id="overText"></div><div class="overbtns"><button id="btnAgain" class="primary">New game</button><button id="btnStoryNext" class="primary" hidden>Next sector</button><button id="btnStoryRetry" class="primary" hidden>Retry</button><button id="btnStoryMap" hidden>Story map</button><button id="btnCopyOver" class="primary" style="background:var(--panel2);color:var(--text);border-color:var(--you)">Copy this game</button></div></div></div><div id="netwait"><div class="card"><h2 id="netwaitTitle"></h2><div id="netwaitText"></div><button type="button" id="btnNetCancel" style="margin-top:12px">Leave</button></div></div></div>
+    <div class="board" id="board"><div id="telepop" class="telepop" hidden><div class="tp"><b>This game sends play notes</b><p id="teleNew" hidden></p><p>To make the game better, it sends us short anonymous play notes: how long you play, which modes you try (story, free play, two phones, the coached game), which lessons and the film you open and finish, how your games end and how many turns they take, the order you did those in, what you change in Settings, whether an invite link brought you here, and the game version. A random install number tells returning players apart.</p><p>No name, no email, no location, nothing you type. You can turn the notes off any time in Settings, under Share play notes.</p><div class="rb"><button type="button" id="teleYes" class="primary">OK, I accept</button><button type="button" id="teleNo" hidden>No thanks</button></div></div></div><div id="setpop" class="telepop" hidden><div class="tp"><b id="setpopH"></b><p id="setpopP"></p><p id="setpopL" hidden></p><div class="rb"><button type="button" id="setpopGo" class="primary"></button><button type="button" id="setpopNo"></button></div></div></div><div id="rockpop" class="rockpop" hidden><i class="asteroid v1"></i><div class="rk"><b>Asteroid ready<span id="rockN"></span></b><p>Use your Command drone's mass driver and throw an asteroid. Save this mission from becoming a catastrophe.</p><p class="rq">Pick a block of nine squares to fire at.</p><div class="rb"><button type="button" id="rockPick" class="primary">Pick the block</button><button type="button" id="rockLater">Later</button></div></div></div><div id="casino" class="casino" hidden><div class="cz"><b>Lucky Ladder</b><p id="czText"></p><div id="czLadder" class="czLadder" hidden></div><div id="czDice" class="czDice" hidden></div><div id="czStage" class="czStage" hidden></div><p id="czSay" class="czSay"></p><div id="czCards" class="czCards" hidden></div><p id="czHelp" class="czHelp" hidden></p><div id="czBtns" class="rb"></div></div></div><div id="bark" class="bark" hidden><div class="dr s2"></div><div class="bk"><b id="barkWho"></b><span id="barkText"></span></div></div><div id="over"><div class="card"><h2 id="overTitle"></h2><div id="overText"></div><div class="overbtns"><button id="btnAgain" class="primary">New game</button><button id="btnStoryNext" class="primary" hidden>Next sector</button><button id="btnStoryRetry" class="primary" hidden>Retry</button><button id="btnStoryMap" hidden>Story map</button><button id="btnSaveOver" class="primary" style="background:var(--panel2);color:var(--text);border-color:var(--you)" hidden>Save this game</button></div></div></div><div id="netwait"><div class="card"><h2 id="netwaitTitle"></h2><div id="netwaitText"></div><button type="button" id="btnNetCancel" style="margin-top:12px">Leave</button></div></div></div>
     <div class="legend" id="legend"><b>M</b> command drone · <b>S</b> scout · <b>G</b> guard · <b>R</b> raider · <b>H</b> hunter · <b>W</b> warp · <b>X</b> siege · <b>B</b> bomb</div>
     <div class="tipcard" id="dtip" hidden></div>
     <div class="acthint" id="acthint"></div>
@@ -844,6 +848,12 @@ body.replay{padding-bottom:170px}body.replay .acts,body.replay header button,bod
   <p class="disp">Short lessons. Watch the left side, then do the same on the right.</p>
   <div id="lessonList" class="lessonList"></div>
   <button type="button" id="lessonPickClose" style="margin-top:12px">Close</button>
+</div></div>
+<div id="recBox" class="ov" hidden><div class="card recc">
+  <h2>Saved games</h2>
+  <p class="disp" id="recNone" hidden>No saved games yet. When a game ends, press Save this game.</p>
+  <div id="recList"></div>
+  <div class="copyRow"><button type="button" id="recClose">Close</button></div>
 </div></div>
 <div id="copyBox" class="ov" hidden><div class="card copyc">
   <h2 id="copyHead">Copy this game</h2>
@@ -1134,6 +1144,29 @@ const SAYINGS=[
 'Nobody ever won by staring at the board. Swap something.',
 'If chess was invented today, this is what it would have been.'];
 const FR={
+"Save this game": "Enregistrer cette partie",
+"Saved": "Enregistrée",
+"Saved games": "Parties enregistrées",
+"No saved games yet. When a game ends, press Save this game.": "Aucune partie enregistrée. À la fin d'une partie, appuyez sur Enregistrer cette partie.",
+"You won": "Vous avez gagné",
+"The bot won": "Le bot a gagné",
+"{0} won": "{0} a gagné",
+"Bot skill {0}": "Niveau du bot {0}",
+"Two phones": "Deux téléphones",
+"Watch it": "Regarder",
+"Delete": "Supprimer",
+"Delete for good?": "Supprimer pour de bon ?",
+"That saved game could not be read.": "Cette partie enregistrée n'a pas pu être lue.",
+"Game saved. Watch it from Settings, Saved games.": "Partie enregistrée. Regardez-la depuis Réglages, Parties enregistrées.",
+"Game saved. The oldest saved game was removed to make room.": "Partie enregistrée. La plus ancienne a été retirée pour faire de la place.",
+"Could not save: this browser has no room left.": "Enregistrement impossible : ce navigateur n'a plus de place.",
+"off": "aucun",
+"5 stars": "5 étoiles",
+"6 stars": "6 étoiles",
+"7 stars": "7 étoiles",
+"A shape with at least this many stars that pays nothing pays an asteroid to throw, for you and for the bot. Fewer stars means more throws. Counts from your next new game.": "Une forme d'au moins ce nombre d'étoiles qui ne paie rien paie un astéroïde à lancer, pour vous comme pour le bot. Moins d'étoiles, plus de lancers. Compte à partir de votre prochaine partie.",
+"A big shape that pays nothing, because it was made on the other side, on the other side's land, or at the drone cap, pays an asteroid to throw instead. Big is seven stars or more, unless Settings, Thrown asteroids, says five or six. Throw it before your move; it does not cost the turn.": "Une grande forme qui ne paie rien, parce qu'elle a été faite de l'autre côté, sur le terrain de l'autre camp ou au plafond de drones, paie à la place un astéroïde à lancer. Grande veut dire sept étoiles ou plus, sauf si Réglages, Astéroïdes lancés, dit cinq ou six. Lancez-le avant votre coup ; cela ne coûte pas le tour.",
+"Thrown asteroids": "Astéroïdes lancés",
 "New game. Asteroids {0} to {1}, bot at skill {2}{3}.": "Nouvelle partie. Astéroïdes {0} contre {1}, bot au niveau {2}{3}.",
 "a {0} crossing a {1}": "un {0} croisant un {1}",
 "{0} in a line": "{0} en ligne",
@@ -2429,6 +2462,29 @@ const FR={
 "In this lesson, follow the marked squares.": "Dans cette leçon, suivez les cases marquées."
 };
 const ES={
+"Save this game": "Guardar esta partida",
+"Saved": "Guardada",
+"Saved games": "Partidas guardadas",
+"No saved games yet. When a game ends, press Save this game.": "Aún no hay partidas guardadas. Cuando termine una partida, pulsa Guardar esta partida.",
+"You won": "Ganaste",
+"The bot won": "Ganó el bot",
+"{0} won": "Ganó {0}",
+"Bot skill {0}": "Nivel del bot {0}",
+"Two phones": "Dos teléfonos",
+"Watch it": "Ver",
+"Delete": "Borrar",
+"Delete for good?": "¿Borrar para siempre?",
+"That saved game could not be read.": "No se pudo leer esa partida guardada.",
+"Game saved. Watch it from Settings, Saved games.": "Partida guardada. Mírala desde Ajustes, Partidas guardadas.",
+"Game saved. The oldest saved game was removed to make room.": "Partida guardada. Se quitó la más antigua para hacer sitio.",
+"Could not save: this browser has no room left.": "No se pudo guardar: este navegador no tiene más sitio.",
+"off": "ninguno",
+"5 stars": "5 estrellas",
+"6 stars": "6 estrellas",
+"7 stars": "7 estrellas",
+"A shape with at least this many stars that pays nothing pays an asteroid to throw, for you and for the bot. Fewer stars means more throws. Counts from your next new game.": "Una forma con al menos tantas estrellas que no paga nada paga un asteroide para lanzar, para ti y para el bot. Menos estrellas, más lanzamientos. Cuenta desde tu próxima partida nueva.",
+"A big shape that pays nothing, because it was made on the other side, on the other side's land, or at the drone cap, pays an asteroid to throw instead. Big is seven stars or more, unless Settings, Thrown asteroids, says five or six. Throw it before your move; it does not cost the turn.": "Una forma grande que no paga nada, porque se hizo en el otro lado, en terreno del otro lado o con el tope de drones, paga en su lugar un asteroide para lanzar. Grande es siete estrellas o más, salvo que Ajustes, Asteroides lanzados, diga cinco o seis. Lánzalo antes de tu jugada; no gasta el turno.",
+"Thrown asteroids": "Asteroides lanzados",
 "New game. Asteroids {0} to {1}, bot at skill {2}{3}.": "Nueva partida. Asteroides {0} a {1}, bot a nivel {2}{3}.",
 "{0} salvaged the wreck at {1}: a missile.": "{0} {v:recuperaste|recuperó} los restos en {1}: un misil.",
 "a {0} crossing a {1}": "un {0} cruzando un {1}",
@@ -3713,8 +3769,8 @@ const ES={
 // ================= Constellation Commander, one board =================
 // Rules: see rules.html (second draft, 2026-09-27). One 11x11 board, stars born at the seam row,
 // fog of war, drones born where the shape was made, free rides on their own star color.
-const VERSION='1.146.0';
-const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
+const VERSION='1.147.0';
+const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
 let simQuiet=false; // true while the bot tries a move on a copy of the board: no sounds, no boss lines, no ratings
 const N=11,KINDS=5,ROCK=9,SEAM=5,YOU=1,BOT=2,MAXP=3,MAXD=9,RANGE=5,WIN_DEFAULT=69,HUNTER_STEPS=2,FUSE=3;
 const KNAME=LANG==='fr'?KNAME_FR:LANG==='es'?KNAME_ES:['red','gold','green','blue','violet'];
@@ -3757,7 +3813,7 @@ function freshGrid(){const g=[];for(let r=0;r<N;r++){g.push([]);for(let c=0;c<N;
 function newGame(opts={}){try{if(typeof teleEv==='function')teleEv('game',opts);}catch(_){} /* v1.94: counted once S stands */
   const skill=Math.round(Math.max(0,Math.min(100,+$('inSkill').value||0))/10)*10; // skill moves by tens
   S={ver:VERSION,grid:freshGrid(),own:new Array(N*N).fill(0),wall:{},cmd:{1:[N-1,5],2:[0,5]},drones:[],turn:YOU,missiles:{1:1,2:1},throws:{1:0,2:0},seen:{1:[],2:[]},cleared:{1:0,2:0},drifted:false,salvage:false /* v1.112.0: retired; only a hunter takes a wreck's missile now */,wrecks:{},
-     over:null,hwreck:ruleOn('cc_hwreck2'),wclean:ruleOn('cc_wclean2'),jam:ruleOn('cc_jam2'),calm:ruleOn('cc_calm'),start3:!(opts.tut||opts.lesson||opts.story)&&(()=>{try{return localStorage.getItem('cc_start3')==='1';}catch(_){return false;}})(),no3:!(opts.tut||opts.lesson)&&!ruleOn('cc_swap3'),fields:[],skill,log:[],nextId:1,timers:$('inTimers').checked,clock:{1:20*60000,2:20*60000},moveLeft:0,turnNo:0,auto:opts.auto?1:0,moveCap:(opts.tut||opts.lesson)?0:moveCapPref(),tut:!!opts.tut,tutStep:0,asteroids:{1:0,2:0},rated:false,shape:'',win:Math.max(60,Math.min(100,+$('inWin').value||WIN_DEFAULT)),fog:+$('inFog').value||0};
+     over:null,hwreck:ruleOn('cc_hwreck2'),wclean:ruleOn('cc_wclean2'),jam:ruleOn('cc_jam2'),throwMin:(opts.tut||opts.lesson)?ROCK_MIN:throwPref(),calm:ruleOn('cc_calm'),start3:!(opts.tut||opts.lesson||opts.story)&&(()=>{try{return localStorage.getItem('cc_start3')==='1';}catch(_){return false;}})(),no3:!(opts.tut||opts.lesson)&&!ruleOn('cc_swap3'),fields:[],skill,log:[],nextId:1,timers:$('inTimers').checked,clock:{1:20*60000,2:20*60000},moveLeft:0,turnNo:0,auto:opts.auto?1:0,moveCap:(opts.tut||opts.lesson)?0:moveCapPref(),tut:!!opts.tut,tutStep:0,asteroids:{1:0,2:0},rated:false,shape:'',win:Math.max(60,Math.min(100,+$('inWin').value||WIN_DEFAULT)),fog:+$('inFog').value||0};
   for(const side of [YOU,BOT]){
     const b=backRow(side),f=side===YOU?b-1:b+1,y=side===YOU?f-1:f+1;
     for(const r of [b,f,y])for(let c=S.start3?0:4;c<=(S.start3?N-1:6);c++)S.own[key(r,c)]=side; // v1.26: a block of nine, three by three, at the middle of the back row
@@ -3975,12 +4031,19 @@ function gravity(g,side){
 // asteroid lands on one of its nine squares at random. A lone drone there is destroyed, a stack loses one power, the
 // Command drone and a shielded drone shrug it off; if the square is clear afterwards the asteroid stays.
 const ROCK_MIN=7;
+/* v1.147.0 (user: "I never see throw a asteroid any more ... put a setting in there that let you turn it on and off plus what level you get
+   it"). Since the star count was put right (v1.123.6) and a shape at nine drones stacks (v1.142.0), seven stars that pay nothing had become
+   rare: none in his 140-move game of 2026-11-30. Settings, Thrown asteroids: off, or a shape of 5, 6 or 7 stars (7 is as before and the
+   default). It is read at New game into S.throwMin (0 is off) and is the same for both sides. A game saved before this has no throwMin
+   and plays at 7. Lessons and the coached game stay at 7. Key cc_throw. */
+function throwPref(){let v=7;try{const s=localStorage.getItem('cc_throw');if(s!=null&&s!=='')v=+s;}catch(_){}return [0,5,6,7].includes(v)?v:7;}
+const throwMin=()=>(S&&S.throwMin!=null)?S.throwMin:ROCK_MIN;
 const throwsOf=side=>(S&&S.throws&&S.throws[side])||0;
 /* v1.123.6 (user's game of 2026-11-22: "Bot gets an asteroid to throw: 7 stars cleared and nothing paid" for an L of 4 and 3, which is six stars;
    the bot threw it and it destroyed the user's siege). A shape made of two crossing lines lists the crossing star in both, so its list was one too
    long: the six-star siege shape passed the seven-star rule, and every crossing shape's count in the log was one too many. Stars are counted once now. */
 const rockStars=sp=>new Set((sp&&sp.cells||[]).map(c=>Array.isArray(c)?key(c[0],c[1]):c)).size;
-function grantRock(side,sp){if(!sp||!sp.cells||rockStars(sp)<ROCK_MIN||sp.rockGiven)return;sp.rockGiven=1;S.throws=S.throws||{1:0,2:0};S.throws[side]=(S.throws[side]||0)+1;if(side===YOU)S.rockNew=(S.rockNew||0)+1; /* v1.72: the player hears about it at once */
+function grantRock(side,sp){const need=throwMin();if(!need||!sp||!sp.cells||rockStars(sp)<need||sp.rockGiven)return;sp.rockGiven=1;S.throws=S.throws||{1:0,2:0};S.throws[side]=(S.throws[side]||0)+1;if(side===YOU)S.rockNew=(S.rockNew||0)+1; /* v1.72: the player hears about it at once */
   note(t`${who(side)} {v:get|gets} an asteroid to throw: ${rockStars(sp)} stars cleared and nothing paid.`,{why:'rock_get'});}
 function rockCells(r0,c0){const out=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const r=r0+dr,c=c0+dc;if(inb(r,c)&&!isWall(r,c)&&!isCmd(r,c))out.push([r,c]);}return out;}
 function applyRockThrow(side,r0,c0){const cells=rockCells(r0,c0);if(!cells.length||throwsOf(side)<=0)return null;S.throws[side]--;
@@ -4866,7 +4929,7 @@ $('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 });
 function setStatus(t){const el=$('status');el.textContent=t;el.className='status'+(S&&!S.over?(S.turn===YOU?' you':' bot'):'');}
 function renderAll(){if(!S)return;armHint();renderBoard();renderSide();renderActions();renderRecord();renderGuide();renderExplain();
-  const ov=$('over');if(S.over){ov.classList.add('show');sfxOver(S.over.w===0?'hold':S.over.w===YOU&&!netSpec()?(S.story?'sector-won':'win'):netSpec()?'win':'lose');keepLastGame();$('overTitle').textContent=S.over.w===0?t('A tie'):(S.over.w===YOU&&!netSpec())?t('You win'):(online&&net)?t`${SNAME[S.over.w]} wins`:t('The bot wins');$('overText').textContent=S.over.reason;setStatus(t('Game over.')+' '+S.over.reason);storyOver();}
+  const ov=$('over');if(S.over){ov.classList.add('show');sfxOver(S.over.w===0?'hold':S.over.w===YOU&&!netSpec()?(S.story?'sector-won':'win'):netSpec()?'win':'lose');if(typeof recSaveBtn==='function')recSaveBtn();$('overTitle').textContent=S.over.w===0?t('A tie'):(S.over.w===YOU&&!netSpec())?t('You win'):(online&&net)?t`${SNAME[S.over.w]} wins`:t('The bot wins');$('overText').textContent=S.over.reason;setStatus(t('Game over.')+' '+S.over.reason);storyOver();}
   else{ov.classList.remove('show');if(netSpec())setStatus(t`Watching ${SNAME[1]} against ${SNAME[2]}. ${SNAME[S.turn]}'s turn.`);else if(S.turn===YOU){if(!sel&&!mode&&!(netGuest()&&busy))setStatus((online&&net&&net.opp)?t`Connected to ${SNAME[BOT]}. Your turn.`:t('Your move.'));}else setStatus((online&&net)?t`Connected to ${SNAME[BOT]}. ${SNAME[BOT]}'s turn.`:S.story?t('{0} is thinking…',SNAME[BOT]):t('The bot is thinking…'));}
   netPush();}
 
@@ -4984,7 +5047,7 @@ stack:'Stacking adds power: each power takes one more missile to bring down. The
 claim:'A claim takes the 3 × 3 around the scout. Land counts toward the win, and the other side can no longer swap stars on it. Two claims and the scout is used up.',
 warp:'A warp takes every square around where it lands that the other side does not fully own, and destroys enemy drones standing on those squares. It is used up.',
 ram:'A siege can ram the guard in its way. Both are gone.',
-rock_get:'A shape of seven or more stars that pays nothing, because it was made on the other side, on the other side\'s land, or at the drone cap, pays an asteroid to throw instead. Throw it before your move; it does not cost the turn.',
+rock_get:'A big shape that pays nothing, because it was made on the other side, on the other side\'s land, or at the drone cap, pays an asteroid to throw instead. Big is seven stars or more, unless Settings, Thrown asteroids, says five or six. Throw it before your move; it does not cost the turn.',
 rock:'A thrown asteroid lands on one of the nine squares at random. A lone drone there is destroyed, a stack loses one power, the Command drone and a shielded drone shrug it off. If the square is clear afterwards the asteroid stays.',
 throw:'A guard stacked to power 3 can throw itself at an enemy drone beside it. Both are destroyed, whatever the other one\'s power. Not the Command drone, a siege, a turret or a shielded drone.',
 fire_kill:'A missile takes one power off a drone. At power 1 the drone is destroyed, and destroying a drone earns a missile for your Command drone. Scouts load there by standing beside it; hunters reload from wrecks.',
@@ -5233,7 +5296,7 @@ function gameText(){const rows=[];for(let r=0;r<N;r++){let s='';for(let c=0;c<N;
   const dl=side=>dronesOf(side).map(d=>LETTER[d.kind]+' '+sq(d.r,d.c)+(d.power>1?' p'+d.power:'')+(d.ammo?' m'+d.ammo:'')+(d.kind==='C'?' c'+(d.claims||0):'')+(d.shield?' shielded':'')+(d.fuse!=null?' fuse'+d.fuse:'')).join(', ')||'none';
   let ahead='auto';try{ahead=localStorage.getItem('cc_ahead')||'auto';}catch(_){}
   const mode=S.tut?'coached':S.story?'story '+S.story:(typeof online!=='undefined'&&online)?'friend':'free play';
-  return `CONSTELLATION COMMANDER v${VERSION} ${new Date().toLocaleString()}\n${$('status').textContent}\nLand you ${landOf(YOU)} bot ${landOf(BOT)} need ${S.win} · missiles ${S.missiles[1]}/${S.missiles[2]} · skill ${S.skill} · asteroids ${S.asteroids[1]}/${S.asteroids[2]}${S.timers?' · clocks '+fmt(S.clock[1])+' '+fmt(S.clock[2]):' · relaxed'} · ${mode} · thinks ahead ${S.story?(S.hard||S.ahead?1:0):ahead} · turn ${S.moveCap?Math.min(S.moveCap,Math.floor((S.turnNo||0)/2)+1)+' of '+S.moveCap:(Math.floor((S.turnNo||0)/2)+1)+', no limit'} (move ${S.turnNo||0}) · hunters ${S.hwreck?'reload from wrecks':'load at the Command drone'} · wrecks ${S.wclean?'cleared by any drone':'for hunters only'} · siege field ${S.jam?'on':'off'} · start ${S.start3?'3 rows':'9 squares'} · new stars ${S.calm?'calm':'any color'} · lines of 3 ${S.no3?'off':'on'}\n\nBOARD (row 11 at the top, columns a to k. Letters are drones, UPPER yours, lower the bot's: C command, S scout, G guard, R raider, H hunter, W warp, X siege, B bomb, T turret. + your land, - bot land, = contested. 1 red 2 gold 3 green 4 blue 5 violet: stars on open squares. % asteroid, ? fog, # wall, . empty)\n${rows.join('\n')}\n\nDRONES (p power, m missiles loaded, c claims left)\nYou: ${dl(YOU)}\nBot: ${dl(BOT)}\n\nLOG (newest first)\n${S.log.slice(0,60).join('\n')}`;}
+  return `CONSTELLATION COMMANDER v${VERSION} ${new Date().toLocaleString()}\n${$('status').textContent}\nLand you ${landOf(YOU)} bot ${landOf(BOT)} need ${S.win} · missiles ${S.missiles[1]}/${S.missiles[2]} · skill ${S.skill} · asteroids ${S.asteroids[1]}/${S.asteroids[2]}${S.timers?' · clocks '+fmt(S.clock[1])+' '+fmt(S.clock[2]):' · relaxed'} · ${mode} · thinks ahead ${S.story?(S.hard||S.ahead?1:0):ahead} · turn ${S.moveCap?Math.min(S.moveCap,Math.floor((S.turnNo||0)/2)+1)+' of '+S.moveCap:(Math.floor((S.turnNo||0)/2)+1)+', no limit'} (move ${S.turnNo||0}) · hunters ${S.hwreck?'reload from wrecks':'load at the Command drone'} · wrecks ${S.wclean?'cleared by any drone':'for hunters only'} · siege field ${S.jam?'on':'off'} · thrown asteroids ${throwMin()?throwMin()+' stars':'off'} · start ${S.start3?'3 rows':'9 squares'} · new stars ${S.calm?'calm':'any color'} · lines of 3 ${S.no3?'off':'on'}\n\nBOARD (row 11 at the top, columns a to k. Letters are drones, UPPER yours, lower the bot's: C command, S scout, G guard, R raider, H hunter, W warp, X siege, B bomb, T turret. + your land, - bot land, = contested. 1 red 2 gold 3 green 4 blue 5 violet: stars on open squares. % asteroid, ? fog, # wall, . empty)\n${rows.join('\n')}\n\nDRONES (p power, m missiles loaded, c claims left)\nYou: ${dl(YOU)}\nBot: ${dl(BOT)}\n\nLOG (newest first)\n${S.log.slice(0,60).join('\n')}`;}
 /* v1.101.3: on a computer the clipboard can be refused (the page sits inside a frame, or is not the focused window). The fallback was prompt(), which
    browsers block inside frames and which cuts a many-line text down to one line, so the button looked dead. Now three steps: the clipboard, then the older
    select-and-copy, then a box on the page with the text selected, a Copy button and Save as a file. The button that was pressed says Copied for a moment. */
@@ -5249,11 +5312,7 @@ $('copyBox').addEventListener('click',e=>{if(e.target===$('copyBox'))$('copyBox'
 // copy or share: the phone's share sheet when there is one, else the clipboard, else the box to copy from. A finished game is kept so New game never loses it.
 async function copyText(txt,btn){if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Constellation Commander',text:txt,url:teleInviteUrl()});note(t('Game copied as text.'));renderSide();return;}catch(e){if(e&&e.name==='AbortError')return;}}
   if(await clipPut(txt)){note(t('Game copied as text.'));copiedMark(btn);}else copyBox(txt);renderSide();}
-function keepLastGame(){if(!S||!S.over||netSpec())return;try{localStorage.setItem('cc_lastgame',gameText());}catch(_){}$('btnCopyLast').hidden=false;}
-$('btnCopy').addEventListener('click',()=>copyText(gameText(),$('btnCopy')));
-$('btnCopyOver').addEventListener('click',e=>{e.stopPropagation();copyText(gameText(),$('btnCopyOver'));});
-$('btnCopyLast').addEventListener('click',()=>{let s='';try{s=localStorage.getItem('cc_lastgame')||'';}catch(_){}if(s)copyText(s,$('btnCopyLast'));});
-try{if(localStorage.getItem('cc_lastgame'))$('btnCopyLast').hidden=false;}catch(_){}
+/* v1.147.0 (user: "lets get rid of copy txt because it suck compared to what is in it now"): Copy as text, Copy last finished game and the game-over box's Copy this game are gone. A finished game is saved as a replay now (replay.js). gameText stays for tests. */
 
 // ---------- boot ----------
 $('btnSettings').addEventListener('click',()=>$('setup').classList.toggle('open'));
@@ -5315,7 +5374,7 @@ beginnerApply();
    - with a free game on the board that has no move made yet: the board is laid out again at once with the new settings;
    - otherwise a card comes up: the setting starts with the next game, New game now or Keep playing. It comes up once for each visit to
      Settings, not after every box. New game now does what the New game button does, and says first if the game in progress counts as a loss. */
-const NEWGAME_ONLY=['inWin','inFog','inAuto','inRock1','inRock2','inHWreck','inJam','inWClean','inCalm','inSwap3','inStart3'];let setAsked=false;
+const NEWGAME_ONLY=['inWin','inFog','inAuto','inRock1','inRock2','inThrow','inHWreck','inJam','inWClean','inCalm','inSwap3','inStart3'];let setAsked=false;
 /* v1.140.0 (user: "when I click something in setting a pop up should say push new game for new setting to take affect"): the card comes up
    every time one of these settings is changed (it was once for each visit to Settings), and also when the board was laid out again by
    itself because no move had been made (that used to be said only in the status line). */
@@ -5347,7 +5406,7 @@ showCover();
 /* v1.101.2 (user: set skill 90, a new version loaded, it was back at 10). Bot skill, the land needed, fog and timers lived only in the game in
    progress; a new version drops an unfinished game, so they fell back to the page's defaults. They are kept on their own now, and a story
    sector no longer leaves its own skill in the Settings box. */
-const PREFS=[['inSkill','cc_skill','value'],['inWin','cc_win','value'],['inFog','cc_fog','value'],['inTimers','cc_timers','checked'],['inMoves','cc_moves','value'],['inHWreck','cc_hwreck2','checked'],['inWClean','cc_wclean2','checked'],['inJam','cc_jam2','checked'],['inCalm','cc_calm','checked'],['inStart3','cc_start3','checked'],['inSwap3','cc_swap3','checked'],['inCasino','cc_casino','checked']];
+const PREFS=[['inSkill','cc_skill','value'],['inWin','cc_win','value'],['inFog','cc_fog','value'],['inTimers','cc_timers','checked'],['inMoves','cc_moves','value'],['inHWreck','cc_hwreck2','checked'],['inWClean','cc_wclean2','checked'],['inJam','cc_jam2','checked'],['inThrow','cc_throw','value'],['inCalm','cc_calm','checked'],['inStart3','cc_start3','checked'],['inSwap3','cc_swap3','checked'],['inCasino','cc_casino','checked']];
 function prefSave(id){const p=PREFS.find(x=>x[0]===id);const el=$(id);if(!p||!el)return;try{localStorage.setItem(p[1],p[2]==='checked'?(el.checked?'1':'0'):String(el.value));}catch(_){}}
 function prefHas(id){const p=PREFS.find(x=>x[0]===id);try{return !!p&&localStorage.getItem(p[1])!=null;}catch(_){return false;}}
 for(const [id,k,prop] of PREFS){const el=$(id);if(!el)continue;let v=null;try{v=localStorage.getItem(k);}catch(_){}if(v!=null){if(prop==='checked')el.checked=v==='1';else el.value=v;}el.addEventListener('change',()=>prefSave(id));}
@@ -7128,6 +7187,43 @@ function rpExit(){if(!RP)return;rpStop();const h=RP.hold;SNAME[YOU]=RP.names[0];
   on('btnRecPaste',async()=>{const tx=await askText(t('Paste a replay code here:'),t('Watch'));if(tx==null)return;const rec=await recRead(tx);if(!rec){setStatus(t('That is not a replay code.'));return;}rpStart(rec);});
   on('btnRecWatch',()=>{const rec=recPick();if(!rec){setStatus(t('No game to watch yet. Play a few moves first.'));return;}rpStart(JSON.parse(JSON.stringify(rec,(k,v)=>k==='k'?undefined:v)));});
 })();
+/* v1.147.0 SAVED FINISHED GAMES (user: "have save the game in the you win box that pops up. then have a load saved finished game and a pick
+   whitch on you want to watch"). The game-over box has Save this game: the finished game's record goes, packed as its replay code, into the list
+   cc_recs with what the list shows (when, who won, the land, the turn, the bot's skill). Settings, Saved games opens the list: Watch it plays
+   one in the replay player, Delete takes two taps. Thirty games at most, newest first; when the list is full or the browser has no room the
+   oldest goes. Copy replay and Paste replay stay, for moving a game to another device. */
+const RECS_MAX=30;
+function recsGet(){try{const a=JSON.parse(localStorage.getItem('cc_recs')||'[]');return Array.isArray(a)?a:[];}catch(_){return [];}}
+function recsPut(a){try{localStorage.setItem('cc_recs',JSON.stringify(a));return true;}catch(_){return false;}}
+function recDone(){if(!S||!S.over||S.lesson||RP)return null;let r=REC&&REC.gid===S.gid?REC:null;
+  if(!r){try{const o=JSON.parse(localStorage.getItem('cc_rec_last')||'null');if(o&&o.gid===S.gid)r=o;}catch(_){}}
+  return r&&r.f&&r.f.length>1?r:null;}
+function recSaveBtn(){const b=$('btnSaveOver');if(!b)return;const r=recDone();b.hidden=!r;if(!r)return;const had=recsGet().some(x=>x.gid===r.gid);b.disabled=had;b.textContent=had?t('Saved'):t('Save this game');}
+async function recSaveDone(){const r=recDone();if(!r)return;let a=recsGet();if(a.some(x=>x.gid===r.gid)){recSaveBtn();return;}
+  const last=r.f[r.f.length-1],o=last.o||'',code=await recCode(r);
+  a.unshift({gid:r.gid,t:Date.now(),w:last.ov?last.ov.w:(S.over?S.over.w:0),you:o.split('1').length-1,bot:o.split('2').length-1,tn:last.tn||0,
+    skill:r.base?r.base.skill:null,mode:(online&&net)?'net':(r.base&&r.base.story?'story':'free'),v:r.v,n:r.f.length,bn:r.bot,code});
+  let cut=0;while(a.length>RECS_MAX){a.pop();cut++;}
+  let ok=recsPut(a);while(!ok&&a.length>1){a.pop();cut++;ok=recsPut(a);}
+  if(!ok){setStatus(t('Could not save: this browser has no room left.'));return;}
+  recSaveBtn();setStatus(cut?t('Game saved. The oldest saved game was removed to make room.'):t('Game saved. Watch it from Settings, Saved games.'));}
+function recsShow(){const box=$('recBox'),list=$('recList');if(!box||!list)return;const a=recsGet();list.innerHTML='';$('recNone').hidden=a.length>0;
+  for(const e of a){const row=document.createElement('div');row.className='recRow';
+    const info=document.createElement('div');info.className='recInfo';const b=document.createElement('b'),sp=document.createElement('span');
+    b.textContent=(e.w===YOU?t('You won'):e.w===BOT?(e.mode==='net'?t`${e.bn||'Bot'} won`:t('The bot won')):t('A tie'))+' '+e.you+' – '+e.bot;b.className='w'+(e.w||0);
+    let when='';try{when=new Date(e.t).toLocaleString([],{dateStyle:'medium',timeStyle:'short'});}catch(_){when=new Date(e.t).toLocaleString();}
+    sp.textContent=when+' · '+t`Turn ${Math.floor((e.tn||0)/2)+1}`+' · '+(e.mode==='story'?t('Story'):e.mode==='net'?t('Two phones'):t`Bot skill ${e.skill}`);
+    info.appendChild(b);info.appendChild(sp);
+    const bt=document.createElement('div');bt.className='recBtns';const w=document.createElement('button'),d=document.createElement('button');w.type=d.type='button';
+    w.className='primary';w.textContent=t('Watch it');d.textContent=t('Delete');
+    w.addEventListener('click',async()=>{const rec=await recRead(e.code);if(!rec){setStatus(t('That saved game could not be read.'));return;}box.hidden=true;rpStart(rec);});
+    d.addEventListener('click',()=>{if(d.dataset.sure){recsPut(recsGet().filter(x=>x.gid!==e.gid));recsShow();recSaveBtn();return;}
+      d.dataset.sure='1';d.textContent=t('Delete for good?');d.classList.add('danger');setTimeout(()=>{if(d.isConnected){delete d.dataset.sure;d.textContent=t('Delete');d.classList.remove('danger');}},4000);});
+    bt.appendChild(w);bt.appendChild(d);row.appendChild(info);row.appendChild(bt);list.appendChild(row);}
+  box.hidden=false;}
+(()=>{const on=(id,f)=>{const e=$(id);if(e)e.addEventListener('click',f);};
+  on('btnSaveOver',e=>{e.stopPropagation();recSaveDone();});on('btnRecList',()=>{$('setup').classList.remove('open');recsShow();});
+  on('recClose',()=>{$('recBox').hidden=true;});on('recBox',e=>{if(e.target===$('recBox'))$('recBox').hidden=true;});})();
 </script>
 </body>
 </html>
