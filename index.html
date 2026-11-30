@@ -553,7 +553,7 @@ body.lwatch #board,body.lwatch #acts{pointer-events:none}
 .storyHead{font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bot);margin:14px 0 6px;padding-top:10px;border-top:1px solid var(--line,rgba(255,255,255,.12))}
 /* v1.84: the gate. Until four sectors are held a new player sees no free play: no Launch, no Play a friend; Again and New game lead to the story. */
 body.gated #btnNet,body.gated #netbox,body.gated #btnAgain{display:none!important}
-body.gated #coverGo{opacity:.28;filter:grayscale(.85) brightness(.7);pointer-events:none;box-shadow:none;text-shadow:none} /* v1.86: dark until the first story is played */
+body.gated #coverGo{opacity:.28;filter:grayscale(.85) brightness(.7);cursor:default;box-shadow:none;text-shadow:none} /* v1.86: dark until the first story is played */
 #cover.lit #coverGo{animation:launchLit 2.4s ease-out both}
 @keyframes launchLit{0%{opacity:.28;filter:grayscale(.85) brightness(.7)}40%{opacity:1;filter:grayscale(0) brightness(1.9) drop-shadow(0 0 18px rgba(255,200,90,.9))}100%{opacity:1;filter:none}}
 .brief .tx.ship{border-left-color:#7fd1a8;margin-bottom:12px}.brief .shipRow{display:flex;gap:12px;align-items:flex-start;margin-top:6px}.brief .shipArt{width:64px;height:64px;position:relative;flex:none}.brief .shipArt .dr{position:absolute;inset:0}.brief .tx.ship .words{color:#dff5e8;font-size:13px}
@@ -2383,7 +2383,36 @@ const FR={
 "New setting is on": "Le nouveau réglage est actif",
 "OK": "D'accord",
 "No move had been made yet, so the board was laid out again with your new setting.": "Aucun coup n'avait encore été joué : le plateau a été refait avec votre nouveau réglage.",
-"Press New game for the new setting to take effect. The game on the board keeps the settings it began with.": "Appuyez sur Nouvelle partie pour que le nouveau réglage prenne effet. La partie sur le plateau garde les réglages de son début."
+"Press New game for the new setting to take effect. The game on the board keeps the settings it began with.": "Appuyez sur Nouvelle partie pour que le nouveau réglage prenne effet. La partie sur le plateau garde les réglages de son début.",
+"{0} is thinking…": "{0} réfléchit…",
+"Load the bomb onto this siege? The siege can then place a field: for eight turns, enemy drones in a 3 × 3 move only 1 square a turn and cannot fire. Tap it again, or Yes below.": "Charger la bombe sur ce drone de siège ? Le siège peut alors poser un champ : pendant huit tours, les drones ennemis dans un 3 × 3 ne bougent que d’une case par tour et ne peuvent pas tirer. Touchez encore, ou Oui en bas.",
+"The siege field": "Le champ de siège",
+"The siege field: a bomb on a siege drone slows the enemy in a 3 × 3.": "Le champ de siège : une bombe sur un drone de siège ralentit l’ennemi dans un 3 × 3.",
+"A bomb can do more than go off. Stacked onto a siege drone, it becomes a field the siege can place.": "Une bombe peut faire plus qu’exploser. Empilée sur un drone de siège, elle devient un champ que le siège peut poser.",
+"Your bomb": "Votre bombe",
+"Your siege drone": "Votre drone de siège",
+"To stack: tap the bomb, tap the siege drone, then tap it again to say yes.": "Pour empiler : touchez la bombe, touchez le drone de siège, puis touchez-le encore pour dire oui.",
+"The bomb goes here": "La bombe va ici",
+"The fuse is out and the siege carries the bomb. To place the field: tap the siege, then press Place the field.": "La mèche est éteinte et le siège porte la bombe. Pour poser le champ : touchez le siège, puis appuyez sur Poser le champ.",
+"Tap it, then press Place the field": "Touchez-le, puis appuyez sur Poser le champ",
+"Then tap the square for its middle, anywhere you can see. The field covers the 3 × 3 around it.": "Touchez ensuite la case qui sera son milieu, n’importe où dans ce que vous voyez. Le champ couvre le 3 × 3 autour.",
+"The middle goes here": "Le milieu va ici",
+"For eight turns, enemy drones in the field move only 1 square a turn and cannot fire.": "Pendant huit tours, les drones ennemis dans le champ ne bougent que d’une case par tour et ne peuvent pas tirer.",
+"Enemy drones in here: slowed, cannot fire": "Drones ennemis ici : ralentis, sans tir",
+"Your own drones are not slowed. The field stays where it was placed, and the siege is free to walk on.": "Vos propres drones ne sont pas ralentis. Le champ reste où il a été posé, et le siège est libre de continuer.",
+"Done. A bomb stacked onto a siege drone becomes a field, placed on any square you can see. For eight turns, enemy drones in its 3 × 3 move only 1 square a turn and cannot fire.": "Terminé. Une bombe empilée sur un drone de siège devient un champ, posé sur n’importe quelle case que vous voyez. Pendant huit tours, les drones ennemis dans son 3 × 3 ne bougent que d’une case par tour et ne peuvent pas tirer.",
+"Tap the siege drone again, or press Yes, stack them, at the bottom.": "Touchez encore le drone de siège, ou appuyez sur Oui, empiler, en bas.",
+"Stacked, the bomb will not go off. The siege carries it as a field.": "Empilée, la bombe n’explosera pas. Le siège la porte comme un champ.",
+"Tap it again": "Touchez encore",
+"The bomb goes onto it.": "La bombe va dessus.",
+"Its fuse is lit. On the siege drone it will not go off.": "Sa mèche est allumée. Sur le drone de siège, elle n’explosera pas.",
+"Any square you can see works. This one covers all three enemy drones.": "N’importe quelle case que vous voyez convient. Celle-ci couvre les trois drones ennemis.",
+"Press Place the field, at the bottom of the screen.": "Appuyez sur Poser le champ, en bas de l’écran.",
+"Placing the field takes the turn.": "Poser le champ prend le tour.",
+"Now press Place the field, at the bottom": "Appuyez maintenant sur Poser le champ, en bas",
+"It carries the bomb now, so it can place a field.": "Il porte la bombe maintenant, il peut donc poser un champ.",
+"The field will go here": "Le champ ira ici",
+"In this lesson, follow the marked squares.": "Dans cette leçon, suivez les cases marquées."
 };
 const ES={
 "New game. Asteroids {0} to {1}, bot at skill {2}{3}.": "Nueva partida. Asteroides {0} a {1}, bot a nivel {2}{3}.",
@@ -3634,13 +3663,42 @@ const ES={
 "New setting is on": "El nuevo ajuste está activo",
 "OK": "Vale",
 "No move had been made yet, so the board was laid out again with your new setting.": "Aún no se había hecho ninguna jugada, así que el tablero se preparó de nuevo con tu nuevo ajuste.",
-"Press New game for the new setting to take effect. The game on the board keeps the settings it began with.": "Pulsa Nueva partida para que el nuevo ajuste tenga efecto. La partida del tablero conserva los ajustes con los que empezó."
+"Press New game for the new setting to take effect. The game on the board keeps the settings it began with.": "Pulsa Nueva partida para que el nuevo ajuste tenga efecto. La partida del tablero conserva los ajustes con los que empezó.",
+"{0} is thinking…": "{0} está pensando…",
+"Load the bomb onto this siege? The siege can then place a field: for eight turns, enemy drones in a 3 × 3 move only 1 square a turn and cannot fire. Tap it again, or Yes below.": "¿Cargar la bomba en este dron de asedio? El asedio puede entonces colocar un campo: durante ocho turnos, los drones enemigos en un 3 × 3 solo se mueven 1 casilla por turno y no pueden disparar. Tócalo otra vez, o Sí abajo.",
+"The siege field": "El campo de asedio",
+"The siege field: a bomb on a siege drone slows the enemy in a 3 × 3.": "El campo de asedio: una bomba sobre un dron de asedio frena al enemigo en un 3 × 3.",
+"A bomb can do more than go off. Stacked onto a siege drone, it becomes a field the siege can place.": "Una bomba puede hacer más que estallar. Apilada sobre un dron de asedio, se convierte en un campo que el asedio puede colocar.",
+"Your bomb": "Tu bomba",
+"Your siege drone": "Tu dron de asedio",
+"To stack: tap the bomb, tap the siege drone, then tap it again to say yes.": "Para apilar: toca la bomba, toca el dron de asedio y tócalo otra vez para decir que sí.",
+"The bomb goes here": "La bomba va aquí",
+"The fuse is out and the siege carries the bomb. To place the field: tap the siege, then press Place the field.": "La mecha está apagada y el asedio lleva la bomba. Para colocar el campo: toca el asedio y pulsa Colocar el campo.",
+"Tap it, then press Place the field": "Tócalo y pulsa Colocar el campo",
+"Then tap the square for its middle, anywhere you can see. The field covers the 3 × 3 around it.": "Luego toca la casilla que será su centro, en cualquier lugar que veas. El campo cubre el 3 × 3 a su alrededor.",
+"The middle goes here": "El centro va aquí",
+"For eight turns, enemy drones in the field move only 1 square a turn and cannot fire.": "Durante ocho turnos, los drones enemigos en el campo solo se mueven 1 casilla por turno y no pueden disparar.",
+"Enemy drones in here: slowed, cannot fire": "Drones enemigos aquí: frenados, sin disparo",
+"Your own drones are not slowed. The field stays where it was placed, and the siege is free to walk on.": "Tus propios drones no se frenan. El campo se queda donde se colocó, y el asedio queda libre para seguir.",
+"Done. A bomb stacked onto a siege drone becomes a field, placed on any square you can see. For eight turns, enemy drones in its 3 × 3 move only 1 square a turn and cannot fire.": "Hecho. Una bomba apilada sobre un dron de asedio se convierte en un campo, colocado en cualquier casilla que veas. Durante ocho turnos, los drones enemigos en su 3 × 3 solo se mueven 1 casilla por turno y no pueden disparar.",
+"Tap the siege drone again, or press Yes, stack them, at the bottom.": "Toca otra vez el dron de asedio, o pulsa Sí, apilarlos, abajo.",
+"Stacked, the bomb will not go off. The siege carries it as a field.": "Apilada, la bomba no estallará. El asedio la lleva como un campo.",
+"Tap it again": "Tócalo otra vez",
+"The bomb goes onto it.": "La bomba va encima.",
+"Its fuse is lit. On the siege drone it will not go off.": "Su mecha está encendida. Sobre el dron de asedio no estallará.",
+"Any square you can see works. This one covers all three enemy drones.": "Sirve cualquier casilla que veas. Esta cubre los tres drones enemigos.",
+"Press Place the field, at the bottom of the screen.": "Pulsa Colocar el campo, abajo en la pantalla.",
+"Placing the field takes the turn.": "Colocar el campo ocupa el turno.",
+"Now press Place the field, at the bottom": "Ahora pulsa Colocar el campo, abajo",
+"It carries the bomb now, so it can place a field.": "Ahora lleva la bomba, así que puede colocar un campo.",
+"The field will go here": "El campo irá aquí",
+"In this lesson, follow the marked squares.": "En esta lección, sigue las casillas marcadas."
 };
 // ================= Constellation Commander, one board =================
 // Rules: see rules.html (second draft, 2026-09-27). One 11x11 board, stars born at the seam row,
 // fog of war, drones born where the shape was made, free rides on their own star color.
-const VERSION='1.144.0';
-const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
+const VERSION='1.145.0';
+const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
 let simQuiet=false; // true while the bot tries a move on a copy of the board: no sounds, no boss lines, no ratings
 const N=11,KINDS=5,ROCK=9,SEAM=5,YOU=1,BOT=2,MAXP=3,MAXD=9,RANGE=5,WIN_DEFAULT=69,HUNTER_STEPS=2,FUSE=3;
 const KNAME=LANG==='fr'?KNAME_FR:LANG==='es'?KNAME_ES:['red','gold','green','blue','violet'];
@@ -4012,7 +4070,7 @@ function targets0(d){
   const see=d.kind==='G'?(r,c)=>cleared(d.side,r,c):(r,c)=>vis(d.side,r,c);
   const consider=(r,c)=>{if(solid(r,c)||!see(r,c))return false;const o=droneAt(r,c);
     if(!o){T.set(key(r,c),'move');return true;}
-    if(o.side===d.side){if(o.kind!=='B'&&o.power+d.power<=MAXP)T.set(key(r,c),'merge');return false;} /* v1.93: nothing stacks onto a bomb (user) */
+    if(o.side===d.side){if(o.kind!=='B'&&(o.power+d.power<=MAXP||(d.kind==='B'&&(o.kind==='H'||o.kind==='X'))))T.set(key(r,c),'merge');return false;} /* v1.93: nothing stacks onto a bomb (user). v1.145.0: a bomb goes onto a hunter or a siege at any power; it only becomes the bomb missile or the field (user: "it should stack", "Siege too") */
     if(TAKES[d.kind].includes(o.kind)&&!o.shield)T.set(key(r,c),'take');return false;};
   const any=d.kind==='H';const maxPaid=1;
   const seen=new Set([key(d.r,d.c)*20]);const q=[[d.r,d.c,0,0]];
@@ -4575,7 +4633,7 @@ async function humanSwap(a,b){
   await resolve(YOU,b,a);
   tutAdvance('swap');busy=false;await afterAction();
 }
-async function humanMove(d,r,c){if(netSend({type:'move',id:d.id,r,c}))return;busy=true;sel=null;const from=[d.r,d.c];const o=droneAt(r,c);const extra=o?(o.side===YOU?'merge':'take'):null;applyMove(d,r,c);await movedAnim(d,from);await sleep(80);tutAdvance('move',d,extra);busy=false;await afterAction();}
+async function humanMove(d,r,c){if(S.lesson&&typeof lessonMoveOk==='function'&&!lessonMoveOk(d,r,c)){sel=null;mode=null;pending=null;renderAll();setStatus(t('In this lesson, follow the marked squares.'));return;} /* v1.145.0: the siege field lesson */if(netSend({type:'move',id:d.id,r,c}))return;busy=true;sel=null;const from=[d.r,d.c];const o=droneAt(r,c);const extra=o?(o.side===YOU?'merge':'take'):null;applyMove(d,r,c);await movedAnim(d,from);await sleep(80);tutAdvance('move',d,extra);busy=false;await afterAction();}
 async function humanCmdClaim(d){if(netSend({type:'cclaim',id:d.id}))return;busy=true;sel=null;mode=null;applyCmdClaim(d);renderBoard();await sleep(300);busy=false;await afterAction();}
 async function humanClaim(d){if(netSend({type:'claim',id:d.id}))return;busy=true;sel=null;applyClaim(d);renderBoard();await sleep(300);tutAdvance('claim');busy=false;await afterAction();}
 async function humanWarp(d,r,c){if(S.lesson&&!lessonWarpOk(r,c)){setStatus(t('In this lesson, warp to the marked square.'));return;} /* v1.106.0 */try{localStorage.setItem('cc_warped','1');}catch(_){}if(netSend({type:'warp',id:d.id,r,c}))return;busy=true;sel=null;mode=null;const from=[d.r,d.c];const html=droneHTML(d);applyWarp(d,r,c);renderBoard();await flyDrone(from,[r,c],html);await playFX();busy=false;await afterAction();}
@@ -4650,7 +4708,8 @@ const cellEl=(r,c)=>cells[key(r,c)];
 function buildBoard(){const b=$('board');for(let r=0;r<N;r++)for(let c=0;c<N;c++){const el=document.createElement('div');el.className='cell';el.innerHTML='<i class="gem"></i><i class="ter"></i><i class="wk"></i><i class="sqm"></i><i class="wkn"></i><span class="dd"></span>'; /* v1.114.1: the ship holder .dd must stay the LAST child; renderBoard, the move animation and the hit flash all find it with lastChild. v1.112.0 put the countdown after it, so ships were drawn into the hidden countdown and did not show. */el.addEventListener('click',()=>onCell(r,c));b.insertBefore(el,$('over'));cells.push(el);}}
 // v1.96: the stack question says what you give up and what you get (user: "do you want to stack a hunter on this scout" made no sense)
 function stackAsk(sd,o){const a=TNAME[sd.kind],b=TNAME[o.kind],p=Math.min(MAXP,o.power+sd.power);
-  if(sd.kind==='B'){if(o.kind==='X')return t('Load the bomb onto this siege? It becomes a shield the siege can hand to a drone beside it. Tap it again, or Yes below.');
+  if(sd.kind==='B'){if(o.kind==='X'&&S.jam)return t('Load the bomb onto this siege? The siege can then place a field: for eight turns, enemy drones in a 3 × 3 move only 1 square a turn and cannot fire. Tap it again, or Yes below.'); /* v1.144.1: with the field rule on it still described the shield */
+    if(o.kind==='X')return t('Load the bomb onto this siege? It becomes a shield the siege can hand to a drone beside it. Tap it again, or Yes below.');
     if(o.kind==='H')return t('Load the bomb onto this hunter? The hunter drops its missiles for one bomb missile, fired up to 3 squares. Tap it again, or Yes below.');
     if(o.kind==='M')return t('Load the bomb onto your Command drone? It carries the bomb, fuse {0}. When it goes off the Command drone only loses its stack. Tap it again, or Yes below.',sd.fuse);
     return t`Load the bomb onto this ${b}? The ${b} keeps its own moves and carries the bomb, fuse ${sd.fuse}. It goes off where the ${b} stands, and the carrier is lost with it. Tap it again, or Yes below.`;}
@@ -4776,7 +4835,7 @@ $('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 function setStatus(t){const el=$('status');el.textContent=t;el.className='status'+(S&&!S.over?(S.turn===YOU?' you':' bot'):'');}
 function renderAll(){if(!S)return;armHint();renderBoard();renderSide();renderActions();renderRecord();renderGuide();renderExplain();
   const ov=$('over');if(S.over){ov.classList.add('show');sfxOver(S.over.w===0?'hold':S.over.w===YOU&&!netSpec()?(S.story?'sector-won':'win'):netSpec()?'win':'lose');keepLastGame();$('overTitle').textContent=S.over.w===0?t('A tie'):(S.over.w===YOU&&!netSpec())?t('You win'):(online&&net)?t`${SNAME[S.over.w]} wins`:t('The bot wins');$('overText').textContent=S.over.reason;setStatus(t('Game over.')+' '+S.over.reason);storyOver();}
-  else{ov.classList.remove('show');if(netSpec())setStatus(t`Watching ${SNAME[1]} against ${SNAME[2]}. ${SNAME[S.turn]}'s turn.`);else if(S.turn===YOU){if(!sel&&!mode&&!(netGuest()&&busy))setStatus((online&&net&&net.opp)?t`Connected to ${SNAME[BOT]}. Your turn.`:t('Your move.'));}else setStatus((online&&net)?t`Connected to ${SNAME[BOT]}. ${SNAME[BOT]}'s turn.`:t('The bot is thinking…'));}
+  else{ov.classList.remove('show');if(netSpec())setStatus(t`Watching ${SNAME[1]} against ${SNAME[2]}. ${SNAME[S.turn]}'s turn.`);else if(S.turn===YOU){if(!sel&&!mode&&!(netGuest()&&busy))setStatus((online&&net&&net.opp)?t`Connected to ${SNAME[BOT]}. Your turn.`:t('Your move.'));}else setStatus((online&&net)?t`Connected to ${SNAME[BOT]}. ${SNAME[BOT]}'s turn.`:S.story?t('{0} is thinking…',SNAME[BOT]):t('The bot is thinking…'));}
   netPush();}
 
 // ---------- the coach: a whole first game, one suggestion at a time ----------
@@ -5218,7 +5277,7 @@ $('setup').addEventListener('change',e=>{const id=e.target&&e.target.id;if(!NEWG
   if(!S.over&&!S.turnNo&&!S.story&&!S.tut&&!busy){newGame({auto:1});setStatus(t('New game laid out with your settings.'));setPop(true);return;}
   setPop(false);});
 $('setpopNo').addEventListener('click',()=>{$('setpop').hidden=true;});
-$('setpopGo').addEventListener('click',()=>{$('setpop').hidden=true;setAsked=false;if(setPopLaid){setPopLaid=false;return;}if(busy)return;$('setup').classList.remove('open');if(storyGate()){openStoryMap();return;}if(quitCounts())gameOver(BOT,t('The game was abandoned.'));newGame();});
+$('setpopGo').addEventListener('click',()=>{$('setpop').hidden=true;setAsked=false;if(setPopLaid){setPopLaid=false;return;}if(busy){const l=$('setpopL');l.hidden=false;l.textContent=t('A move is still being made. Try New game again in a moment.');$('setpop').hidden=false;return;} /* v1.144.1: it used to close the card and do nothing */$('setup').classList.remove('open');if(storyGate()){openStoryMap();return;}if(quitCounts())gameOver(BOT,t('The game was abandoned.'));newGame();});
 $('btnSettings').addEventListener('click',()=>{setAsked=false;$('inHint').checked=hintOn();});
 $('inHint').addEventListener('change',()=>{try{localStorage.setItem('cc_hint',$('inHint').checked?'1':'0');}catch(_){}hintAt=Date.now();hintShow=null;if(S)renderBoard();});$('inHint').checked=hintOn();$('btnNew').addEventListener('click',()=>{setAsked=false;});
 $('inMoves').addEventListener('change',()=>{if(S&&!S.over&&!S.lesson&&!S.tut&&!(online&&net)){S.moveCap=moveCapPref();save();renderSide();}}); /* v1.126.0: the game on the board takes the new limit too */
@@ -5231,7 +5290,7 @@ $('inLang').value=LANG;
 function setLang(l){if(l===LANG)return;try{localStorage.setItem('cc_lang',l);}catch(_){}if(S)save();location.reload();}
 $('inLang').addEventListener('change',()=>setLang($('inLang').value));
 for(const b of document.querySelectorAll('#cover [data-lang]')){b.classList.toggle('on',b.dataset.lang===LANG);b.addEventListener('click',()=>setLang(b.dataset.lang));}
-$('coverGo').addEventListener('click',()=>{if(storyGate())return;teleAsk(()=>{welcomeSay();$('cover').hidden=true;$('cvFleet').innerHTML='';});}); /* v1.94: the play-notes waiver first, once */ /* v1.70: the hidden cover's drone defs must not shadow the board's (a gradient inside display:none paints black) */
+$('coverGo').addEventListener('click',()=>{if(storyGate()){$('coverSay').textContent=t('Launch opens when the first story is won. To open it now, untick New player in Settings.');return;} /* v1.144.1: the dark button said nothing */teleAsk(()=>{welcomeSay();$('cover').hidden=true;$('cvFleet').innerHTML='';});}); /* v1.94: the play-notes waiver first, once */ /* v1.70: the hidden cover's drone defs must not shadow the board's (a gradient inside display:none paints black) */
 showCover();
 /* v1.101.2 (user: set skill 90, a new version loaded, it was back at 10). Bot skill, the land needed, fog and timers lived only in the game in
    progress; a new version drops an unfinished game, so they fell back to the page's defaults. They are kept on their own now, and a story
@@ -5623,7 +5682,7 @@ function storyGate(){let g=false;try{g=localStorage.getItem('cc_gate')==='1';}ca
 // old one from its cache). The old file stays in the story folder.
 function welcomeDue(){let g=false,w=false;try{g=localStorage.getItem('cc_gate')==='1';w=localStorage.getItem('cc_welcomed')==='1';}catch(_){}return g&&!w&&!storyGate();}
 function welcomeSay(){if(storyGate())return false;const due=welcomeDue();if(due){try{localStorage.setItem('cc_welcomed','1');}catch(_){}}storyPlayUrl('story/dispatch-welcome2.mp3');return due;} /* v1.88: says hello on every Launch and Story tap from the cover (user); the lit cover text still shows once */
-function storyGateApply(){document.body.classList.toggle('gated',storyGate());const w=welcomeDue();if(w)$('coverSay').textContent=t('Welcome, Commander.');$('cover').classList.toggle('lit',w);}
+function storyGateApply(){document.body.classList.toggle('gated',storyGate());try{const g=$('inGate');if(g)g.checked=localStorage.getItem('cc_gate')==='1';}catch(_){} /* v1.144.1: on a first visit the flag is set after the box was read, so the box showed unticked while the lock was on */const w=welcomeDue();if(w)$('coverSay').textContent=t('Welcome, Commander.');$('cover').classList.toggle('lit',w);}
 // ----- v1.85: Story 2. The same nine bosses, the full fleet from the first turn, no softening, and they look a move ahead.
 // Each borrows its first-run boss's name, title, barks, sky and bark voices (bark:); brief, brag, win and lose are its own.
 const SECTORS2=[
@@ -5772,8 +5831,15 @@ $('inGate').addEventListener('change',()=>{const on=$('inGate').checked;try{if(o
    Not in lessons, the coached game, two-phone play or a replay. */
 const CAS_STAKE=6,CAS_TAKE=3,CAS_TURNS=3,CAS_TOP=18,CAS_WIN=[15,17,18],CAS_BOT_GAP=24;
 function casinoOn(){try{return localStorage.getItem('cc_casino')!=='0';}catch(_){return true;}}
-function casLow(side){return dronesOf(side).filter(d=>d.kind!=='M'&&d.kind!=='T').length<=1;}
-function casCount(actor){if(!S)return;S.lowT=S.lowT||{1:0,2:0};S.lowT[actor]=casLow(actor)?(S.lowT[actor]||0)+1:0;} // at the end of that side's turn
+/* v1.144.1 (Grok's play report, 2026-11-29: the ladder came up at turn 4 of Story chapter 1): every game starts with one scout, so
+   "one drone or none" was true from the first turn. The count now starts only once that side has had two drones at the same time
+   (S.casHad), so "down to one" is true. Looked at for both sides at every turn end. */
+function casFleet(side){return dronesOf(side).filter(d=>d.kind!=='M'&&d.kind!=='T').length;}
+function casLow(side){return casFleet(side)<=1;}
+function casCount(actor){if(!S)return;S.lowT=S.lowT||{1:0,2:0};S.casHad=S.casHad||{1:0,2:0};for(const s of [1,2])if(casFleet(s)>=2)S.casHad[s]=1;
+  S.lowT[actor]=(S.casHad[actor]&&casLow(actor))?(S.lowT[actor]||0)+1:0;} // at the end of that side's turn
+/* in Story the fleet grows a drone a chapter (S.allow): the ladder offers only what the chapter has unlocked, and none at all before the guard */
+function casPrizeOk(k){return !S.allow||S.allow.includes(k);}
 function casRoll(){const d=[1+rnd(6),1+rnd(6),1+rnd(6)],s=[...d].sort((a,b)=>a-b);
   if(s[0]===s[2])return {d,kind:'triple',move:s[0]*3};
   if(s[0]+1===s[1]&&s[1]+1===s[2])return {d,kind:'straight',move:0};
@@ -5819,7 +5885,7 @@ function casSay(s){$('czSay').textContent=s;}
 function casRollText(side,roll,st,res){const you=side===YOU,up=n=>n===1?t('up 1 rung'):t('up {0} rungs',n);
   if(res==='bust')return st.why==='straight'?t('A straight. The climb is over.'):t('{0} would be past the top. The climb is over.',st.past);
   const head=roll.kind==='triple'?t('A triple:'):roll.kind==='double'?t('A double:'):t('Nothing:');
-  const body=st.moved?up(st.moved)+', '+t('to rung {0}.',st.pos):t('no move from rung 14.');
+  const body=st.moved?up(st.moved)+', '+t('to rung {0}.',st.pos):t('a plain roll does not climb from rung 14.');
   return head+' '+body+(res==='win'?' '+(you?t('You win the climb.'):t('{0} wins the climb.',who(side))):'');}
 async function casCards(side,streak,human){const n=Math.min(6,streak),cards=[];for(let i=0;i<6;i++)cards.push(i<n);for(let i=5;i>0;i--){const j=rnd(i+1);[cards[i],cards[j]]=[cards[j],cards[i]];}
   const el=$('czCards');el.hidden=false;el.innerHTML='';casSay(t('Six cards, {0} of them {1}.',n,n===1?t('a winner'):t('winners')));
@@ -5856,7 +5922,7 @@ function casHint(st){const T=casTable(),s=Math.min(st.streak,6),roll=T.R[st.pos]
   const pc=p=>Math.round(p*100); /* in 100, not in 10: at rung 3 with a streak of 3 the roll is 49 and the card 50, and "5 in 10" for both read as a tie */
   if(s<1)return t('From here about {0} climbs in 100 win.',pc(roll));
   return t('Rolling on wins about {0} times in 100. A card wins {1} in 100 ({2} of the 6 cards).',pc(roll),pc(s/6),s)+' '+(s/6>roll?t('The card is the better choice.'):t('Rolling is the better choice.'));}
-const casRules=()=>t('How the climb works: you roll three dice, as many times as it takes. A triple climbs the total of the dice. A double climbs the odd die. Anything else climbs 1 rung. A straight, like 2, 3, 4, ends the climb, and so does going past rung 18. Land on a gold rung, 15, 17 or 18, and you win. After a plain roll you may pick a card in place of rolling: six cards, with one winner for each plain roll in a row.');
+const casRules=()=>t('How the climb works: you roll three dice, as many times as it takes. A triple climbs the total of the dice. A double climbs the odd die. Anything else climbs 1 rung, except from rung 14, where it does not climb. A straight, like 2, 3, 4, ends the climb, and so does going past rung 18. Land on a gold rung, 15, 17 or 18, and you win. After a plain roll you may pick a card in place of rolling: six cards, with one winner for each plain roll in a row.');
 function casHelp(s){const el=$('czHelp');if(!el)return;el.textContent=s||'';el.hidden=!s;}
 async function casHelpAsk(){if(casHelpAsked())return;casShow(t('The Lucky Ladder is a dice game inside this game. Do you want it explained as you go? You can change this on the card at any time.'));casHelpSet((await casBtns([['y',t('Explain it'),1],['n',t('No help')]]))==='y');}
 
@@ -5894,16 +5960,17 @@ async function casWinScene(side,prize){const st=$('czStage');if(!st)return;
 // ----- the turn has come to `side`: called from afterAction, after the board is drawn and before the bot moves
 async function casinoTurn(side){
   if(!S||S.over||S.tut||S.lesson||online||!casinoOn())return;if(typeof RP!=='undefined'&&RP)return;if(typeof simQuiet!=='undefined'&&simQuiet)return;
+  const okH=casPrizeOk('H'),okG=casPrizeOk('G');if(!okH&&!okG)return;
   S.lowT=S.lowT||{1:0,2:0};if((S.lowT[side]||0)<CAS_TURNS)return;S.lowT[side]=0;
   if(landOf(side)<CAS_STAKE||!cmdOf(side)||!casPlace(side))return;
   const him=other(side),you=side===YOU;let prize=null;
   if(you){await casHelpAsk();let a;
-    for(;;){casShow(t('You have ended three turns with one drone or none. The Lucky Ladder is open: stake 6 of your squares on a climb. Win, and you get a power 3 hunter with 2 missiles, or a power 3 guard, beside your Command drone. Lose, and the 6 squares farthest from your Command drone go unclaimed. About 3 climbs in 10 win.'));
+    for(;;){casShow(t('You have ended three turns with one drone or none. The Lucky Ladder is open: stake 6 of your squares on a climb. Win, and you get {0} beside your Command drone. Lose, and the 6 squares farthest from your Command drone go unclaimed. About 3 climbs in 10 win. Say no and it comes back after three more turns with one drone or none.',okH&&okG?t('a power 3 hunter with 2 missiles, or a power 3 guard,'):casName(okH?'H':'G')));
       if(casHelpOn())casHelp(casRules());
-      {const gc=casGuardColors(side);if(gc.length)casSay(t('A guard won now would ride {0}: the star under your Command drone and the stars to its left and right.',casColorNames(gc))+(gc.length<3&&casHelpOn()?' '+t('Three different stars there would give it three colors.'):''));}
-      a=await casBtns([['H',t('Climb for a hunter'),1],['G',t('Climb for a guard'),1],['no',t('No ladder for me')],['help',casHelpOn()?t('Hide the help'):t('Explain it')]]);if(a!=='help')break;casHelpSet(!casHelpOn());}
+      if(okG){const gc=casGuardColors(side);if(gc.length)casSay(t('A guard won now would ride {0}: the star under your Command drone and the stars to its left and right.',casColorNames(gc))+(gc.length<3&&casHelpOn()?' '+t('Three different stars there would give it three colors.'):''));}
+      a=await casBtns([okH&&['H',t('Climb for a hunter'),1],okG&&['G',t('Climb for a guard'),1],['no',t('No ladder for me')],['help',casHelpOn()?t('Hide the help'):t('Explain it')]].filter(Boolean));if(a!=='help')break;casHelpSet(!casHelpOn());}
     if(a==='no'){casHide();note(t('You passed on the Lucky Ladder.'));return;}prize=a;}
-  else{prize=casBotWants(side);if(!prize)return;}
+  else{prize=casBotWants(side);if(!prize)return;if(!casPrizeOk(prize))prize=okH?'H':'G';}
   S.casLast=S.casLast||{};S.casLast[side]=S.turnNo;S.casBet=S.casBet||{1:0,2:0};
   let against=false;
   if(!S.casBet[him]&&landOf(him)>=CAS_STAKE*2){
@@ -6234,8 +6301,8 @@ function filmOpen(){const v=$('filmV'),f=$('film');if(!v||!f||filmOn)return;film
 // same on the RIGHT, with the squares lit and one line of Do and Why. The bot only passes. Steps are read from the board, not counted, so a
 // player who goes their own way is still told the next useful thing. A game in progress is put aside (cc1_hold) and comes back afterwards.
 const LESSON_SIDE={L:{a:[9,3],b:[8,3],home:[9,4],foe:[6,3],up:[8,3],up2:[7,2]},R:{a:[9,7],b:[8,7],home:[9,6],foe:[6,7],up:[8,7],up2:[7,8]}}; /* up2: where it stands for its second claim */
-const LESSON_LIST=['scout','command','guard','raider','hunter','warp','siege','bomb','asteroid']; /* v1.120.0: in the order a new player meets the drones: the fleet they start with first */
-const LESSON_INFO={scout:{title:'The scout',line:'The scout: make one, load it, shoot, claim.'},warp:{title:'The warp drone',line:'The warp drone: jump anywhere, take the 3 × 3.'},hunter:{title:'The hunter',line:'The hunter: two missiles at once, reloaded from wrecks.'},siege:{title:'The siege drone',line:'The siege drone: slow, hard to stop, and it wins at the Command drone.'},bomb:{title:'The bomb',line:'The bomb: three turns on the fuse, then it clears its row and its column.'},guard:{title:'The guard',line:'The guard: it takes what stands on your land, and it blocks a siege.'},raider:{title:'The raider',line:'The raider: it slides along a diagonal and takes what it lands on.'},command:{title:'The Command drone',line:'The Command drone: your missiles, your turrets, and the one drone you cannot lose.'},asteroid:{title:'Asteroids',line:'Asteroids: they block, they drift, and they can be thrown.'}};
+const LESSON_LIST=['scout','command','guard','raider','hunter','warp','siege','bomb','field','asteroid']; /* v1.120.0: in the order a new player meets the drones: the fleet they start with first */
+const LESSON_INFO={scout:{title:'The scout',line:'The scout: make one, load it, shoot, claim.'},warp:{title:'The warp drone',line:'The warp drone: jump anywhere, take the 3 × 3.'},hunter:{title:'The hunter',line:'The hunter: two missiles at once, reloaded from wrecks.'},siege:{title:'The siege drone',line:'The siege drone: slow, hard to stop, and it wins at the Command drone.'},field:{title:'The siege field',line:'The siege field: a bomb on a siege drone slows the enemy in a 3 × 3.'},bomb:{title:'The bomb',line:'The bomb: three turns on the fuse, then it clears its row and its column.'},guard:{title:'The guard',line:'The guard: it takes what stands on your land, and it blocks a siege.'},raider:{title:'The raider',line:'The raider: it slides along a diagonal and takes what it lands on.'},command:{title:'The Command drone',line:'The Command drone: your missiles, your turrets, and the one drone you cannot lose.'},asteroid:{title:'Asteroids',line:'Asteroids: they block, they drift, and they can be thrown.'}};
 /* the asteroid lesson (v1.123.0). Four things: they are there from the start, more on the stronger player's side (the handicap); a missile
    cannot pass one; they drift a square toward whoever clears 8 stars on their own side in one turn; and one can be thrown.
    a, b: an up-and-down swap that closes two lines of 4 at once, one in each row: 8 stars, the fewest that make the asteroids drift. (No single
@@ -6325,6 +6392,18 @@ function lessonLayBomb(){S.missiles={1:0,2:0};
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(isCmd(r,c)||isWall(r,c))continue;const ch=BOMB_GRID[r][c];S.grid[r][c]=ch==='#'?ROCK:+ch;}
   S.drones=[mk(YOU,N-1,5,'M',0),mk(BOT,0,5,'M',0)];
   for(const P of [BOMB_SIDE.L,BOMB_SIDE.R])S.drones.push(mk(BOT,P.rowFoe[0],P.rowFoe[1],'C',2),mk(BOT,P.colFoe[0],P.colFoe[1],'S',0,0));}
+/* the siege field lesson (v1.145.0; the user, 2026-11-30: Grok played 60 turns before its first field, and no lesson showed the rule).
+   No swap in this one: on each side a siege drone stands with a bomb right below it, and three enemy drones stand around the square t.
+   bomb, siege: where the two start. t: the middle of the field, which covers all three enemies. The right-hand bomb is laid with two
+   turns more on its fuse, because the game's own two turns on the left count it down: it reads 3 when the player's turn comes.
+   In the player's part only the two steps of the lesson can be taken (lessonMoveOk), so the bomb cannot be left to go off. */
+const FIELD_SIDE={L:{bomb:[8,2],siege:[7,2],t:[4,2],foes:[[4,1],[3,2],[4,3]]},R:{bomb:[8,8],siege:[7,8],t:[4,8],foes:[[4,9],[3,8],[4,7]]}};
+function lessonLayField(){S.missiles={1:0,2:0};S.jam=true;S.fields=[];S.lesson.made=true;S.lesson.ids={};
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(isCmd(r,c)||isWall(r,c))continue;S.grid[r][c]=+GUARD_GRID[r][c];}
+  S.drones=[mk(YOU,N-1,5,'M',0),mk(BOT,0,5,'M',0)];
+  for(const s of ['L','R']){const P=FIELD_SIDE[s],x=mk(YOU,P.siege[0],P.siege[1],'X',3),b=mk(YOU,P.bomb[0],P.bomb[1],'B',1);if(s==='R')b.fuse=FUSE+2;S.drones.push(x,b);S.lesson.ids[s]={x:x.id,b:b.id};
+    S.drones.push(mk(BOT,P.foes[0][0],P.foes[0][1],'S',0,0),mk(BOT,P.foes[1][0],P.foes[1][1],'C',2),mk(BOT,P.foes[2][0],P.foes[2][1],'H',4));}}
+function lessonMoveOk(d,r,c){if(!S||!S.lesson||S.lesson.id!=='field'||S.lesson.phase!=='do'||S.lesson.done)return true;const I=S.lesson.ids&&S.lesson.ids.R;if(!I)return true;const o=droneAt(r,c);return d.id===I.b&&!!o&&o.id===I.x;}
 function lessonLayGuard(){S.missiles={1:0,2:0};
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(isCmd(r,c)||isWall(r,c))continue;S.grid[r][c]=+GUARD_GRID[r][c];}
   for(let r=8;r<N;r++)for(let c=1;c<=9;c++)S.own[key(r,c)]=YOU;
@@ -6350,6 +6429,7 @@ function lessonLay(id){S.lesson={id,phase:'watch',w:0,demoId:0,done:false};S.jam
   if(id==='hunter'){lessonLayHunter();return;}
   if(id==='siege'){lessonLaySiege();return;}
   if(id==='bomb'){lessonLayBomb();return;}
+  if(id==='field'){lessonLayField();return;}
   if(id==='guard'){lessonLayGuard();return;}
   if(id==='raider'){lessonLayRaider();return;}
   if(id==='command'){lessonLayCommand();return;}
@@ -6363,7 +6443,7 @@ function lessonLay(id){S.lesson={id,phase:'watch',w:0,demoId:0,done:false};S.jam
 /* A match-3 board always holds other swaps that pay. In a lesson only the marked one is taken, and once the scout is made the stars stay put,
    so nothing else appears on the board to explain. The game's own demonstration (phase watch) is not held to this. */
 function lessonWarpOk(r,c){if(!S||!S.lesson||S.lesson.id!=='warp'||S.lesson.phase!=='do')return true;const T=WARP_SIDE.R.t;return r===T[0]&&c===T[1];} /* in its lesson the player's warp goes to the marked square */
-function lessonSwapOk(a,b){if(!S||!S.lesson||S.lesson.phase!=='do')return true;if(S.lesson.id==='command')return false;if(S.lesson.id==='asteroid'){if(S.lesson.made)return false;const P=AST_SIDE.R,eq=(p,q)=>p[0]===q[0]&&p[1]===q[1];return (eq(a,P.a)&&eq(b,P.b))||(eq(a,P.b)&&eq(b,P.a));}const id=S.lesson.id,kind=id==='warp'?'W':id==='hunter'?'H':id==='siege'?'X':id==='bomb'?'B':id==='guard'?'G':id==='raider'?'S':'C';
+function lessonSwapOk(a,b){if(!S||!S.lesson||S.lesson.phase!=='do')return true;if(S.lesson.id==='command'||S.lesson.id==='field')return false;if(S.lesson.id==='asteroid'){if(S.lesson.made)return false;const P=AST_SIDE.R,eq=(p,q)=>p[0]===q[0]&&p[1]===q[1];return (eq(a,P.a)&&eq(b,P.b))||(eq(a,P.b)&&eq(b,P.a));}const id=S.lesson.id,kind=id==='warp'?'W':id==='hunter'?'H':id==='siege'?'X':id==='bomb'?'B':id==='guard'?'G':id==='raider'?'S':'C';
   if(S.lesson.made||dronesOf(YOU).some(x=>x.kind===kind&&x.id!==S.lesson.demoId))return false;
   const P=(id==='warp'?WARP_SIDE:id==='hunter'?HUNT_SIDE:id==='siege'?SIEGE_SIDE:id==='bomb'?BOMB_SIDE:id==='guard'?GUARD_SIDE:id==='raider'?RAIDER_SIDE:LESSON_SIDE).R,same=(p,q)=>p[0]===q[0]&&p[1]===q[1];return (same(a,P.a)&&same(b,P.b))||(same(a,P.b)&&same(b,P.a));}
 function lessonScout(){if(!S||!S.lesson)return null;return dronesOf(YOU).filter(d=>d.kind==='C'&&d.id!==S.lesson.demoId).sort((a,b)=>b.id-a.id)[0]||null;}
@@ -6478,6 +6558,33 @@ function lessonCoachBomb(){const Ls=S.lesson,lit=new Set();
   if(!T)T=P.s1;const last=pb.fuse<=1,go=[{a:at,b:T,kind:'move'}];
   if(mine)return L(D,t('Tap the marked square.'),t('The blast runs along the whole row and the whole column.'),[T],[{at:T,label:t('Tap here')}],null,go);
   return L(D,t('Tap your bomb.'),last?t('One turn left. It goes off at the end of this turn.'):t('Two turns left on the fuse. Walk it to where the cross does the most.'),[at],[{at,label:t('Tap your bomb')},...foes(P)],null,go);}
+function lessonCoachField(){const Ls=S.lesson,lit=new Set();
+  const L=(head,text,why,cells,calls,btn,arrows)=>{for(const c of cells||[])lit.add(key(c[0],c[1]));return {head,text,why,lit,calls:(calls||[]).map(k=>({...k})),btn,arrows:arrows||[],ring:0};};
+  const ringOf=p=>{const o=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(inb(p[0]+dr,p[1]+dc))o.push([p[0]+dr,p[1]+dc]);return o;};
+  const byId=id=>S.drones.find(x=>x.id===id),I=Ls.ids||{L:{},R:{}};
+  const slowed=p=>dronesOf(BOT).some(d=>d.kind!=='M'&&Math.abs(d.r-p[0])<=1&&Math.abs(d.c-p[1])<=1)?[{at:p,label:t('Enemy drones in here: slowed, cannot fire')}]:[]; /* one blurb for the field: three, one a drone, sat on top of each other */
+  if(Ls.phase==='watch'){const P=FIELD_SIDE.L,W=t('Watch'),x=byId(I.L.x),b=byId(I.L.b),xa=x?[x.r,x.c]:P.siege,ba=b?[b.r,b.c]:P.bomb;
+    switch(Math.min(6,Ls.w)){
+      case 0:return L(W,t('A bomb can do more than go off. Stacked onto a siege drone, it becomes a field the siege can place.'),'',[ba,xa],[{at:ba,label:t('Your bomb')},{at:xa,label:t('Your siege drone')}]);
+      case 1:return L(W,t('To stack: tap the bomb, tap the siege drone, then tap it again to say yes.'),'',[xa],[{at:xa,label:t('The bomb goes here')}],null,[{a:ba,b:xa,kind:'move'}]);
+      case 2:return L(W,t('The fuse is out and the siege carries the bomb. To place the field: tap the siege, then press Place the field.'),'',[xa],[{at:xa,label:t('Tap it, then press Place the field')}],'field');
+      case 3:return L(W,t('Then tap the square for its middle, anywhere you can see. The field covers the 3 × 3 around it.'),'',ringOf(P.t),[{at:P.t,label:t('The middle goes here')}]);
+      case 4:return L(W,t('For eight turns, enemy drones in the field move only 1 square a turn and cannot fire.'),'',ringOf(P.t),slowed(P.t));
+      case 5:return L(W,t('Your own drones are not slowed. The field stays where it was placed, and the siege is free to walk on.'),'',ringOf(P.t),[]);
+      default:return L(W,t('Your turn. Do the same on the right side.'),'',[],[]);}}
+  const P=FIELD_SIDE.R,D=t('Do'),x=byId(I.R.x),b=byId(I.R.b);
+  if(x&&x.charge)Ls.charged=true;
+  if(Ls.done||!x||(Ls.charged&&!x.charge)||(!b&&!x.charge)){Ls.done=true;const f=(S.fields||[]).filter(q=>q.side===YOU).pop(),p=f?[f.r,f.c]:P.t;
+    return L(t('Done'),t('Done. A bomb stacked onto a siege drone becomes a field, placed on any square you can see. For eight turns, enemy drones in its 3 × 3 move only 1 square a turn and cannot fire.'),'',ringOf(p),slowed(p));}
+  const xa=[x.r,x.c],sd=sel&&sel.id?byId(sel.id):null;
+  if(!x.charge){const ba=[b.r,b.c],go=[{a:ba,b:xa,kind:'move'}];
+    if(mode==='confirm'&&pending&&pending.d===b)return L(D,t('Tap the siege drone again, or press Yes, stack them, at the bottom.'),t('Stacked, the bomb will not go off. The siege carries it as a field.'),[xa],[{at:xa,label:t('Tap it again')}],'ok',go);
+    if(sd&&sd.id===b.id)return L(D,t('Tap your siege drone.'),t('The bomb goes onto it.'),[xa],[{at:xa,label:t('Tap here')}],null,go);
+    return L(D,t('Tap your bomb.'),t('Its fuse is lit. On the siege drone it will not go off.'),[ba],[{at:ba,label:t('Tap your bomb')},{at:xa,label:t('Your siege drone')}],null,go);}
+  const mine=sd&&sd.id===x.id;
+  if(mine&&mode==='field')return L(D,t('Tap the marked square.'),t('Any square you can see works. This one covers all three enemy drones.'),[P.t],[{at:P.t,label:t('Tap here')}]);
+  if(mine)return L(D,t('Press Place the field, at the bottom of the screen.'),t('Placing the field takes the turn.'),[xa],[{at:xa,label:t('Now press Place the field, at the bottom')}],'field');
+  return L(D,t('Tap your siege drone.'),t('It carries the bomb now, so it can place a field.'),[xa],[{at:xa,label:t('Tap your siege drone')},{at:P.t,label:t('The field will go here')}]);}
 function lessonCoachGuard(){const Ls=S.lesson,lit=new Set();
   const L=(head,text,why,cells,calls,btn,arrows)=>{for(const c of cells||[])lit.add(key(c[0],c[1]));return {head,text,why,lit,calls:(calls||[]).map(k=>({...k})),btn,arrows:arrows||[],ring:0};};
   const build=(P,swapWord)=>({cells:[...P.block,P.a,P.b],calls:[{at:P.block[1],label:t('A 2 × 2 block')},{at:P.b,label:swapWord}],arrows:[{a:P.b,b:P.a,kind:'swap'}]});
@@ -6587,7 +6694,7 @@ function lessonCoachAsteroid(){const Ls=S.lesson,lit=new Set();
   if(!Ls.made){const B=build(P,t('Swap these two'));return L(D,t('Swap the two marked stars.'),t('Two lines of 4 at once clear 8 stars, and 8 in one turn make the asteroids drift.'),B.cells,B.calls,null,B.arrows);}
   if(mode==='rock')return L(D,t('Tap the marked square: the middle of the 3 × 3.'),t('It lands on one of the nine squares, by chance.'),[P.aim],[{at:P.aim,label:t('Tap here')}]);
   return L(D,t('Press Throw an asteroid, at the bottom of the screen.'),t('The asteroids drifted, and one rolled over the enemy scout. Now throw one.'),up(P.victim)?[]:[P.victim],up(P.victim)?[]:[{at:P.victim,label:t('Rolled over: destroyed')}],'rock');}
-function lessonCoach(){if(!S||!S.lesson)return null;if(S.lesson.id==='asteroid')return lessonCoachAsteroid();if(S.lesson.id==='command')return lessonCoachCommand();if(S.lesson.id==='raider')return lessonCoachRaider();if(S.lesson.id==='guard')return lessonCoachGuard();if(S.lesson.id==='bomb')return lessonCoachBomb();if(S.lesson.id==='warp')return lessonCoachWarp();if(S.lesson.id==='hunter')return lessonCoachHunter();if(S.lesson.id==='siege')return lessonCoachSiege();const Ls=S.lesson,lit=new Set();
+function lessonCoach(){if(!S||!S.lesson)return null;if(S.lesson.id==='asteroid')return lessonCoachAsteroid();if(S.lesson.id==='command')return lessonCoachCommand();if(S.lesson.id==='raider')return lessonCoachRaider();if(S.lesson.id==='guard')return lessonCoachGuard();if(S.lesson.id==='bomb')return lessonCoachBomb();if(S.lesson.id==='field')return lessonCoachField();if(S.lesson.id==='warp')return lessonCoachWarp();if(S.lesson.id==='hunter')return lessonCoachHunter();if(S.lesson.id==='siege')return lessonCoachSiege();const Ls=S.lesson,lit=new Set();
   /* v1.104.0 (user: more explanation, "wrote in blurbs and arrows", "like you are explaining this to a busy adult with stuff going on and half
      paying attention"). The telling is on the board now: one or two short blurbs a step, each with an arrow to the very thing it is about (the
      stars, the Command drone, the missile on the scout's corner, the land). The panel above says the same in one plain sentence.
@@ -6745,6 +6852,18 @@ async function lessonDemoBomb(){const gid=S.gid,P=BOMB_SIDE.L;const here=()=>S&&
     await say(6,4400);if(!here())return;
     await say(7,2000);if(!here())return;S.lesson.phase='do';sel=null;mode=null;}
   finally{lessonLock(false);if(S&&S.lesson&&S.gid===gid){save();renderAll();}}}
+async function lessonDemoField(){const gid=S.gid,P=FIELD_SIDE.L;const here=()=>S&&S.lesson&&S.gid===gid&&S.lesson.phase==='watch';
+  const say=async(w,ms)=>{S.lesson.w=w;renderAll();await lessonNap(ms);};
+  lessonLock(true);
+  try{const I=(S.lesson.ids||{}).L||{},x=S.drones.find(d=>d.id===I.x),b=S.drones.find(d=>d.id===I.b);if(!x||!b){S.lesson.phase='do';return;}
+    await say(0,5400);if(!here())return;
+    await say(1,5000);if(!here())return;await humanMove(b,x.r,x.c);if(!here())return;
+    sel={id:x.id};mode=null;await say(2,5600);if(!here())return;await lessonPress('field');if(!here())return;
+    mode='field';await say(3,4800);if(!here())return;mode=null;await humanField(x,P.t[0],P.t[1]);sel=null;if(!here())return;
+    await say(4,5600);if(!here())return;
+    await say(5,5200);if(!here())return;
+    await say(6,2000);if(!here())return;S.lesson.phase='do';sel=null;mode=null;}
+  finally{lessonLock(false);if(S&&S.lesson&&S.gid===gid){save();renderAll();}}}
 async function lessonDemoGuard(){const gid=S.gid,P=GUARD_SIDE.L;const here=()=>S&&S.lesson&&S.gid===gid&&S.lesson.phase==='watch';
   const say=async(w,ms)=>{S.lesson.w=w;renderAll();await lessonNap(ms);};
   lessonLock(true);
@@ -6801,7 +6920,7 @@ async function lessonDemoAsteroid(){const gid=S.gid,P=AST_SIDE.L;const here=()=>
     await say(7,5200);if(!here())return;
     await say(8,2000);if(!here())return;S.lesson.phase='do';sel=null;mode=null;}
   finally{lessonLock(false);if(S&&S.lesson&&S.gid===gid){save();renderAll();}}}
-async function lessonDemo(){if(S.lesson.id==='asteroid')return lessonDemoAsteroid();if(S.lesson.id==='command')return lessonDemoCommand();if(S.lesson.id==='raider')return lessonDemoRaider();if(S.lesson.id==='guard')return lessonDemoGuard();if(S.lesson.id==='bomb')return lessonDemoBomb();if(S.lesson.id==='warp')return lessonDemoWarp();if(S.lesson.id==='hunter')return lessonDemoHunter();if(S.lesson.id==='siege')return lessonDemoSiege();const gid=S.gid,P=LESSON_SIDE.L;const here=()=>S&&S.lesson&&S.gid===gid&&S.lesson.phase==='watch';
+async function lessonDemo(){if(S.lesson.id==='asteroid')return lessonDemoAsteroid();if(S.lesson.id==='command')return lessonDemoCommand();if(S.lesson.id==='raider')return lessonDemoRaider();if(S.lesson.id==='guard')return lessonDemoGuard();if(S.lesson.id==='bomb')return lessonDemoBomb();if(S.lesson.id==='field')return lessonDemoField();if(S.lesson.id==='warp')return lessonDemoWarp();if(S.lesson.id==='hunter')return lessonDemoHunter();if(S.lesson.id==='siege')return lessonDemoSiege();const gid=S.gid,P=LESSON_SIDE.L;const here=()=>S&&S.lesson&&S.gid===gid&&S.lesson.phase==='watch';
   const say=async(w,ms)=>{S.lesson.w=w;renderAll();await lessonNap(ms);};
   lessonLock(true);
   try{await say(0,3600);if(!here())return;await humanSwap(P.a,P.b);if(!here())return;
