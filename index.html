@@ -580,6 +580,11 @@ body.lwatch #board,body.lwatch #acts{pointer-events:none}
 .cziSkip{position:absolute;right:10px;top:8px;font-size:12px;color:var(--dim,#8fa0b3);opacity:.8}
 .czIntro.calm .cziFlash{animation:none;opacity:.45;transform:translate(-50%,-50%) scale(.8)}.czIntro.calm .cziPlanet i{animation:none}.czIntro.calm .cziPlanet{transition:none}
 @media (max-width:480px){.cziBub{font-size:15px;padding:8px 11px}}
+/* v1.149.0: the casino planet's square: a gold dotted frame that blinks and a small planet in the corner, so the star under it still reads */
+.casplanet{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;z-index:3;pointer-events:none;border:3px dotted #ffd27a;border-radius:10px;box-shadow:0 0 10px rgba(232,166,59,.6),inset 0 0 8px rgba(232,166,59,.35);animation:caspl 1s steps(1) infinite}
+.casplanet b{position:absolute;right:-8%;top:-8%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#7fd0c2 0,#2d6f8e 40%,#1b2c5a 75%,#0b1024 100%);box-shadow:0 0 0 2px #ffd27a,0 0 8px #ffd27a}
+@keyframes caspl{0%{border-color:#ffd27a}50%{border-color:#a8701c}}
+@media (prefers-reduced-motion:reduce){.casplanet{animation:none}}
 .rockpop{position:absolute;left:8px;right:8px;top:14%;z-index:22;display:flex;gap:14px;align-items:center;background:rgba(10,16,24,.96);border:2px solid var(--you);border-radius:10px;padding:14px 16px;opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 24px rgba(232,166,59,.35)}
 .rockpop[hidden],.bark[hidden],.telepop[hidden]{display:none}
 /* v1.94: the play-notes waiver, asked once on the first Launch or Story tap */
@@ -3812,8 +3817,8 @@ const ES={
 // ================= Constellation Commander, one board =================
 // Rules: see rules.html (second draft, 2026-09-27). One 11x11 board, stars born at the seam row,
 // fog of war, drones born where the shape was made, free rides on their own star color.
-const VERSION='1.148.0';
-const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
+const VERSION='1.149.0';
+const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
 let simQuiet=false; // true while the bot tries a move on a copy of the board: no sounds, no boss lines, no ratings
 const N=11,KINDS=5,ROCK=9,SEAM=5,YOU=1,BOT=2,MAXP=3,MAXD=9,RANGE=5,WIN_DEFAULT=69,HUNTER_STEPS=2,FUSE=3;
 const KNAME=LANG==='fr'?KNAME_FR:LANG==='es'?KNAME_ES:['red','gold','green','blue','violet'];
@@ -4869,7 +4874,7 @@ function drawHint(){const b=$('board');if(!b)return;for(const el of [...b.queryS
   else if(hintShow.swap)box(hintShow.swap[0],hintShow.swap[1],'');}
 function drawFields(){const b=$('board');if(!b)return;for(const el of [...b.querySelectorAll('.jfield')])el.remove();fieldGhost();if(!S||!S.jam||!S.fields)return;
   for(const f of S.fields){const ce=cellEl(f.r,f.c);if(!ce||!ce.lastChild)continue;const el=document.createElement('i');el.className='jfield s'+f.side;el.dataset.t=Math.min(FIELD_TURNS,f.t);ce.insertBefore(el,ce.lastChild);}}
-function renderBoard(gone,born,mark,fall){seeThru();drawFields();drawHint();
+function renderBoard(gone,born,mark,fall){seeThru();drawFields();drawHint();if(typeof casPlanetDraw==='function')casPlanetDraw();
   if(!S)return;if(S.tut)renderGuide();
   const sd=sel&&sel.id?S.drones.find(x=>x.id===sel.id):null;
   const T=sd&&!mode?targets(sd):null;
@@ -6099,10 +6104,13 @@ async function casClimb(side,human){const st={pos:0,streak:0};casLadder(0);casDi
 
 // ----- the bot's choices
 function casBotWants(side){if(landOf(side)<CAS_STAKE*2)return null;S.casLast=S.casLast||{};if(S.casLast[side]!=null&&S.turnNo-S.casLast[side]<CAS_BOT_GAP)return null;
-  const him=other(side),m=cmdOf(side);const guarded=!!m&&dronesOf(side).some(d=>d.kind==='G'&&Math.max(Math.abs(d.r-m.r),Math.abs(d.c-m.c))<=1);
-  return dronesOf(him).some(d=>d.kind==='X')&&!guarded?'G':'H';}
+  const him=other(side),guarded=casGuarded(side);
+  if(dronesOf(him).some(d=>d.kind==='X')&&!guarded)return 'G';
+  return casPrizeOk('X')&&!dronesOf(side).some(d=>d.kind==='X')&&!casGuarded(him)?'X':'H';}
+function casGuarded(side){const m=cmdOf(side);return !!m&&dronesOf(side).some(d=>d.kind==='G'&&Math.max(Math.abs(d.r-m.r),Math.abs(d.c-m.c))<=1);}
 function casBotAgainst(side){return landOf(side)>=CAS_STAKE*3;}
-const casName=k=>k==='H'?t('a power 3 hunter with 2 missiles'):t('a power 3 guard');
+const casName=k=>k==='H'?t('a power 3 hunter with 2 missiles'):k==='G'?t('a power 3 guard'):t('a power 3 siege');
+const casWho=k=>k==='H'?t('The hunter'):k==='G'?t('The guard'):t('The siege');
 
 // ----- the hand-holding (the user, 2026-11-28: "the hand holding blurbs ... ask the player if they want them or not when it pops up").
 // Asked once, the first time the card comes up; kept in cc_ladderhelp; a button on the card changes it at any time.
@@ -6124,7 +6132,7 @@ function casHelp(s){const el=$('czHelp');if(!el)return;el.textContent=s||'';el.h
 async function casHelpAsk(){if(casHelpAsked())return;casShow(t('The Lucky Ladder is a dice game inside this game. Do you want it explained as you go? You can change this on the card at any time.'));casHelpSet((await casBtns([['y',t('Explain it'),1],['n',t('No help')]]))==='y');}
 
 // ----- the fall (the user's scene and the user's lines; see the note at the top of patch_casino_fall.py and DESIGN.md)
-const CAS_SAD={H:'This player was just going to waste me anyways.',G:'I guess we will never know.'};
+const CAS_SAD={H:'This player was just going to waste me anyways.',G:'I guess we will never know.',X:'So much for walking up to their Command drone.'}; /* X is Claude's draft */
 const CAS_PILOT='<svg viewBox="112 186 172 136" aria-hidden="true"><path d="M150 306 C134 276 120 252 133 224 C138 212 151 213 150 224" fill="none" stroke="#8fc15a" stroke-width="11" stroke-linecap="round"/><path d="M262 306 C276 288 282 274 276 256 C273 247 263 249 265 257" fill="none" stroke="#8fc15a" stroke-width="9" stroke-linecap="round"/><path d="M170 314 C172 284 176 268 170 250 L236 250 C230 268 234 284 236 314 Z" fill="#a85f80" stroke="#5d2440" stroke-width="1.4"/><path d="M156 240 C150 222 160 204 176 202 C182 190 202 188 210 196 C224 190 242 198 242 212 C252 220 250 240 240 246 C236 258 216 262 206 256 C194 264 170 260 164 250 C158 248 156 244 156 240 Z" fill="#de8fac" stroke="#5d2440" stroke-width="1.7"/><g fill="none" stroke="#a15274" stroke-width="1.7" stroke-linecap="round"><path d="M206 196 C200 210 212 222 204 236"/><path d="M176 204 C184 212 174 222 182 230"/><path d="M226 200 C220 210 230 218 224 228"/><path d="M242 216 C232 220 238 230 232 234"/></g><circle cx="186" cy="246" r="11" fill="#fdfdf0" stroke="#5d2440" stroke-width="1.5"/><circle cx="188" cy="247" r="5.2" fill="#c9e04a"/><ellipse cx="188" cy="247" rx="1.7" ry="4.3" fill="#14171c"/><circle cx="221" cy="244" r="8" fill="#fdfdf0" stroke="#5d2440" stroke-width="1.5"/><circle cx="222" cy="245" r="3.8" fill="#c9e04a"/><ellipse cx="222" cy="245" rx="1.3" ry="3.1" fill="#14171c"/><path d="M191 268 Q203 286 215 268 Q203 274 191 268 Z" fill="#3b0f22" stroke="#3b0f22" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 let casEndPos=0;
 async function casFall(side,prize,pos){const st=$('czStage'),lad=$('czLadder');if(!st)return;
@@ -6136,7 +6144,7 @@ async function casFall(side,prize,pos){const st=$('czStage'),lad=$('czLadder');i
   if(!calm){[...lad.children].forEach((x,i)=>{if(i+1>pos){x.classList.add('gone');x.style.animationDelay=(0.3+0.03*(i+1-pos)).toFixed(2)+'s';}});lad.classList.add('snap');try{sfx('hit');}catch(_){}
     guy.classList.add('grab');await sleep(1000);guy.classList.remove('grab');guy.classList.add('fall');try{sfx('fall');}catch(_){}await sleep(720);st.classList.add('landed');try{sfx('ram');}catch(_){}await sleep(800);}
   else{guy.classList.add('fall');st.classList.add('landed');}
-  const line=t(CAS_SAD[prize]);bub.textContent='\u201c'+line+'\u201d';bub.hidden=false;note((prize==='H'?t('The hunter'):t('The guard'))+': '+line);await sleep(3000);
+  const line=t(CAS_SAD[prize]);bub.textContent='\u201c'+line+'\u201d';bub.hidden=false;note(casWho(prize)+': '+line);await sleep(3000);
   if(!calm){pz.classList.add('turn');await sleep(380);pz.classList.add('away');bub.classList.add('out');try{sfx('ride');}catch(_){}await sleep(1000);}
   else{pz.style.opacity='0';}
   bub.hidden=true;}
@@ -6151,7 +6159,7 @@ async function casWinScene(side,prize){const st=$('czStage');if(!st)return;
   st.hidden=false;const guy=st.querySelector('.czGuy'),pz=st.querySelector('.czPrize'),bub=st.querySelector('.czBub');
   if(!calm){void pz.offsetWidth;pz.classList.remove('in');guy.classList.add('cheer');try{sfx('ride');}catch(_){}await sleep(1150);try{sfx('born-big');}catch(_){}}
   else pz.classList.remove('in');
-  const line=t(CAS_GLAD);bub.textContent='\u201c'+line+'\u201d';bub.hidden=false;note((prize==='H'?t('The hunter'):t('The guard'))+': '+line);await sleep(2800);
+  const line=t(CAS_GLAD);bub.textContent='\u201c'+line+'\u201d';bub.hidden=false;note(casWho(prize)+': '+line);await sleep(2800);
   bub.classList.add('out');await sleep(450);bub.hidden=true;}
 
 /* ----- v1.148.0: the scene before the ladder (the user's idea and the user's two lines, 2026-12-01): a light flashes three times over the
@@ -6174,19 +6182,44 @@ async function casIntro(side){const b=$('board');if(!b)return;let el=$('czIntro'
   el.removeEventListener('pointerdown',onTap);el.hidden=true;el.innerHTML='';}
 
 // ----- the turn has come to `side`: called from afterAction, after the board is drawn and before the bot moves
+/* v1.149.0: THE CASINO PLANET (the user, 2026-12-01: "lets have the ladder come up more by if you drone lands on the space on the board after
+   the drone lands there the casino move to a new location lets have the siege drone as one of them you can get"). One square of the board
+   is the planet (S.casAt). The side whose drone stands on it at the end of a move gets the ladder, and the planet moves at once, whether
+   that side climbs or not. Claude's choices, his to change: the planet first shows at turn 5; it sits in the middle five rows, on a star
+   with no drone, 3 or more squares from where it was; a turret or an asteroid on it moves it; the bot does not walk to it on purpose.
+   The thin-fleet rule (three turns with one drone or none) still opens the ladder too. */
+const CAS_PLANET_FROM=8; // S.turnNo counts single moves: 8 is the start of turn 5
+const casOkList=()=>['H','G','X'].filter(casPrizeOk);
+function casPlanetPick(prev){const all=[];for(let r=3;r<=7;r++)for(let c=0;c<N;c++){if(droneAt(r,c)||isWall(r,c)||!isStar(S.grid[r][c]))continue;const k=key(r,c);if(k!==prev)all.push(k);}
+  if(!all.length)return null;let far=all;if(prev!=null){const [pr,pc]=rc(prev),f=all.filter(k=>{const [r,c]=rc(k);return Math.max(Math.abs(r-pr),Math.abs(c-pc))>=3;});if(f.length)far=f;}
+  return far[rnd(far.length)];}
+function casPlanetMove(first){S.casAt=casPlanetPick(S.casAt==null?null:S.casAt);if(S.casAt==null)return;const [r,c]=rc(S.casAt);
+  note(first?t('The sensors picked up a planet with lights at {0}. Land a drone on it and the Lucky Ladder opens.',sq(r,c)):t('The casino planet moved to {0}.',sq(r,c)));}
+function casPlanetTick(){if(S.casAt==null){if((S.turnNo||0)>=CAS_PLANET_FROM)casPlanetMove(true);return;}
+  const [r,c]=rc(S.casAt),d=droneAt(r,c);if(isWall(r,c)||!isStar(S.grid[r][c])||(d&&d.kind==='T'))casPlanetMove(false);}
+function casPlanetDraw(){const b=$('board');if(!b)return;for(const el of [...b.querySelectorAll('.casplanet')])el.remove();
+  if(!S||S.casAt==null||S.tut||S.lesson||!casinoOn())return;const [r,c]=rc(S.casAt),ce=cellEl(r,c);if(!ce||!ce.lastChild)return;const el=document.createElement('i');el.className='casplanet';el.innerHTML='<b></b>';ce.insertBefore(el,ce.lastChild);}
 async function casinoTurn(side){
   if(!S||S.over||S.tut||S.lesson||online||!casinoOn())return;if(typeof RP!=='undefined'&&RP)return;if(typeof simQuiet!=='undefined'&&simQuiet)return;
-  const okH=casPrizeOk('H'),okG=casPrizeOk('G');if(!okH&&!okG)return;
+  if(!casOkList().length)return;
+  casPlanetTick();
+  if(S.casAt!=null){const [r,c]=rc(S.casAt),d=droneAt(r,c);
+    if(d){const s=d.side,at=sq(r,c);casPlanetMove(false);save();renderAll();await casOpen(s,at);return;}}
+  save();renderAll();
   S.lowT=S.lowT||{1:0,2:0};if((S.lowT[side]||0)<CAS_TURNS)return;S.lowT[side]=0;
-  if(landOf(side)<CAS_STAKE||!cmdOf(side)||!casPlace(side))return;
-  const him=other(side),you=side===YOU;let prize=null;
+  await casOpen(side,null);}
+// the ladder opens for `side`: `at` is the planet's square when a drone landed on it, null for the thin-fleet rule
+async function casOpen(side,at){
+  const ok=casOkList(),him=other(side),you=side===YOU;let prize=null;
+  if(landOf(side)<CAS_STAKE||!cmdOf(side)||!casPlace(side)){if(at)note(you?t('Your drone landed on the casino planet at {0}, but the ladder needs 6 squares to stake.',at):t('{0} landed on the casino planet at {1}, but has fewer than 6 squares to stake.',who(side),at));return;}
   if(you){await casIntro(side);await casHelpAsk();let a;
-    for(;;){casShow(t('You have ended three turns with one drone or none. The Lucky Ladder is open: stake 6 of your squares on a climb. Win, and you get {0} beside your Command drone. Lose, and the 6 squares farthest from your Command drone go unclaimed. About 3 climbs in 10 win. Say no and it comes back after three more turns with one drone or none.',okH&&okG?t('a power 3 hunter with 2 missiles, or a power 3 guard,'):casName(okH?'H':'G')));casCall('open');try{sfx('ladder-open');}catch(_){}
+    const names=ok.map(casName),list=names.length>1?names.slice(0,-1).join(', ')+', '+t('or')+' '+names[names.length-1]+',':names[0];
+    for(;;){casShow((at?t('Your drone landed on the casino planet at {0}.',at):t('You have ended three turns with one drone or none.'))+' '+t('The Lucky Ladder is open: stake 6 of your squares on a climb. Win, and you get {0} beside your Command drone. Lose, and the 6 squares farthest from your Command drone go unclaimed. About 3 climbs in 10 win.',list)+' '+(at?t('Say no and nothing is lost. The planet has moved on either way.'):t('Say no and it comes back after three more turns with one drone or none.')));casCall('open');try{sfx('ladder-open');}catch(_){}
       if(casHelpOn())casHelp(casRules());
-      if(okG){const gc=casGuardColors(side);if(gc.length)casSay(t('A guard won now would ride {0}: the star under your Command drone and the stars to its left and right.',casColorNames(gc))+(gc.length<3&&casHelpOn()?' '+t('Three different stars there would give it three colors.'):''));}
-      a=await casBtns([okH&&['H',t('Climb for a hunter'),1],okG&&['G',t('Climb for a guard'),1],['no',t('No ladder for me')],['help',casHelpOn()?t('Hide the help'):t('Explain it')]].filter(Boolean));if(a!=='help')break;casHelpSet(!casHelpOn());}
+      if(ok.includes('G')){const gc=casGuardColors(side);if(gc.length)casSay(t('A guard won now would ride {0}: the star under your Command drone and the stars to its left and right.',casColorNames(gc))+(gc.length<3&&casHelpOn()?' '+t('Three different stars there would give it three colors.'):''));}
+      a=await casBtns([...ok.map(k=>[k,k==='H'?t('Climb for a hunter'):k==='G'?t('Climb for a guard'):t('Climb for a siege'),1]),['no',t('No ladder for me')],['help',casHelpOn()?t('Hide the help'):t('Explain it')]]);if(a!=='help')break;casHelpSet(!casHelpOn());}
     if(a==='no'){casHide();note(t('You passed on the Lucky Ladder.'));return;}prize=a;}
-  else{prize=casBotWants(side);if(!prize)return;if(!casPrizeOk(prize))prize=okH?'H':'G';await casIntro(side);}
+  else{prize=casBotWants(side);if(!prize){if(at)note(t('{0} landed on the casino planet at {1} and passed on the Lucky Ladder.',who(side),at));return;}if(!casPrizeOk(prize))prize=ok[0];await casIntro(side);}
   S.casLast=S.casLast||{};S.casLast[side]=S.turnNo;S.casBet=S.casBet||{1:0,2:0};
   let against=false;
   if(!S.casBet[him]&&landOf(him)>=CAS_STAKE*2){
@@ -7245,7 +7278,7 @@ function recPack(){
   return {g:S.grid.map(r=>r.map(v=>v<0?'.':v===ROCK?'%':String(v)).join('')).join(''),o:S.own.join(''),d:JSON.parse(JSON.stringify(S.drones)),
     m:[S.missiles[1],S.missiles[2]],th:S.throws?[S.throws[1]||0,S.throws[2]||0]:[0,0],tn:S.turnNo||0,tu:S.turn,c:[S.cmd[1],S.cmd[2]],
     w:S.wrecks&&Object.keys(S.wrecks).length?JSON.parse(JSON.stringify(S.wrecks)):0,fl:S.fields&&S.fields.length?JSON.parse(JSON.stringify(S.fields)):0,
-    wl:S.wall&&Object.keys(S.wall).length?JSON.parse(JSON.stringify(S.wall)):0,ov:S.over?{w:S.over.w,reason:S.over.reason}:0};}
+    wl:S.wall&&Object.keys(S.wall).length?JSON.parse(JSON.stringify(S.wall)):0,ov:S.over?{w:S.over.w,reason:S.over.reason}:0,cp:S.casAt!=null?S.casAt+1:0};} /* v1.149.0: cp = the casino planet's square + 1 */
 function recFrame(){try{if(RP||!S||S.lesson||simQuiet||(online&&net&&net.role==='spec'))return;
   if(!REC||REC.gid!==S.gid){let o=null;try{o=JSON.parse(localStorage.getItem('cc_rec')||'null');}catch(_){}
     if(o&&o.f&&o.gid===S.gid)REC=o;else{const base=JSON.parse(JSON.stringify(S));for(const k of ['log','last','ev','grid','own','drones','wrecks','fields','seen'])delete base[k];
@@ -7267,7 +7300,7 @@ async function recRead(code){try{const tx=String(code||'').replace(/\s+/g,'');co
 function recPick(){let cur=REC&&REC.f&&REC.f.length>1?REC:null,last=null;try{last=JSON.parse(localStorage.getItem('cc_rec_last')||'null');}catch(_){}return cur||(last&&last.f&&last.f.length>1?last:null);}
 function rpState(i){const R=RP.rec,f=R.f[i],log=[];for(let j=0;j<=i;j++)for(const x of (R.f[j].l||[]))log.unshift(x);
   return Object.assign({},JSON.parse(JSON.stringify(R.base)),{grid:(f.g.match(/.{11}/g)||[]).map(row=>Array.from(row).map(ch=>ch==='.'?-1:ch==='%'?ROCK:+ch)),own:Array.from(f.o).map(Number),
-    drones:JSON.parse(JSON.stringify(f.d)),missiles:{1:f.m[0],2:f.m[1]},throws:{1:f.th?f.th[0]:0,2:f.th?f.th[1]:0},turn:f.tu,turnNo:f.tn,cmd:{1:f.c[0],2:f.c[1]},wrecks:f.w||{},fields:f.fl||[],wall:f.wl||{},
+    drones:JSON.parse(JSON.stringify(f.d)),missiles:{1:f.m[0],2:f.m[1]},throws:{1:f.th?f.th[0]:0,2:f.th?f.th[1]:0},turn:f.tu,turnNo:f.tn,cmd:{1:f.c[0],2:f.c[1]},wrecks:f.w||{},fields:f.fl||[],wall:f.wl||{},casAt:f.cp?f.cp-1:null,
     seen:{1:[],2:[]},fog:0,over:null,timers:false,moveLeft:0,tut:false,lesson:null,story:null,auto:0,rated:true,log:log.slice(0,60),last:null,ev:[],gid:-1});}
 function rpDraw(){if(!RP)return;const R=RP.rec,i=RP.i,f=R.f[i],p=i>0?R.f[i-1]:null;S=rpState(i);sel=null;mode=null;pending=null;aimList=[];busy=true;renderAll();
   if(p){const dk=fr=>{const m={};for(const d of fr.d)m[d.r*N+d.c]=d.side+d.kind+(d.power||1);return m;},a=dk(p),b=dk(f);
