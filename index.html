@@ -560,6 +560,214 @@ body.lwatch #board,body.lwatch #acts{pointer-events:none}
 @keyframes czCallIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.czCall.pop{animation:none}}
 @media (max-width:480px){.casino .cz{font-size:15px;padding:10px 12px;gap:8px}.casino .czDice i{font-size:54px}.czCall{font-size:20px}.casino .czLadder span{padding:7px 0;font-size:16px}}
+/* v1.150.0: THE LADDER'S NEW LOOK (the user, 2026-12-01: "the ladder it should be straight up and down all 18 rungs in the row. The little
+   brain tentacle guy should have a small animation of 8 tentacle legs crawling up the ladder with each roll of the dice. The table should
+   look futuristic. The cards should be over to the side so you can see what cards you might be pulling from. The card when it is flipped
+   it should say WINNER or LOSER on it ... Flip cards one by one till you get to the card the player chose. lets spice it up.").
+   Three columns under the dealer's line: the ladder, the table with the dice, the rack of six cards. --rh is one rung's height, set by
+   casFit in casino.js so the whole card fits the screen; every other size here hangs off it. */
+.casino .cz [hidden]{display:none!important}
+.casino .cz{--rh:22px;--neo:#5fe3ff;--gold:#ffd27a;border:1px solid rgba(95,227,255,.55);border-top:3px solid var(--you);border-radius:14px;
+  background:linear-gradient(rgba(95,227,255,.04) 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,rgba(95,227,255,.04) 1px,transparent 1px) 0 0/22px 100%,linear-gradient(180deg,#0b1526 0,#070b14 100%);
+  box-shadow:0 10px 40px rgba(0,0,0,.75),0 0 0 1px rgba(232,166,59,.25),0 0 34px rgba(95,227,255,.22),inset 0 0 40px rgba(95,227,255,.06)}
+.casino .cz>b{letter-spacing:.22em;color:var(--gold);text-shadow:0 0 12px rgba(232,166,59,.8)}
+.casino .cz>b::before,.casino .cz>b::after{content:'';display:inline-block;width:40px;height:6px;margin:0 10px;vertical-align:middle;background:radial-gradient(circle,var(--gold) 0 2.4px,transparent 3px) 0 0/14px 6px;animation:czChase 1s steps(1) infinite}
+.casino .cz>b::after{animation-delay:.5s}
+@keyframes czChase{0%{opacity:1}50%{opacity:.25}}
+.casino .czCall{padding:8px 10px;border-radius:8px;background:linear-gradient(180deg,rgba(232,166,59,.16),rgba(232,166,59,.05));border:1px solid rgba(232,166,59,.5);box-shadow:0 0 16px rgba(232,166,59,.25),inset 0 0 12px rgba(232,166,59,.12);text-shadow:0 0 10px rgba(255,210,122,.75)}
+.casino .czCall.fact{font-size:15px;line-height:1.25;letter-spacing:.02em;text-transform:none}
+/* 2026-12-05: the announcer stands beside his words (the user: "We need to get that Announcer out of the back ground"), and the opening bit */
+.czHost{display:flex;align-items:flex-end;gap:10px;flex:none}.czHost[hidden]{display:none}
+.czAnn{flex:none;width:76px;height:85px;margin:0 0 -2px 2px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65));transition:width .25s ease,height .25s ease}
+.czAnn svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%}
+.czAnn .mo{opacity:0}.czAnn .bw{transition:transform .2s}.czAnn.up .bw{transform:translateY(-3px)}.czAnn.down .bw{transform:translateY(1.6px)}
+.czAnn.talk .mo{animation:czJawO .26s steps(1) infinite}.czAnn.talk .mc{animation:czJawC .26s steps(1) infinite}.czAnn.talk .hb{animation:czAnnBob .52s ease-in-out infinite alternate}
+@keyframes czJawO{0%{opacity:1}50%{opacity:0}}@keyframes czJawC{0%{opacity:0}50%{opacity:1}}@keyframes czAnnBob{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg) translateY(-1px)}}
+/* 2026-12-08: the announcer's parts and what he does (a-<act>, see CAS_ACT in casino.js). He blinks and glances about on his own. */
+.czAnn svg{transition:transform .2s}.czAnn .hd,.czAnn .hb{transform-origin:50px 88px}.czAnn .hd,.czAnn .bd{transition:transform .2s}.czAnn .hr{transform-origin:38px 28px}
+.czAnn .am{transform-origin:96px 110px;transition:transform .28s cubic-bezier(.3,1.7,.5,1)}
+.czAnn .bl,.czAnn .br,.czAnn .ey{transform-box:fill-box;transform-origin:50% 50%;transition:transform .18s}
+.czAnn .pp{transition:transform .18s;animation:czGlance 11s steps(1) infinite}
+.czAnn .ld{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:czBlink 4.3s linear infinite}
+.czAnn .st,.czAnn .gl,.czAnn .sw{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.czAnn .mo{transform-box:fill-box;transform-origin:50% 15%}
+@keyframes czBlink{0%,93%{transform:scaleY(0)}96%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes czGlance{0%,100%{transform:none}40%{transform:translate(-1.6px,.3px)}46%{transform:none}78%{transform:translate(1.5px,-.6px)}84%{transform:none}}
+@keyframes czHop{0%,100%{transform:none}18%{transform:scale(1.07,.88)}50%{transform:translateY(-14%) scale(.95,1.07) rotate(-3deg)}82%{transform:scale(1.05,.94)}}
+@keyframes czGlint{0%{opacity:0;transform:scale(0)}40%{opacity:1;transform:scale(1.5) rotate(45deg)}100%{opacity:0;transform:scale(0) rotate(90deg)}}
+@keyframes czStar{0%{opacity:0;transform:scale(.2)}30%{opacity:1;transform:scale(1.3) rotate(20deg)}100%{opacity:0;transform:translateY(-7px) scale(.7) rotate(60deg)}}
+@keyframes czFlop{50%{transform:rotate(-9deg) translateY(-1.5px)}}
+@keyframes czNod{50%{transform:translateY(2.5px) rotate(4deg)}}
+@keyframes czWince{0%{transform:none}15%{transform:translate(-3px,-2px) rotate(-10deg)}32%{transform:translate(2px,0) rotate(6deg)}48%{transform:translate(-2px,0) rotate(-4deg)}100%{transform:translateY(3px) rotate(5deg)}}
+@keyframes czSqueeze{0%,55%{transform:scaleY(1)}100%{transform:scaleY(.5)}}
+@keyframes czSlump{to{transform:scale(1.02,.93)}}
+@keyframes czShake{25%{transform:translateX(-3px) rotate(-5deg)}75%{transform:translateX(3px) rotate(5deg)}}
+@keyframes czWave{from{transform:translate(-2px,-15px) rotate(-12deg)}to{transform:translate(-9px,-21px) rotate(-30deg)}}
+@keyframes czTake{0%{transform:none}12%{transform:rotate(-5deg)}30%,42%{transform:rotate(9deg) translateX(4%)}56%{transform:rotate(-3deg)}76%,100%{transform:rotate(8deg) translateX(5%)}}
+@keyframes czShrug{35%,65%{transform:translateY(-4.5px)}}
+@keyframes czRoll{0%,100%{transform:none}25%{transform:translate(-1.6px,-1px)}50%{transform:translate(0,-1.9px)}75%{transform:translate(1.6px,-1px)}}
+@keyframes czTilt{35%,65%{transform:rotate(7deg) translateY(1px)}}
+@keyframes czDart{0%{transform:translate(-1.8px,-1px)}33%{transform:translate(1.8px,-1.2px)}66%{transform:translate(0,-1.9px)}}
+@keyframes czSweat{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translateY(13px)}}
+.czAnn.a-wow svg{animation:czHop .5s cubic-bezier(.3,0,.4,1) 2}.czAnn.a-wow .am{transform:translate(5px,-22px) rotate(8deg)}.czAnn.a-wow .ey{transform:scale(1.28)}.czAnn.a-wow .bw{transform:translateY(-5px)}
+.czAnn.a-wow .gl{animation:czGlint .7s ease-out 2}.czAnn.a-wow .st{animation:czStar .8s ease-out}.czAnn.a-wow .st.s2{animation-delay:.15s}.czAnn.a-wow .st.s3{animation-delay:.3s}.czAnn.a-wow .hr{animation:czFlop .5s 2}.czAnn.a-wow .mo{transform:scale(1.1,1.25)}
+.czAnn.a-yes .hd{animation:czNod .32s ease-in-out 2}.czAnn.a-yes .am{transform:translate(-1px,-8px) rotate(-6deg)}
+.czAnn.a-ouch .hd{animation:czWince .7s ease-out forwards}.czAnn.a-ouch .ld{animation:czSqueeze 1.5s ease-in forwards}.czAnn.a-ouch svg{animation:czSlump .7s ease-out forwards}.czAnn.a-ouch .am{transform:translate(2px,7px) rotate(8deg)}
+.czAnn.a-panic .hd{animation:czShake .16s linear 8}.czAnn.a-panic .am{animation:czWave .2s ease-in-out 8 alternate}.czAnn.a-panic .ey{transform:scale(1.3)}.czAnn.a-panic .bw{transform:translateY(-5px)}.czAnn.a-panic .sw{animation:czSweat .6s ease-in 3}.czAnn.a-panic .hr{animation:czFlop .32s 4}
+.czAnn.a-dead .ld{animation:none;transform:scaleY(.55)}.czAnn.a-dead .pp{animation:none;transform:translate(-1.8px,.4px)}.czAnn.a-dead .bw{transform:translateY(1.4px)}.czAnn.a-dead .hd{transform:rotate(-5deg)}.czAnn.a-dead .am{transform:translate(3px,6px) rotate(6deg)}.czAnn.a-dead.talk .hb{animation-duration:1.5s}
+.czAnn.a-what svg{animation:czTake .9s ease-out forwards}.czAnn.a-listen svg{transform:rotate(8deg) translateX(5%)}
+.czAnn.a-what .pp,.czAnn.a-listen .pp{animation:none;transform:translate(1.7px,1.3px)}.czAnn.a-what .ey{transform:scale(1.28)}.czAnn.a-what .br,.czAnn.a-listen .br{transform:translateY(-5px) rotate(-10deg)}.czAnn.a-what .bl,.czAnn.a-listen .bl{transform:translateY(1px)}
+.czAnn.a-shrug .bd{animation:czShrug .8s ease-in-out}.czAnn.a-shrug .pp{animation:czRoll .9s ease-in-out}.czAnn.a-shrug .hd{animation:czTilt .8s ease-in-out}.czAnn.a-shrug .am{transform:translate(4px,-6px) rotate(12deg)}
+.czAnn.a-watch svg{transform:rotate(-6deg) translateY(-3%) scale(1.06)}.czAnn.a-watch .pp{animation:czDart .26s steps(1) infinite}.czAnn.a-watch .bw{transform:translateY(-4px)}.czAnn.a-watch .ey{transform:scale(1.15)}.czAnn.a-watch .sw{animation:czSweat .6s ease-in infinite}.czAnn.a-watch .am{transform:translate(-5px,-4px) rotate(-8deg)}
+.czAnn.a-think .pp{animation:none;transform:translate(-1.3px,-1.7px)}.czAnn.a-think .br{transform:translateY(-3.5px) rotate(-10deg)}.czAnn.a-think .hd{transform:rotate(3deg)}
+.czAnn.a-peer .hd{transform:rotate(-8deg) translateY(-1px)}.czAnn.a-peer .pp{animation:none;transform:translate(.6px,-2px)}.czAnn.a-peer .bw{transform:translateY(-4px)}
+.czAnn.a-shout svg{animation:czHop .45s cubic-bezier(.3,0,.4,1)}.czAnn.a-shout .hd{transform:rotate(-9deg)}.czAnn.a-shout .am{transform:translate(-8px,-9px) rotate(-10deg)}.czAnn.a-shout .mo{transform:scale(1.15,1.3)}
+.czAnn.a-warn svg{transform:rotate(5deg) scale(1.05)}.czAnn.a-warn .hd{animation:czShake .5s ease-in-out 3}.czAnn.a-warn .ld{animation:none;transform:scaleY(.35)}
+.czHost .czCall{position:relative;flex:1;min-width:0;align-self:center}
+.czHost .czCall::before{content:'';position:absolute;left:-6px;bottom:16px;width:10px;height:10px;transform:rotate(45deg);background:#1d2530;border-left:1px solid rgba(232,166,59,.6);border-bottom:1px solid rgba(232,166,59,.6)}
+.czHost.big .czAnn{width:132px;height:148px}
+.casino .cz.tight #czText{display:none}
+/* the squares lost on a failed climb, shown back on the board */
+.cell.czLost{position:relative;z-index:3;animation:czLostFl .52s steps(1,end) 3;box-shadow:inset 0 0 0 3px #ff5a4d,0 0 12px #ff5a4d}
+@keyframes czLostFl{0%{filter:brightness(2.3) saturate(1.4)}50%{filter:brightness(.55)}100%{filter:brightness(.55)}}
+.cell.czGone{position:relative;z-index:3;animation:czGoneFl 1.3s ease-out both}
+@keyframes czGoneFl{0%{box-shadow:inset 0 0 0 3px #ff5a4d,0 0 16px #ff5a4d;filter:brightness(1.9)}60%{box-shadow:inset 0 0 0 3px #ff5a4d,0 0 6px #ff5a4d;filter:none}100%{box-shadow:inset 0 0 0 0 rgba(255,90,77,0);filter:none}}
+@media (prefers-reduced-motion:reduce){.cell.czLost,.cell.czGone{animation:none}}
+.czBit{position:relative;height:118px;flex:none}.czBit[hidden]{display:none}
+.czBitGuy{position:absolute;right:7%;bottom:0;width:96px;height:76px;transform-origin:50% 100%;animation:czBitIn .4s cubic-bezier(.2,1.5,.4,1);transition:transform .3s;filter:drop-shadow(0 2px 4px rgba(0,0,0,.65))}.czBitGuy svg{display:block;width:100%;height:100%;overflow:visible}
+.czBit.sad .czBitGuy{transform:scale(1.06,.8)}
+.czBitBub{position:absolute;right:calc(7% + 100px);bottom:40px;background:#e9eef4;color:#10161e;border-radius:10px;padding:6px 10px;font-size:13.5px;line-height:1.3;animation:barkIn .2s ease-out}.czBitBub[hidden]{display:none}
+.czBitBub b{font-family:var(--display);font-size:.82em;letter-spacing:.06em;text-transform:uppercase;color:#7a4a00}
+.czBitBub.cut{animation:czBitCut .4s ease-in forwards}
+@keyframes czBitIn{from{transform:translateY(40px) scale(.6);opacity:0}to{transform:none;opacity:1}}@keyframes czBitCut{0%{transform:none;opacity:1}30%{transform:translateX(-4px) rotate(-3deg)}100%{transform:translateY(14px) scale(.7);opacity:0}}
+@media (max-width:480px){.czAnn{width:62px;height:70px}.czHost{gap:8px}.czHost .czCall{font-size:17px}.czHost.big .czAnn{width:112px;height:126px}}
+@media (prefers-reduced-motion:reduce){.czAnn *,.czAnn svg,.czBitGuy,.czBitBub{animation:none!important;transition:none}.czBitBub.cut{opacity:.35}}
+.czCall.up{color:#fff3d0;border-color:var(--gold);box-shadow:0 0 26px rgba(255,210,122,.6),inset 0 0 14px rgba(255,210,122,.25)}
+.casino .czCall.down{color:#ff9a9a;border-color:rgba(229,72,77,.6);text-shadow:0 0 10px rgba(229,72,77,.7);box-shadow:0 0 16px rgba(229,72,77,.25);background:linear-gradient(180deg,rgba(229,72,77,.14),rgba(229,72,77,.04))}
+.czNote{margin:0;color:#e9eef4}
+.czTable{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:stretch;flex:none}
+/* the ladder: row 0 is the floor, rows 1 to 18 the rungs, drawn bottom to top */
+.casino .czLadder{position:relative;z-index:2;display:flex;flex-direction:column-reverse;gap:0;box-sizing:border-box;width:calc(var(--rh)*3.3 + 26px);padding:var(--rh) 6px 4px 0}
+/* the ladder is two halves, rungs 1 to 9 and 10 to 18, each with its own rails, so that a straight can break it in the middle */
+.czHalf{position:relative;display:flex;flex-direction:column-reverse;flex:none}
+.czHalf::before{content:'';position:absolute;left:25px;right:-1px;top:0;bottom:0;border:solid #46cfee;border-width:0 4px;box-shadow:-2px 0 10px rgba(95,227,255,.5),2px 0 10px rgba(95,227,255,.5),inset 3px 0 8px rgba(95,227,255,.22),inset -3px 0 8px rgba(95,227,255,.22);pointer-events:none}
+.czHalf.t::before{top:calc(var(--rh)*-.45);border-radius:3px 3px 0 0}
+.czRow{display:flex;align-items:center;height:var(--rh);flex:none}
+.czRow em{flex:none;width:22px;padding-right:7px;box-sizing:content-box;text-align:right;font-style:normal;font-family:var(--display);font-size:calc(var(--rh)*.6);line-height:1;color:#6f8499}
+.czRow .rg{flex:1;height:3px;border-radius:2px;background:rgba(95,227,255,.4);box-shadow:0 0 6px rgba(95,227,255,.35)}
+.czRow.w em{color:var(--gold);font-weight:700;text-shadow:0 0 8px rgba(255,210,122,.7)}
+.czRow.w .rg{height:5px;background:var(--gold);box-shadow:0 0 10px rgba(255,210,122,.9);animation:czGold 1.6s ease-in-out infinite}
+@keyframes czGold{50%{box-shadow:0 0 18px rgba(255,210,122,1),0 0 4px #fff}}
+.czRow.past .rg{background:var(--neo);box-shadow:0 0 9px var(--neo)}
+.czRow.on em{color:#fff;text-shadow:0 0 8px var(--neo)}
+.czRow.on .rg{background:#fff;box-shadow:0 0 12px #fff,0 0 22px var(--neo)}
+.czRow.w.on .rg{background:#fff6dd;box-shadow:0 0 14px var(--gold),0 0 30px var(--gold)}
+.czRow.floor{align-items:flex-end}.czRow.floor .rg{height:6px;border-radius:3px;margin:0 -5px 0 -3px;background:linear-gradient(90deg,#27405a,#4a7ea6,#27405a);box-shadow:0 0 8px rgba(95,227,255,.3)}
+/* the climber: --p is the rung it holds; its middle sits on that rung */
+.czClimb{--cw:calc(var(--rh)*3.5);position:absolute;z-index:2;left:calc(29px + (100% - 35px)/2);width:var(--cw);height:calc(var(--cw)*.867);margin-left:calc(var(--cw)/-2);bottom:max(1px,calc(var(--rh)*(var(--p,0) + .5) - var(--cw)*.433 + 4px));transition:bottom .16s linear;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.65))}
+.czClimb.them{filter:hue-rotate(150deg) drop-shadow(0 2px 4px rgba(0,0,0,.65))}
+.czCl{width:100%;height:100%;transform-origin:50% 60%}.czCl svg{display:block;width:100%;height:100%;overflow:visible}
+.czClimb .lg{animation:czLegIdle 2.4s ease-in-out infinite alternate}.czClimb .lg.b{animation-direction:alternate-reverse}
+.czClimb.crawl .lg{animation:czLeg .22s ease-in-out infinite alternate}.czClimb.crawl .lg.b{animation-direction:alternate-reverse}
+.czClimb.crawl .czCl{animation:czBob .22s ease-in-out infinite alternate}
+@keyframes czLegIdle{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes czLeg{from{transform:rotate(-19deg)}to{transform:rotate(16deg)}}
+@keyframes czBob{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.czClimb.grab .czCl{animation:czGrab .5s ease-in-out 2}
+.czClimb.fall{transition:bottom .9s cubic-bezier(.55,0,1,.7)}.czClimb.fall .czCl{animation:czSpin .9s linear forwards}
+@keyframes czSpin{to{transform:rotate(810deg)}}
+/* the straight scene (the user, 2026-12-01: "A straight was rolled. the old ladder busted under you. Ladder breaks in half and goes poof
+   and you guy starts spinning to the ground. splat then Fart noise. 'Get out of here.' 'Cleaning bots get in here.'") */
+.czLadder.brk .czHalf.t{transform-origin:100% 100%;animation:czBrkT .75s cubic-bezier(.5,0,.9,.6) forwards}
+.czLadder.brk .czHalf.b{transform-origin:0 100%;animation:czBrkB .75s cubic-bezier(.5,0,.9,.6) forwards}
+@keyframes czBrkT{0%{transform:none}10%{transform:translateX(-3px) rotate(-3deg)}20%{transform:translateX(3px) rotate(3deg)}30%{transform:translateX(-2px) rotate(-2deg)}100%{transform:translate(8%,10%) rotate(36deg)}}
+@keyframes czBrkB{0%{transform:none}10%{transform:translateX(3px)}20%{transform:translateX(-3px)}30%{transform:translateX(2px)}100%{transform:rotate(-9deg)}}
+.czLadder.poofed .czHalf{opacity:0;transition:opacity .3s}
+.czPuff{position:absolute;z-index:3;left:calc(29px + (100% - 35px)/2);bottom:calc(var(--rh)*var(--b,10) + 4px);width:calc(var(--rh)*1.5);aspect-ratio:1;margin:calc(var(--rh)*-.75);border-radius:50%;background:radial-gradient(circle,#eef7fc 0,#a5bccb 58%,transparent 72%);opacity:0;pointer-events:none;animation:czPuff .85s ease-out var(--d,0s) forwards}
+@keyframes czPuff{0%{opacity:.95;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(var(--x,0),var(--y,-20px)) scale(2.5)}}
+/* over the top (the user, 2026-12-01): the wall the ladder leans on, and the climber going over it */
+.casino .czLadder::before{content:'';position:absolute;z-index:1;left:12px;right:-4px;top:calc(var(--rh)*.26);height:7px;border-radius:3px;background:linear-gradient(180deg,#a9c6da,#3b5670);box-shadow:0 0 10px rgba(95,227,255,.45),0 3px 0 rgba(0,0,0,.35);pointer-events:none}
+.czClimb.over{transition:bottom .55s ease-in}
+.czClimb.goneover .czCl{animation:czOver .5s ease-in forwards}
+@keyframes czOver{to{transform:translateY(-45%) scale(.2);opacity:0}}
+.czLadder.landq .czClimb .czCl{animation:czLand .45s ease-out}
+.czBub b{font-family:var(--display);font-size:.82em;letter-spacing:.06em;text-transform:uppercase;color:#7a4a00}
+.czClimb.splat .czCl{transform-origin:50% 96%;transform:scale(1.4,.28);animation:czSplat .22s ease-out}
+@keyframes czSplat{from{transform:scale(.85,1.25)}to{transform:scale(1.4,.28)}}
+.czClimb.swept{transition:margin-left 1.2s ease-in,opacity .4s ease-in .85s;margin-left:calc(var(--cw)*-2.6);opacity:0}
+.czBot{position:absolute;z-index:4;bottom:3px;left:140%;width:calc(var(--rh)*2);pointer-events:none;transition:left .8s ease-out}
+.czBot svg{display:block;width:100%;height:auto;overflow:visible}
+.czBot.b2{left:185%;transition-delay:.12s}
+.czBot.in{left:80%}.czBot.b2.in{left:122%}
+.czBot.go{left:-80%;opacity:0;transition:left 1.2s ease-in,opacity .4s ease-in .85s}.czBot.b2.go{left:-38%}
+.czBot .br{transform-origin:5px 40px;animation:czBrush .16s linear infinite alternate}
+@keyframes czBrush{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.czLadder .czPoof{width:13px;height:13px}.czLadder .czPoof.b{width:10px;height:10px}.czLadder .czPoof.c{width:9px;height:9px}
+.czClimb.cheer .czCl{animation:czCheer .46s ease-in-out 5}
+.czLadder .czPoof{left:58%;bottom:calc(var(--rh)*.5)}.czLadder .czPoof.b{left:74%;bottom:calc(var(--rh)*.9)}.czLadder .czPoof.c{left:44%;bottom:calc(var(--rh)*.3)}
+.czLadder.landed .czPoof{animation:czPoof 1.3s ease-out .2s 2}.czLadder.landed .czPoof.b{animation-delay:.45s}.czLadder.landed .czPoof.c{animation-delay:.7s}
+.czLadder.snap .czRow .rg{animation:czShake .3s linear}.czLadder.snap .czRow.gone .rg{animation:czDrop2 .7s ease-in forwards}.czLadder.snap .czRow.gone em{opacity:.3;transition:opacity .6s}
+@keyframes czDrop2{0%{transform:none}15%{transform:translateX(-3px) rotate(-4deg)}100%{transform:translateY(calc(var(--rh)*3)) rotate(26deg);opacity:0}}
+.czLadder.won .czRow.on .rg,.czLadder.won .czRow.on em{animation:czWinRung .3s steps(1) 8}
+@keyframes czWinRung{50%{opacity:.25}}
+.czSpk{position:absolute;z-index:3;left:calc(29px + (100% - 35px)/2);bottom:calc(var(--rh)*(var(--p,0) + .5) + 4px);width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);opacity:0;pointer-events:none;animation:czSpk .9s ease-out var(--d,0s) 2}
+.czSpk.n{background:var(--neo);box-shadow:0 0 8px var(--neo)}.czSpk.wt{background:#fff;box-shadow:0 0 8px #fff}
+@keyframes czSpk{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--rh)*-4.5)) scale(.4)}}
+/* the table */
+.czMid{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;padding:10px 8px;border-radius:14px;border:1px solid rgba(95,227,255,.45);overflow:hidden;
+  background:radial-gradient(ellipse at 50% 46%,rgba(95,227,255,.2) 0,rgba(20,50,80,.25) 42%,rgba(6,10,18,.72) 100%),repeating-linear-gradient(60deg,rgba(95,227,255,.07) 0 1px,transparent 1px 16px),repeating-linear-gradient(-60deg,rgba(95,227,255,.07) 0 1px,transparent 1px 16px);
+  box-shadow:inset 0 0 26px rgba(95,227,255,.22),0 0 14px rgba(95,227,255,.18)}
+.czMid::before{content:'';position:absolute;left:50%;top:44%;width:min(86%,calc(var(--rh)*11));aspect-ratio:1;border-radius:50%;border:2px dashed rgba(95,227,255,.3);box-shadow:0 0 18px rgba(95,227,255,.18),inset 0 0 18px rgba(95,227,255,.14);transform:translate(-50%,-50%);animation:czRing 22s linear infinite;pointer-events:none}
+@keyframes czRing{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.czMid::after{content:'';position:absolute;left:0;right:0;top:0;height:28%;background:linear-gradient(180deg,transparent,rgba(95,227,255,.09),transparent);animation:czScan 5s linear infinite;pointer-events:none}
+@keyframes czScan{from{transform:translateY(-100%)}to{transform:translateY(460%)}}
+.casino .czDice{position:relative;z-index:1;display:flex;gap:calc(var(--rh)*.4);justify-content:center}
+.czDie{--ds:clamp(32px,calc(var(--rh)*2.3),64px);flex:none;width:var(--ds);height:var(--ds);border-radius:22%;background:linear-gradient(145deg,#f4fbff 0,#b4d0e4 100%);box-shadow:0 0 0 2px rgba(95,227,255,.75),0 0 16px rgba(95,227,255,.55),inset -3px -4px 8px rgba(20,50,80,.35),0 6px 10px rgba(0,0,0,.5)}
+.czDie svg{display:block;width:100%;height:100%}.czDie circle{fill:#0d2233}
+.czDie.blank{background:rgba(95,227,255,.08);box-shadow:0 0 0 2px rgba(95,227,255,.35),inset 0 0 12px rgba(95,227,255,.2)}
+.czDie.roll{animation:czRoll .3s linear infinite}.czDie.roll:nth-child(2){animation-duration:.24s;animation-direction:reverse}.czDie.roll:nth-child(3){animation-duration:.36s}
+@keyframes czRoll{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-24%) rotate(90deg)}50%{transform:translateY(0) rotate(180deg)}75%{transform:translateY(-14%) rotate(270deg)}100%{transform:translateY(0) rotate(360deg)}}
+.czDie.land{animation:czLandDie .3s cubic-bezier(.2,1.6,.4,1)}
+@keyframes czLandDie{from{transform:scale(1.35) rotate(-12deg)}to{transform:none}}
+.czDie.hot{background:linear-gradient(145deg,#fff6dc,#ffd27a);box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(255,210,122,.9),inset -3px -4px 8px rgba(90,50,0,.3),0 6px 10px rgba(0,0,0,.5)}.czDie.hot circle{fill:#3a2300}
+.czDie.dim{opacity:.5}
+.czDie.bad{background:linear-gradient(145deg,#ffe0e0,#f08a8a);box-shadow:0 0 0 2px #e5484d,0 0 20px rgba(229,72,77,.7),0 6px 10px rgba(0,0,0,.5)}.czDie.bad circle{fill:#4a0d10}
+/* the prize, shown over the table for the whole climb */
+.czShow{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:6px}
+.czShow span{font-family:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 8px rgba(255,210,122,.7)}
+.czShowDr{position:relative;width:clamp(54px,calc(var(--rh)*3.1),78px);aspect-ratio:1;margin-top:calc(var(--rh)*1.25);animation:czHover 2.6s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,210,122,.55))}
+.czShowDr .dr{position:absolute;inset:0;border-radius:50%}
+.czShow::after{content:'';width:clamp(60px,calc(var(--rh)*3.6),90px);height:8px;margin-top:2px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,210,122,.75) 0,rgba(255,210,122,.2) 45%,transparent 72%);animation:czGlowPad 2.6s ease-in-out infinite}
+@keyframes czHover{50%{transform:translateY(-7px)}}
+@keyframes czGlowPad{50%{opacity:.45;transform:scaleX(.8)}}
+.casino .czSay{position:relative;z-index:1;margin:0;text-align:center;font-size:.93em;line-height:1.3;color:#d5ecf7;min-height:2.6em}
+.casino .czStage{position:relative;z-index:1;width:100%;height:max(150px,calc(var(--rh)*8));background:none;border:0;overflow:hidden}
+.casino .czStage .czPrize{right:auto;left:50%;margin-left:-35px;bottom:8px}
+.casino .czStage .czBub{left:2%;right:2%;top:4px;max-width:none}
+/* the rack of six cards, face up until a card is asked for */
+.czDeck{display:flex;flex-direction:column;gap:6px;width:clamp(56px,calc(var(--rh)*3.4),96px)}
+.czDeckLbl{display:flex;align-items:center;justify-content:center;min-height:2.4em;text-align:center;font-family:var(--display);font-size:11px;line-height:1.2;letter-spacing:.07em;text-transform:uppercase;color:var(--neo)}
+.casino .czCards{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}
+.czCd{position:relative;flex:1;min-height:26px;max-height:72px;padding:0;border:0;background:none;perspective:320px;cursor:default;transition:transform .25s;-webkit-tap-highlight-color:transparent}
+.czCd:disabled{opacity:1}
+.czCd .cf{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .42s cubic-bezier(.3,1.3,.5,1)}
+.czCd.down .cf{transform:rotateY(180deg)}
+.czCd .fr,.czCd .bk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:7px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-family:var(--display);font-weight:700;letter-spacing:.03em;line-height:1.05;text-transform:uppercase}
+.czCd .bk{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#123049 0 6px,#0d2236 6px 12px);border:1.5px solid var(--neo);color:var(--neo);font-size:calc(var(--rh)*.9);box-shadow:inset 0 0 10px rgba(95,227,255,.35)}
+.czCd .fr i{font-style:normal;font-size:calc(var(--rh)*.7);line-height:1}.czCd .fr b{font-size:clamp(9.5px,calc(var(--rh)*.5),13px)}
+.czCd.l .fr{background:linear-gradient(160deg,#1a2330,#0e141d);border:1.5px solid #46586c;color:#8fa0b2}
+.czCd.w .fr{background:linear-gradient(160deg,#5a3d06,#2b1c00);border:1.5px solid var(--gold);color:var(--gold);box-shadow:0 0 12px rgba(255,210,122,.5),inset 0 0 10px rgba(255,210,122,.25);text-shadow:0 0 8px rgba(255,210,122,.7)}
+.czCd.turn .cf{animation:czTurn .4s ease-in-out}
+@keyframes czTurn{0%,100%{transform:rotateY(0)}50%{transform:rotateY(90deg)}}
+.czCards.shuf .czCd{animation:czShuf .3s ease-in-out 3}.czCards.shuf .czCd:nth-child(even){animation-direction:reverse}
+@keyframes czShuf{0%,100%{transform:none}50%{transform:translateY(55%) scale(.9)}}
+.czCards.live .czCd{cursor:pointer}.czCards.live .czCd .bk{animation:czLive 1s ease-in-out infinite}.czCards.live .czCd:nth-child(even) .bk{animation-delay:.5s}
+@keyframes czLive{50%{border-color:#fff;box-shadow:inset 0 0 10px rgba(95,227,255,.35),0 0 14px var(--neo)}}
+.czCd.pick{z-index:2;transform:translateX(-7px) scale(1.07)}.czCd.pick .bk,.czCd.pick .fr{outline:2px solid #fff;outline-offset:1px}
+.czCd.won .fr{animation:czWonCard .3s steps(1) 6}
+@keyframes czWonCard{50%{filter:brightness(1.9)}}
+@media (max-width:380px){.czTable{gap:5px}.czMid{padding:8px 4px}.casino .cz>b::before,.casino .cz>b::after{width:26px;margin:0 6px}}
+@media (prefers-reduced-motion:reduce){.czCd .cf,.czClimb,.czCd{transition:none}.czDie.roll,.czDie.land,.czMid::before,.czMid::after,.czClimb .lg,.czClimb .czCl,.czRow.w .rg,.casino .cz>b::before,.casino .cz>b::after,.czCards.shuf .czCd,.czCards.live .czCd .bk,.czSpk,.czShowDr,.czShow::after,.czHalf,.czPuff,.czBot .br{animation:none!important}}
 /* v1.148.0: the scene before the Lucky Ladder (user: "right when the casino is about to come up. you see some flashing light. Then you say
    this space is supposed to lifeless. This sensors say I need to investigate this planet. Little animation."). casIntro in casino.js. */
 .czIntro{position:fixed;z-index:61;overflow:hidden;box-sizing:border-box;border-radius:10px;background:radial-gradient(circle at 50% 38%,#122038 0,#04070c 72%);border:2px solid var(--you);box-shadow:0 10px 40px rgba(0,0,0,.7);cursor:pointer;animation:cziIn .25s ease-out}
@@ -708,7 +916,7 @@ body.replay{padding-bottom:170px}body.replay .acts,body.replay header button,bod
   <div class="field"><span class="lbl">Hunters</span><label><input type="checkbox" id="inHWreck" checked> reload from wrecks: a hunter is born with 2 missiles and takes one from each wreck it stands on. Untick for the old rule, loading at the Command drone. Counts from your next new game.</label></div>
   <div class="field"><span class="lbl">Siege field</span><label><input type="checkbox" id="inJam" checked> a bomb stacked onto a siege drone lets it place a field: tap the siege, press Place the field, then tap a square. For eight turns, enemy drones in the 3 × 3 around that square move only 1 square a turn and cannot fire. Untick for the old rule, a shield on one drone. Counts from your next new game.</label></div>
   <div class="field"><span class="lbl">Wrecks</span><label><input type="checkbox" id="inWClean" checked> other drones clear them: a drone that is not a hunter clears a wreck by ending a move on it, and the missile goes to the Command drone, toward a turret. Untick to leave wrecks to hunters only. Counts from your next new game.</label></div>
-  <div class="field"><span class="lbl">New stars</span><label><input type="checkbox" id="inCalm" checked> fall in calm: a new star takes a color that few of the stars around its square have, so fewer chain reactions break out and fewer drones are built by luck. Untick for the old rule, any color. Counts from your next new game.</label></div>
+  <div class="field"><span class="lbl">New stars</span><label><input type="checkbox" id="inCalm" checked> fall in calm: one new star in three takes a color that few of the stars around its square have, so fewer chain reactions break out and fewer drones are built by luck, and the board keeps its mix of colors. Untick for the old rule, any color. Counts from your next new game.</label></div>
   <div class="field"><span class="lbl">Lines of 3</span><label><input type="checkbox" id="inSwap3" checked> a swap may make a plain line of 3, which clears and builds nothing. Untick and every swap must build a drone; if you have only your Command drone and no such swap, the stars are reshuffled. Counts from your next new game.</label></div>
   <div class="field" hidden><span class="lbl">Salvage</span><label><input type="checkbox" id="inSalvage"> missiles stay in the wreck until a drone stands on it</label></div>
   <h3 class="sgrp">Your games</h3>
@@ -738,7 +946,7 @@ body.replay{padding-bottom:170px}body.replay .acts,body.replay header button,bod
 <main>
   <div class="boardwrap">
     <div class="landbar" id="landbar"><span class="lbY"><span id="lbN1"></span><b id="lb1"></b></span><span class="lbT" id="lbT"></span><span class="lbB"><b id="lb2"></b><span id="lbN2"></span></span></div>
-    <div class="board" id="board"><div id="telepop" class="telepop" hidden><div class="tp"><b>This game sends play notes</b><p id="teleNew" hidden></p><p>To make the game better, it sends us short anonymous play notes: how long you play, which modes you try (story, free play, two phones, the coached game), which lessons and the film you open and finish, how your games end and how many turns they take, the order you did those in, what you change in Settings, whether an invite link brought you here, and the game version. A random install number tells returning players apart.</p><p>No name, no email, no location, nothing you type. You can turn the notes off any time in Settings, under Share play notes.</p><div class="rb"><button type="button" id="teleYes" class="primary">OK, I accept</button><button type="button" id="teleNo" hidden>No thanks</button></div></div></div><div id="setpop" class="telepop" hidden><div class="tp"><b id="setpopH"></b><p id="setpopP"></p><p id="setpopL" hidden></p><div class="rb"><button type="button" id="setpopGo" class="primary"></button><button type="button" id="setpopNo"></button></div></div></div><div id="rockpop" class="rockpop" hidden><i class="asteroid v1"></i><div class="rk"><b>Asteroid ready<span id="rockN"></span></b><p>Use your Command drone's mass driver and throw an asteroid. Save this mission from becoming a catastrophe.</p><p class="rq">Pick a block of nine squares to fire at.</p><div class="rb"><button type="button" id="rockPick" class="primary">Pick the block</button><button type="button" id="rockLater">Later</button></div></div></div><div id="casino" class="casino" hidden><div class="cz"><b>Lucky Ladder</b><p id="czText"></p><p id="czCall" class="czCall" hidden></p><div id="czLadder" class="czLadder" hidden></div><div id="czDice" class="czDice" hidden></div><div id="czStage" class="czStage" hidden></div><p id="czSay" class="czSay"></p><div id="czCards" class="czCards" hidden></div><p id="czHelp" class="czHelp" hidden></p><div id="czBtns" class="rb"></div></div></div><div id="bark" class="bark" hidden><div class="dr s2"></div><div class="bk"><b id="barkWho"></b><span id="barkText"></span></div></div><div id="over"><div class="card"><h2 id="overTitle"></h2><div id="overText"></div><div class="overbtns"><button id="btnAgain" class="primary">New game</button><button id="btnStoryNext" class="primary" hidden>Next sector</button><button id="btnStoryRetry" class="primary" hidden>Retry</button><button id="btnStoryMap" hidden>Story map</button><button id="btnSaveOver" class="primary" style="background:var(--panel2);color:var(--text);border-color:var(--you)" hidden>Save this game</button></div></div></div><div id="netwait"><div class="card"><h2 id="netwaitTitle"></h2><div id="netwaitText"></div><button type="button" id="btnNetCancel" style="margin-top:12px">Leave</button></div></div></div>
+    <div class="board" id="board"><div id="telepop" class="telepop" hidden><div class="tp"><b>This game sends play notes</b><p id="teleNew" hidden></p><p>To make the game better, it sends us short anonymous play notes: how long you play, which modes you try (story, free play, two phones, the coached game), which lessons and the film you open and finish, how your games end and how many turns they take, the order you did those in, what you change in Settings, whether an invite link brought you here, and the game version. A random install number tells returning players apart.</p><p>No name, no email, no location, nothing you type. You can turn the notes off any time in Settings, under Share play notes.</p><div class="rb"><button type="button" id="teleYes" class="primary">OK, I accept</button><button type="button" id="teleNo" hidden>No thanks</button></div></div></div><div id="setpop" class="telepop" hidden><div class="tp"><b id="setpopH"></b><p id="setpopP"></p><p id="setpopL" hidden></p><div class="rb"><button type="button" id="setpopGo" class="primary"></button><button type="button" id="setpopNo"></button></div></div></div><div id="rockpop" class="rockpop" hidden><i class="asteroid v1"></i><div class="rk"><b>Asteroid ready<span id="rockN"></span></b><p>Use your Command drone's mass driver and throw an asteroid. Save this mission from becoming a catastrophe.</p><p class="rq">Pick a block of nine squares to fire at.</p><div class="rb"><button type="button" id="rockPick" class="primary">Pick the block</button><button type="button" id="rockLater">Later</button></div></div></div><div id="casino" class="casino" hidden><div class="cz"><b>Lucky Ladder</b><p id="czText"></p><div id="czHost" class="czHost" hidden><div id="czAnn" class="czAnn"></div><p id="czCall" class="czCall" hidden></p></div><div id="czBit" class="czBit" hidden></div><p id="czNote" class="czNote" hidden></p><div id="czTable" class="czTable" hidden><div id="czLadder" class="czLadder"></div><div class="czMid"><div id="czShow" class="czShow" hidden></div><div id="czDice" class="czDice" hidden></div><div id="czStage" class="czStage" hidden></div><p id="czSay" class="czSay"></p></div><div class="czDeck"><span id="czDeckLbl" class="czDeckLbl"></span><div id="czCards" class="czCards"></div></div></div><p id="czHelp" class="czHelp" hidden></p><div id="czBtns" class="rb"></div></div></div><div id="bark" class="bark" hidden><div class="dr s2"></div><div class="bk"><b id="barkWho"></b><span id="barkText"></span></div></div><div id="over"><div class="card"><h2 id="overTitle"></h2><div id="overText"></div><div class="overbtns"><button id="btnAgain" class="primary">New game</button><button id="btnStoryNext" class="primary" hidden>Next sector</button><button id="btnStoryRetry" class="primary" hidden>Retry</button><button id="btnStoryMap" hidden>Story map</button><button id="btnSaveOver" class="primary" style="background:var(--panel2);color:var(--text);border-color:var(--you)" hidden>Save this game</button></div></div></div><div id="netwait"><div class="card"><h2 id="netwaitTitle"></h2><div id="netwaitText"></div><button type="button" id="btnNetCancel" style="margin-top:12px">Leave</button></div></div></div>
     <div class="legend" id="legend"><b>M</b> command drone · <b>S</b> scout · <b>G</b> guard · <b>R</b> raider · <b>H</b> hunter · <b>W</b> warp · <b>X</b> siege · <b>B</b> bomb</div>
     <div class="tipcard" id="dtip" hidden></div>
     <div class="acthint" id="acthint"></div>
@@ -2414,7 +2622,7 @@ const FR={
 "That setting starts with the next game.": "Ce réglage commence avec la prochaine partie.",
 "New game laid out with your settings.": "Nouvelle partie préparée avec vos réglages.",
 "New stars": "Nouvelles étoiles",
-"fall in calm: a new star takes a color that few of the stars around its square have, so fewer chain reactions break out and fewer drones are built by luck. Untick for the old rule, any color. Counts from your next new game.": "arrivent calmes : une nouvelle étoile prend une couleur que peu d'étoiles autour de sa case ont ; moins de réactions en chaîne et moins de drones construits par chance. Décochez pour l'ancienne règle, n'importe quelle couleur. Compte à partir de votre prochaine partie.",
+"fall in calm: one new star in three takes a color that few of the stars around its square have, so fewer chain reactions break out and fewer drones are built by luck, and the board keeps its mix of colors. Untick for the old rule, any color. Counts from your next new game.": "arrivent calmes : une nouvelle étoile sur trois prend une couleur que peu d'étoiles autour de sa case ont ; moins de réactions en chaîne et moins de drones construits par chance, et le plateau garde son mélange de couleurs. Décochez pour l'ancienne règle, n'importe quelle couleur. Compte à partir de votre prochaine partie.",
 "Lines of 3": "Lignes de 3",
 "a swap may make a plain line of 3, which clears and builds nothing. Untick and every swap must build a drone; if you have only your Command drone and no such swap, the stars are reshuffled. Counts from your next new game.": "un échange peut faire une simple ligne de 3, qui disparaît sans rien construire. Décochez et chaque échange doit construire un drone ; s'il ne vous reste que votre drone de commandement et aucun échange de ce genre, les étoiles sont remélangées. Compte à partir de votre prochaine partie.",
 "A line of 3 builds nothing. With this rule a swap must make a drone.": "Une ligne de 3 ne construit rien. Avec cette règle, un échange doit faire un drone.",
@@ -3720,7 +3928,7 @@ const ES={
 "That setting starts with the next game.": "Ese ajuste empieza con la próxima partida.",
 "New game laid out with your settings.": "Nueva partida preparada con tus ajustes.",
 "New stars": "Estrellas nuevas",
-"fall in calm: a new star takes a color that few of the stars around its square have, so fewer chain reactions break out and fewer drones are built by luck. Untick for the old rule, any color. Counts from your next new game.": "llegan tranquilas: una estrella nueva toma un color que pocas estrellas alrededor de su casilla tienen; menos reacciones en cadena y menos drones construidos por suerte. Desmarca para la regla anterior, cualquier color. Cuenta desde tu próxima partida.",
+"fall in calm: one new star in three takes a color that few of the stars around its square have, so fewer chain reactions break out and fewer drones are built by luck, and the board keeps its mix of colors. Untick for the old rule, any color. Counts from your next new game.": "llegan tranquilas: una de cada tres estrellas nuevas toma un color que pocas estrellas alrededor de su casilla tienen; menos reacciones en cadena y menos drones construidos por suerte, y el tablero conserva su mezcla de colores. Desmarca para la regla anterior, cualquier color. Cuenta desde tu próxima partida.",
 "Lines of 3": "Líneas de 3",
 "a swap may make a plain line of 3, which clears and builds nothing. Untick and every swap must build a drone; if you have only your Command drone and no such swap, the stars are reshuffled. Counts from your next new game.": "un intercambio puede hacer una simple línea de 3, que desaparece sin construir nada. Desmarca y cada intercambio debe construir un dron; si solo te queda tu dron de mando y ningún intercambio así, las estrellas se barajan. Cuenta desde tu próxima partida.",
 "A line of 3 builds nothing. With this rule a swap must make a drone.": "Una línea de 3 no construye nada. Con esta regla, un intercambio debe hacer un dron.",
@@ -3817,8 +4025,8 @@ const ES={
 // ================= Constellation Commander, one board =================
 // Rules: see rules.html (second draft, 2026-09-27). One 11x11 board, stars born at the seam row,
 // fog of war, drones born where the shape was made, free rides on their own star color.
-const VERSION='1.149.0';
-const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
+const VERSION='1.150.0';
+const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
 let simQuiet=false; // true while the bot tries a move on a copy of the board: no sounds, no boss lines, no ratings
 const N=11,KINDS=5,ROCK=9,SEAM=5,YOU=1,BOT=2,MAXP=3,MAXD=9,RANGE=5,WIN_DEFAULT=69,HUNTER_STEPS=2,FUSE=3;
 const KNAME=LANG==='fr'?KNAME_FR:LANG==='es'?KNAME_ES:['red','gold','green','blue','violet'];
@@ -3853,6 +4061,11 @@ const poss=side=>side===YOU?'Your':SNAME[BOT]+"'s";
 // ---------- state ----------
 /* v1.117.0: in a lesson a new star takes a color none of its neighbors has (side neighbors count most), so the stars that fall in after a swap or
    a blast never line up into a drone nobody asked for. A real game keeps pickSafe and its luck. */
+/* v1.150.0 (user: "we have to change calm to something not so uniform. at the end of the game it has the stars in absolute pattern ... may be
+   calm every 3rd drop in"). With every new star calm, two stars in three ended with no like color around them and the board had about 4
+   drone-building swaps on it. Now in a game every third new star is calm and the other two take the old pick (tools/calm_mix_test.py has the
+   numbers). A lesson keeps every new star calm: its boards are built on that. */
+let calmN=0;const CALM_EVERY=3;
 function pickCalm(g,r,c){let best=0,bs=1e9;const k0=rnd(KINDS);for(let n=0;n<KINDS;n++){const k=(k0+n)%KINDS;let sc=0;
   for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const a=r+dr,b=c+dc;if(a<0||b<0||a>=N||b>=N)continue;if(g[a][b]===k)sc+=(dr===0||dc===0)?10:1;}
   if(sc<bs){bs=sc;best=k;}}return best;}
@@ -4068,7 +4281,7 @@ function gravity(g,side){
       const kept=[];for(const i of order)if(g[i][c]>=0)kept.push([g[i][c],i]);
       for(let j=0;j<order.length;j++){const i=order[j];
         if(j<kept.length){g[i][c]=kept[j][0];if(kept[j][1]!==i)fall.set(key(i,c),i-kept[j][1]);}
-        else{g[i][c]=(S&&(S.lesson||S.calm))?pickCalm(g,i,c):pickSafe(g,i,c);born.add(key(i,c));const far=down?r-1:e;fall.set(key(i,c),i-far);}}
+        else{g[i][c]=(S&&(S.lesson||(S.calm&&++calmN%CALM_EVERY===0)))?pickCalm(g,i,c):pickSafe(g,i,c);born.add(key(i,c));const far=down?r-1:e;fall.set(key(i,c),i-far);}}
       r=e;
     }
   }
@@ -5370,7 +5583,7 @@ function gameText(){const rows=[];for(let r=0;r<N;r++){let s='';for(let c=0;c<N;
   const dl=side=>dronesOf(side).map(d=>LETTER[d.kind]+' '+sq(d.r,d.c)+(d.power>1?' p'+d.power:'')+(d.ammo?' m'+d.ammo:'')+(d.kind==='C'?' c'+(d.claims||0):'')+(d.shield?' shielded':'')+(d.fuse!=null?' fuse'+d.fuse:'')).join(', ')||'none';
   let ahead='auto';try{ahead=localStorage.getItem('cc_ahead')||'auto';}catch(_){}
   const mode=S.tut?'coached':S.story?'story '+S.story:(typeof online!=='undefined'&&online)?'friend':'free play';
-  return `CONSTELLATION COMMANDER v${VERSION} ${new Date().toLocaleString()}\n${$('status').textContent}\nLand you ${landOf(YOU)} bot ${landOf(BOT)} need ${S.win} · missiles ${S.missiles[1]}/${S.missiles[2]} · skill ${S.skill} · asteroids ${S.asteroids[1]}/${S.asteroids[2]}${S.timers?' · clocks '+fmt(S.clock[1])+' '+fmt(S.clock[2]):' · relaxed'} · ${mode} · thinks ahead ${S.story?(S.hard||S.ahead?1:0):ahead} · turn ${S.moveCap?Math.min(S.moveCap,Math.floor((S.turnNo||0)/2)+1)+' of '+S.moveCap:(Math.floor((S.turnNo||0)/2)+1)+', no limit'} (move ${S.turnNo||0}) · hunters ${S.hwreck?'reload from wrecks':'load at the Command drone'} · wrecks ${S.wclean?'cleared by any drone':'for hunters only'} · siege field ${S.jam?'on':'off'} · thrown asteroids ${throwMin()?throwMin()+' stars':'off'} · start ${S.start3?'3 rows':'9 squares'} · new stars ${S.calm?'calm':'any color'} · lines of 3 ${S.no3?'off':'on'}\n\nBOARD (row 11 at the top, columns a to k. Letters are drones, UPPER yours, lower the bot's: C command, S scout, G guard, R raider, H hunter, W warp, X siege, B bomb, T turret. + your land, - bot land, = contested. 1 red 2 gold 3 green 4 blue 5 violet: stars on open squares. % asteroid, ? fog, # wall, . empty)\n${rows.join('\n')}\n\nDRONES (p power, m missiles loaded, c claims left)\nYou: ${dl(YOU)}\nBot: ${dl(BOT)}\n\nLOG (newest first)\n${S.log.slice(0,60).join('\n')}`;}
+  return `CONSTELLATION COMMANDER v${VERSION} ${new Date().toLocaleString()}\n${$('status').textContent}\nLand you ${landOf(YOU)} bot ${landOf(BOT)} need ${S.win} · missiles ${S.missiles[1]}/${S.missiles[2]} · skill ${S.skill} · asteroids ${S.asteroids[1]}/${S.asteroids[2]}${S.timers?' · clocks '+fmt(S.clock[1])+' '+fmt(S.clock[2]):' · relaxed'} · ${mode} · thinks ahead ${S.story?(S.hard||S.ahead?1:0):ahead} · turn ${S.moveCap?Math.min(S.moveCap,Math.floor((S.turnNo||0)/2)+1)+' of '+S.moveCap:(Math.floor((S.turnNo||0)/2)+1)+', no limit'} (move ${S.turnNo||0}) · hunters ${S.hwreck?'reload from wrecks':'load at the Command drone'} · wrecks ${S.wclean?'cleared by any drone':'for hunters only'} · siege field ${S.jam?'on':'off'} · thrown asteroids ${throwMin()?throwMin()+' stars':'off'} · start ${S.start3?'3 rows':'9 squares'} · new stars ${S.calm?'calm 1 in 3':'any color'} · lines of 3 ${S.no3?'off':'on'}\n\nBOARD (row 11 at the top, columns a to k. Letters are drones, UPPER yours, lower the bot's: C command, S scout, G guard, R raider, H hunter, W warp, X siege, B bomb, T turret. + your land, - bot land, = contested. 1 red 2 gold 3 green 4 blue 5 violet: stars on open squares. % asteroid, ? fog, # wall, . empty)\n${rows.join('\n')}\n\nDRONES (p power, m missiles loaded, c claims left)\nYou: ${dl(YOU)}\nBot: ${dl(BOT)}\n\nLOG (newest first)\n${S.log.slice(0,60).join('\n')}`;}
 /* v1.101.3: on a computer the clipboard can be refused (the page sits inside a frame, or is not the focused window). The fallback was prompt(), which
    browsers block inside frames and which cuts a many-line text down to one line, so the button looked dead. Now three steps: the clipboard, then the older
    select-and-copy, then a box on the page with the text selected, a Copy button and Save as a file. The button that was pressed says Copied for a moment. */
@@ -6004,7 +6217,8 @@ $('inGate').addEventListener('change',()=>{const on=$('inGate').checked;try{if(o
    THE CLIMB (his rules): three dice, a ladder of 18 rungs, start below rung 1.
      triple = up the total of the dice; double = up the odd die; nothing = up 1 (from rung 14 a nothing roll does not move);
      a straight ends the climb; going past 18 ends the climb; landing on 15, 17 or 18 wins.
-     After one or more nothing rolls in a row the climber may pick a card instead of rolling: 6 cards, as many winners as the streak.
+     After a nothing roll the climber may pick a card instead of rolling: 6 cards, one winner for each nothing roll of the climb
+     (HELD CARDS, 2026-12-04; before that a double or a triple took the winners away).
    WIN: a power 3 hunter with 2 missiles, or a power 3 guard, built beside the Command drone on a square that becomes the winner's.
    LOSE: the 6 staked squares go unclaimed.
    BET AGAINST: the other side may put 6 of its own squares against the climb, once a game. If the climb wins, the climber takes those 6.
@@ -6031,7 +6245,10 @@ function casRoll(){const d=[1+rnd(6),1+rnd(6),1+rnd(6)],s=[...d].sort((a,b)=>a-b
   if(s[0]===s[1])return {d,kind:'double',move:s[2]};
   if(s[1]===s[2])return {d,kind:'double',move:s[0]};
   return {d,kind:'nothing',move:1};}
-function casStep(st,roll){st.streak=roll.kind==='nothing'?st.streak+1:0;st.moved=0;
+/* HELD CARDS (the user, 2026-12-04, after five lost climbs: "maybe we hold the no roll cards so if you roll something then go back to no
+   rolls they add to the cards you have"). st.streak is now the count of nothing rolls in the whole climb: a double or a triple no longer
+   takes the winning cards away. Best play wins 35.3 climbs in 100; it was 32.5 (tools/held_cards_odds.py). */
+function casStep(st,roll){if(roll.kind==='nothing')st.streak++;st.moved=0;
   if(roll.kind==='straight'){st.why='straight';return 'bust';}
   let mv=roll.move;if(st.pos===14&&roll.kind==='nothing')mv=0;
   const n=st.pos+mv;if(n>CAS_TOP){st.why='over';st.past=n;return 'bust';}
@@ -6057,50 +6274,222 @@ function casBuild(side,kind){const at=casPlace(side);if(!at)return null;const [r
   const d=mk(side,r,c,kind,isStar(S.grid[r][c])?S.grid[r][c]:0);d.power=MAXP;if(kind==='H')d.ammo=2;if(kind==='G'){const cs=casGuardColors(side);if(cs.length)d.colors=cs;}S.drones.push(d);return d;}
 
 // ----- the card on the board
-const CAS_FACE=['⚀','⚁','⚂','⚃','⚄','⚅'];
 /* v1.148.0: the card takes the board's place and size; the dealer's line (casCall) is written big and, with the Ladder dealer box ticked and
-   Sound on, said aloud by the device's own voice. The dealer's words are Claude's drafts for the user to change: CAS_CALL. */
+   Sound on, said aloud by the device's own voice. */
+/* v1.150.0: THE LADDER'S NEW LOOK (the user, 2026-12-01; his words are in p1.html beside the styles). The ladder stands upright, rung 18 at
+   the top, and the climber, the brain with eight tentacle legs, crawls it one rung at a time after each roll, each rung's step a little
+   higher in pitch. The dice have pips: on a double the odd die lights gold, on a triple all three, on a straight all three go red. The
+   six cards sit in a rack beside the table, face up, so the player sees how many are winners now; a plain roll turns one more over to
+   WINNER. When a card is asked for they turn face down and are mixed, one is picked, the other five are turned over one at a time and
+   the picked card last (Claude's reading of "flip cards one by one till you get to the card the player chose"; his to change).
+   The dealer's voice: the best voice the device has for the language, and a brighter, quicker delivery for the good calls (CAS_MOOD). */
+const casCalm=()=>{try{return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(_){return false;}};
+let casRh=26,casSide=1,casPrizeKind=null;
 function casFit(){const el=$('casino');if(!el||el.hidden)return;const cz=el.querySelector('.cz'),b=$('board');if(!cz||!b)return;const q=b.getBoundingClientRect();
-  const top=Math.max(6,q.top);cz.style.left=Math.max(4,q.left)+'px';cz.style.top=top+'px';cz.style.width=Math.min(window.innerWidth-8,q.width)+'px';cz.style.minHeight=Math.min(q.height,window.innerHeight-top-8)+'px';cz.style.maxHeight=(window.innerHeight-top-8)+'px';cz.style.overflow='auto';}
-window.addEventListener('resize',()=>{try{casFit();}catch(_){}});
-/* v1.148.0: open, triple, double and plain are the user's own words (2026-12-01); the rest are still Claude's drafts. */
+  const top=Math.max(6,q.top),w=Math.min(window.innerWidth-8,q.width);cz.style.left=Math.max(4,q.left)+'px';cz.style.top=top+'px';cz.style.width=w+'px';cz.style.minHeight=Math.min(q.height,window.innerHeight-top-8)+'px';cz.style.maxHeight=(window.innerHeight-top-8)+'px';cz.style.overflow='auto';
+  /* one rung's height: as big as the card's width allows, then smaller until the whole card fits its height. It only shrinks during a climb. */
+  casRh=Math.min(casRh,Math.max(14,Math.floor((w-96)/14.4)));cz.style.setProperty('--rh',casRh+'px');
+  if(!$('czTable').hidden)while(casRh>14&&cz.scrollHeight>cz.clientHeight+1){casRh--;cz.style.setProperty('--rh',casRh+'px');}
+  cz.classList.remove('tight');if(casInClimb&&!$('czTable').hidden&&cz.scrollHeight>cz.clientHeight+1)cz.classList.add('tight');}
+let casInClimb=false;
+window.addEventListener('resize',()=>{try{casRh=26;casFit();}catch(_){}});
+/* v1.148.0: open, triple, double and plain are the user's own words (2026-12-01), and so are straight, out, clean, past and wall (the same day, later).
+   straightbot is his line turned to the bot (Claude's wording); bot, yours, win and the three card lines are still Claude's drafts. */
 const CAS_CALL={open:'Who wants to step up the ladder?',bot:'The bot is going up the ladder.',yours:'Your climb. Good luck, Commander.',
-  triple:'3 of a kind. {0}. Up {1}.',double:'Doubles. What is the number on the odd dice? {0}.',plain:'A nothing roll. Add another winning card for the shooter.',
-  straight:'A straight. The ladder is gone.',past:'Too far. Past the top.',win:'Rung {0}. A winner!',cardwin:'A winning card!',cardlose:'No luck in the cards.',cards:'Six cards on the table.'};
+  triple:'3 of a kind. {0}. Up {1}.',double:'Doubles. What is the number on the odd dice? {0}.',dblshort:'{0}. Rung {1}.', /* 2026-12-06, the user: after 3 of the question, "just have him say the number and what rung you are on" */
+  plain:'A nothing roll. Add another winning card for the shooter.',
+  straight:'A straight was rolled. The old ladder busted under you.',straightbot:'A straight was rolled. The old ladder busted under the bot.',out:'Get out of here.',clean:'Cleaning bots get in here.',past:'No, no, stop! You are going to fall off the top of the ladder.',wall:'What is over on the other side of the wall up there?',win:'Rung {0}. A winner!',cardwin:'A winning card!',cardlose:'No luck in the cards.',cards:'Six cards on the table.',
+  /* 2026-12-04, Claude's drafts for the user to reword: what the game knows, said out loud */
+  stake:'On the line: {0}.',prizeH:'The prize: a power 3 hunter with 2 missiles. It moves up to 3 squares and fires both missiles in one turn.',
+  prizeG:'The prize: a power 3 guard. At power 3 it takes raiders too, and it can throw itself at a drone beside it.',
+  prizeX:'The prize: a power 3 siege. Walk it next to the enemy Command drone with no guard beside either, and the game is won.',
+  betbot:'{0} has 6 squares against this climb. Get home and all 6 are yours.',betyou:'You have 6 squares against this climb. If it fails, 3 of its squares are yours.',
+  floor:'From the floor, about {0} climbs in 100 get home.',stand:'Rung {0}. About {1} in 100 get home from here.',
+  standroll:'Rung {0}. Rolling wins {1} in 100, the card {2}. Rolling is the better bet.',
+  standcard:'Rung {0}. Rolling wins {1} in 100, the card {2}. The card is the better bet.',
+  r14:'From rung 14 a nothing roll does not climb, but it still adds a winning card.',plainfull:'A nothing roll. All six cards already win.',
+  /* 2026-12-05, the user's own opening, word for word but for the spelling: "Let's play! What the, Hoo Haa, is this little bug brain
+     The contestants start to say 'I'm a Breling' The announser stops it from talking and says 'no one cares. Lets get the greatest Game
+     show, the universe has put on, going!'" */
+  play1:"Let's play!",play2:'What the, Hoo Haa, is this little bug brain?',play3:'No one cares.',play4:"Let's get the greatest game show the universe has put on going!",
+  /* 2026-12-06, the user's own words but for the spelling: "Have start up the show with we are looking for doulbles and triples to move you up
+     the ladder going over you lose and rolling a straight you lose. you have to land on the rungs that are lit up to win." Said in three pieces. */
+  rules1:'We are looking for doubles and triples to move you up the ladder.',rules2:'Going over the top of the ladder, you lose. Rolling a straight, you lose.',rules3:'You have to land on the rungs that are lit up to win.'};
+const CAS_PEEP=["I'm a Breling","I'm a Brel\u2014"]; /* what the contestant starts to say, and what the card shows of it */
+/* how each call is said: [pitch, rate, look]. The good calls go up and a little quicker; the end of a climb goes low and slow. */
+const CAS_MOOD={open:[1.35,1.06,'up'],yours:[1.3,1.08,'up'],bot:[1.05,1.02,''],triple:[1.55,1.15,'up'],double:[1.3,1.1,''],dblshort:[1.3,1.1,''],plain:[1.1,1.04,''],cards:[1.25,1.05,''],
+  win:[1.7,1.12,'up'],cardwin:[1.7,1.12,'up'],straight:[.6,.85,'down'],straightbot:[.6,.85,'down'],out:[.7,1.15,'down'],clean:[1,1.15,''],past:[1.6,1.3,'down'],wall:[1.1,.95,''],cardlose:[.6,.85,'down'],
+  play1:[1.7,1.1,'up'],play2:[1.2,1,''],play3:[.6,1,'down'],play4:[1.5,1.12,'up'],rules1:[1.3,1.08,'up'],rules2:[.8,.95,'down'],rules3:[1.4,1.05,'up']};
+/* 2026-12-05 (the user: "get the voice more exciting"): the device voice takes one pitch and one pace for a whole utterance, so a line that should
+   rise and fall is said in pieces, each with its own [words, pitch, pace]. The card shows the whole line. Claude cannot hear these: the user judges them. */
+const CAS_SEG={play2:[['What the,',1,.85],['Hoo Haa,',1.9,1.25],['is this little bug brain?',1.25,1.05]],
+  play4:[["Let's get the greatest game show",1.35,1.1],['the universe has put on',1.6,1.12],['going!',1.9,.85]]};
+const casLang=()=>LANG==='fr'?'fr-FR':LANG==='es'?'es-ES':'en-US';
 function casDealerOn(){try{return localStorage.getItem('cc_dealer')!=='0';}catch(_){return true;}}
-function casCall(key,a,b){const el=$('czCall');if(!el)return;const tx=key?t(CAS_CALL[key]||key,a,b):'';el.textContent=tx;el.hidden=!tx;if(!tx)return;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
-  try{if(casDealerOn()&&soundOn()&&window.speechSynthesis&&typeof SpeechSynthesisUtterance==='function'){const u=new SpeechSynthesisUtterance(tx);u.lang=LANG==='fr'?'fr-FR':LANG==='es'?'es-ES':'en-US';u.rate=1.05;u.pitch=.85;u.volume=.9;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);}}catch(_){}}
-function casShow(text){const el=$('casino');casCall('');$('czText').textContent=text||'';$('czSay').textContent='';$('czBtns').innerHTML='';$('czCards').hidden=true;$('czCards').innerHTML='';$('czLadder').hidden=true;$('czLadder').classList.remove('snap');$('czDice').hidden=true;casHelp('');{const sg=$('czStage');if(sg){sg.hidden=true;sg.innerHTML='';}}
-  el.hidden=false;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');casFit();}
+/* the best voice the device has for the language: a "natural" one first, then Google's, then whatever is the default. One that fails is not asked again. */
+let casVoiceBad={},casVoiceMemo={};
+function casVoice(lang){try{const vs=window.speechSynthesis.getVoices()||[];if(!vs.length)return null;const m=casVoiceMemo[lang];if(m!==undefined&&!(m&&casVoiceBad[m.name]))return m;
+  const norm=v=>(v.lang||'').replace('_','-').toLowerCase(),mine=vs.filter(v=>norm(v).startsWith(lang.slice(0,2).toLowerCase())&&!casVoiceBad[v.name]);if(!mine.length)return casVoiceMemo[lang]=null;
+  const score=v=>(/natural|neural/i.test(v.name)?8:0)+(/google/i.test(v.name)?4:0)+(norm(v)===lang.toLowerCase()?2:0)+(/andrew|brian|guy|davis|christopher|roger|eric/i.test(v.name)?1:0)+(v.default?1:0);
+  return casVoiceMemo[lang]=mine.slice().sort((a,b)=>score(b)-score(a))[0];}catch(_){return null;}}
+function casCall(key,a,b,c,q){casTok++;casSaidAt=Date.now();const el=$('czCall');if(!el)return;const tx=key?t(CAS_CALL[key]||key,a,b,c):'',mood=CAS_MOOD[key]||[1,1,''];el.textContent=tx;el.hidden=!tx;{const h=$('czHost');if(h)h.hidden=!tx;}casMouth(tx,mood[2],CAS_ACT[key]||(mood[2]==='up'?'yes':mood[2]==='down'?'ouch':''));if(!tx)return;el.className='czCall'+(mood[2]?' '+mood[2]:'')+(q?' fact':''); /* a fact line is set smaller, so a long one is no taller than a call */void el.offsetWidth;el.classList.add('pop');
+  try{if(casDealerOn()&&soundOn()&&window.speechSynthesis&&typeof SpeechSynthesisUtterance==='function'){const lang=casLang(),v=casVoice(lang),segs=CAS_SEG[key]?CAS_SEG[key].map(g=>[t(g[0]),g[1],g[2]]):[[tx,mood[0],mood[1]]];if(!q)window.speechSynthesis.cancel();
+    for(const g of segs){const u=new SpeechSynthesisUtterance(g[0]);u.lang=lang;if(v)u.voice=v;u.pitch=g[1];u.rate=g[2];u.volume=1;
+      u.onerror=e=>{if(v&&e&&e.error&&!/interrupted|canceled/.test(e.error))casVoiceBad[v.name]=1;};window.speechSynthesis.speak(u);}}}catch(_){}}
+/* 2026-12-05 (the user: "We need to get that Announcer out of the back ground"): until now the announcer was only a line of words on the card.
+   He is drawn now, the man from the Blender layout (big chin, sports jacket, big rings, a microphone), standing beside his words, which sit in
+   a speech bubble. His mouth moves while a line is being said (or for the time it takes to read, with the voice off); his brows go up on the
+   good calls and down on the bad ones. */
+/* 2026-12-08 (the user: "Lets make that announcer fun to watch"): the drawing is the same man, now in parts that move on their own: the body
+   (.bd), the head (.hd, and .hb inside it for the bob while he talks), the hair (.hr), each brow (.bl .br), each eye (.ey) with its pupil (.pp)
+   and lid (.ld), the arm with the microphone (.am), a gold tooth with a glint (.gl), three stars (.st) and a drop of sweat (.sw).
+   What he does is a class on #czAnn, a-<act>, chosen by the line (CAS_ACT) or set by casAct. */
+const CAS_ANN='<svg viewBox="0 0 100 112" aria-hidden="true"><defs><pattern id="czPl" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#b8323a"/><path d="M0 2.5H10M2.5 0V10" stroke="#f2c14e" stroke-width="1.2" opacity=".85"/><path d="M0 7H10M7 0V10" stroke="#5a0f1a" stroke-width="1.6" opacity=".6"/></pattern></defs>'
+  +'<g class="bd"><path d="M2 112 C4 95 16 87 33 84 L50 99 L67 84 C84 87 96 95 98 112 Z" fill="url(#czPl)" stroke="#3d0b12" stroke-width="1.6"/><path d="M39 84 L50 99 L61 84 Z" fill="#fdf6e3"/>'
+  +'<path d="M33 84 L50 99 L43 111 L26 93 Z" fill="#7d1b24" stroke="#3d0b12" stroke-width="1.2"/><path d="M67 84 L50 99 L57 111 L74 93 Z" fill="#7d1b24" stroke="#3d0b12" stroke-width="1.2"/>'
+  +'<rect x="42" y="82" width="16" height="10" fill="#d9976a"/><path d="M50 97 L40 91 L40 103 Z M50 97 L60 91 L60 103 Z" fill="#ffd27a" stroke="#7a4a00" stroke-width="1"/><circle cx="50" cy="97" r="2.6" fill="#e8a63b" stroke="#7a4a00" stroke-width=".8"/></g>'
+  +'<g class="hd"><g class="hb"><ellipse cx="27.5" cy="45" rx="4" ry="6" fill="#e9a877" stroke="#5a2c14" stroke-width="1.3"/><ellipse cx="72.5" cy="45" rx="4" ry="6" fill="#e9a877" stroke="#5a2c14" stroke-width="1.3"/>'
+  +'<path d="M35 26 C35 12 65 12 65 26 L67 42 C78 48 82 62 78 73 C74 84 63 89 50 89 C37 89 26 84 22 73 C18 62 22 48 33 42 Z" fill="#f3bd8e" stroke="#5a2c14" stroke-width="1.6" stroke-linejoin="round"/>'
+  +'<path d="M23 71 C28 84 40 89 50 89 C60 89 72 84 77 71 C70 81 59 85 50 85 C41 85 30 81 23 71 Z" fill="#d9976a" opacity=".75"/><path d="M39 80 C42 74 58 74 61 80" fill="none" stroke="#c98a5e" stroke-width="1.5" stroke-linecap="round"/><path d="M50 80 L50 88" stroke="#5a2c14" stroke-width="1.8" stroke-linecap="round"/>'
+  +'<g class="hr"><path d="M31 30 C26 11 43 1 60 5 C72 8 74 19 69 30 C65 21 55 16 45 18 C38 19 33 24 31 30 Z" fill="#17171d" stroke="#000" stroke-width="1"/><path d="M40 11 C48 6 58 7 64 12" fill="none" stroke="#5b6170" stroke-width="1.6" stroke-linecap="round"/></g>'
+  +'<g class="bw" fill="none" stroke="#17171d" stroke-width="3.2" stroke-linecap="round"><path class="bl" d="M36 33 L46 31"/><path class="br" d="M54 31 L64 33"/></g>'
+  +'<g class="ey"><circle cx="42" cy="39" r="3.6" fill="#fff" stroke="#5a2c14" stroke-width="1"/><circle class="pp" cx="42.6" cy="39.4" r="1.7" fill="#14171c"/><circle class="ld" cx="42" cy="39" r="4.1" fill="#e6a878" stroke="#5a2c14" stroke-width=".9"/></g>'
+  +'<g class="ey"><circle cx="58" cy="39" r="3.6" fill="#fff" stroke="#5a2c14" stroke-width="1"/><circle class="pp" cx="58.6" cy="39.4" r="1.7" fill="#14171c"/><circle class="ld" cx="58" cy="39" r="4.1" fill="#e6a878" stroke="#5a2c14" stroke-width=".9"/></g>'
+  +'<path d="M50 41 C46 49 47 52 52 52" fill="none" stroke="#5a2c14" stroke-width="1.6" stroke-linecap="round"/>'
+  +'<g class="mc"><path d="M35 58 Q50 72 65 58 Q50 63 35 58 Z" fill="#fff" stroke="#5a2c14" stroke-width="1.5" stroke-linejoin="round"/><path d="M50.4 62.3 L56.6 61.5 L56.6 64.9 L50.4 66.4 Z" fill="#f2c14e" stroke="#7a4a00" stroke-width=".5"/><path d="M43 61.4 V65 M50 62.2 V66.6 M57 61.4 V65" stroke="#b9a58f" stroke-width=".9"/></g>'
+  +'<g class="mo"><path d="M35 57 Q50 54 65 57 Q63 75 50 75 Q37 75 35 57 Z" fill="#5a1020" stroke="#5a2c14" stroke-width="1.5" stroke-linejoin="round"/><path d="M38 57.6 Q50 55.4 62 57.6 L61 62 Q50 60 39 62 Z" fill="#fff"/><path d="M51 56.3 L57 56.8 L56.7 61.3 L51 60.5 Z" fill="#f2c14e" stroke="#7a4a00" stroke-width=".5"/><ellipse cx="50" cy="70.5" rx="6.5" ry="3" fill="#e06a7a"/></g>'
+  +'<path class="gl" d="M54 55.5 L55.2 60.3 L60 61.5 L55.2 62.7 L54 67.5 L52.8 62.7 L48 61.5 L52.8 60.3 Z" fill="#fff"/>'
+  +'<path class="sw" d="M71 19 C69 23.5 68.4 26 71 27.6 C73.6 26 73 23.5 71 19 Z" fill="#7fd4ff" stroke="#2b6f99" stroke-width=".6"/></g></g>'
+  +'<g class="am"><path d="M79 105 L97 103 L100 112 L78 112 Z" fill="#7d1b24" stroke="#3d0b12" stroke-width="1.2" stroke-linejoin="round"/><path d="M89 101 L80 80" stroke="#2b3038" stroke-width="5" stroke-linecap="round"/><circle cx="79" cy="76" r="6.8" fill="#8a96a3" stroke="#2b3038" stroke-width="1.5"/><path d="M74 74 H84 M74 78 H84 M79 70 V82" stroke="#2b3038" stroke-width=".8" opacity=".7"/>'
+  +'<ellipse cx="88" cy="101" rx="10" ry="8.5" fill="#f3bd8e" stroke="#5a2c14" stroke-width="1.5"/><g stroke="#7a4a00" stroke-width=".9"><circle cx="81.5" cy="98" r="3.6" fill="#ffd27a"/><circle cx="88" cy="96" r="3.9" fill="#ffd27a"/><circle cx="94.5" cy="98" r="3.6" fill="#ffd27a"/></g><circle cx="81.5" cy="98" r="1.5" fill="#e5484d"/><circle cx="88" cy="96" r="1.7" fill="#5fe3ff"/><circle cx="94.5" cy="98" r="1.5" fill="#8fc15a"/></g>'
+  +'<g fill="#ffe9a6" stroke="#e8a63b" stroke-width=".6"><path class="st" d="M12 13 L13.7 18.3 L19 20 L13.7 21.7 L12 27 L10.3 21.7 L5 20 L10.3 18.3 Z"/><path class="st s2" d="M90 20 L91.4 24.6 L96 26 L91.4 27.4 L90 32 L88.6 27.4 L84 26 L88.6 24.6 Z"/><path class="st s3" d="M9 51 L10.2 54.8 L14 56 L10.2 57.2 L9 61 L7.8 57.2 L4 56 L7.8 54.8 Z"/></g></svg>';
+/* what he does on each line. A line not listed here nods on a good call (look 'up') and winces on a bad one (look 'down').
+   wow: hops, arm and microphone up, eyes wide, the tooth glints, stars. what: a double take toward the contestant. dead: half lids, looks away.
+   shrug: shoulders up, eyes roll. panic: shakes his head, waves the microphone, sweats. peer: looks up over the wall. shout: head back.
+   warn: leans in, slow shake of the head. think: eyes up, one brow up (the odds lines). watch (casAct, while the dice tumble and before
+   the picked card turns): leans in, eyes dart, sweats. listen (casAct, while the contestant talks): leaning toward it. */
+const CAS_ACT={triple:'wow',win:'wow',cardwin:'wow',play1:'wow',play4:'wow',play2:'what',play3:'dead',out:'dead',plain:'shrug',plainfull:'shrug',past:'panic',wall:'peer',clean:'shout',rules2:'warn',
+  floor:'think',stand:'think',standroll:'think',standcard:'think',r14:'think'};
+function casAct(name){const a=$('czAnn');if(!a)return;if(!a.firstChild)a.innerHTML=CAS_ANN;const want=name?'a-'+name:'';if(want&&a.classList.contains(want))return;
+  [...a.classList].forEach(c=>{if(c.indexOf('a-')===0)a.classList.remove(c);});if(want){void a.offsetWidth;a.classList.add(want);}}
+function casMouth(tx,look,act){const a=$('czAnn');if(!a)return;if(!a.firstChild)a.innerHTML=CAS_ANN;a.className='czAnn'+(look?' '+look:'');if(!tx)return;void a.offsetWidth;a.className+=' talk'+(act?' a-'+act:'');
+  const my=casTok,t0=Date.now(),est=Math.min(6000,600+tx.length*55);let voice=false;try{voice=casDealerOn()&&soundOn()&&!casQuick&&!!window.speechSynthesis;}catch(_){}
+  (async()=>{for(;;){await sleep(150);if(my!==casTok)return;const age=Date.now()-t0;if(age>12000||(voice?age>700&&!casVoiceBusy():age>=est)){a.classList.remove('talk');if(act)a.classList.remove('a-'+act);return;}}})();}
+/* the contestant starts its line in a small high voice and is cut off `cut` ms after the voice starts (or after about that long with no voice) */
+async function casPeep(tx,cut){const t0=Date.now();let started=0,spoke=false;
+  try{if(!casQuick&&casDealerOn()&&soundOn()&&window.speechSynthesis&&typeof SpeechSynthesisUtterance==='function'){const u=new SpeechSynthesisUtterance(tx),lang=casLang(),v=casVoice(lang);u.lang=lang;if(v)u.voice=v;u.pitch=2;u.rate=1.15;u.volume=.9;u.onstart=()=>{started=Date.now();};window.speechSynthesis.cancel();window.speechSynthesis.speak(u);spoke=true;}}catch(_){}
+  for(;;){await sleep(casQuick?20:40);const now=Date.now();if(casSkipAt>t0||(started&&now-started>=cut)||now-t0>=(casQuick?60:spoke?cut+1400:cut+350))break;}
+  try{window.speechSynthesis.cancel();}catch(_){}}
+/* THE OPENING BIT (the user's lines, 2026-12-05), before the ladder comes into view: the announcer, big, says "Let's play!", sees the contestant,
+   asks what it is, the contestant gets as far as "I'm a Brel" and is cut off, "No one cares.", and the show starts. Claude's choices, his to
+   change: it plays on the player's first climb of a game (S.casBit), not on the bot's climb; later climbs keep "Your climb. Good luck, Commander.";
+   the contestant's words are shown as the Commander's; a tap on the card ends the bit. */
+async function casBit(){const host=$('czHost'),bit=$('czBit');if(!host||!bit){casCall('yours');return;}const t0=Date.now(),skip=()=>casSkipAt>t0;
+  bit.className='czBit';bit.innerHTML='<div class="czBitBub" hidden></div><div class="czBitGuy">'+CAS_PILOT+'</div>';host.classList.add('big');
+  try{casCall('play1');try{sfx('ladder-open');}catch(_){}await casWait();if(skip())return;
+    bit.hidden=false;try{sfx('step',0,1.5);}catch(_){}casCall('play2');await casWait();if(skip())return;
+    const bub=bit.querySelector('.czBitBub'),lb=document.createElement('b');lb.textContent=t('Commander')+': ';bub.appendChild(lb);bub.appendChild(document.createTextNode('\u201c'+t(CAS_PEEP[1])+'\u201d'));bub.hidden=false;
+    {const a=$('czAnn');if(a)a.classList.remove('talk');}casAct('listen');await casPeep(t(CAS_PEEP[0]),620);if(skip())return;
+    bub.classList.add('cut');bit.classList.add('sad');casCall('play3');await casWait();if(skip())return;
+    casCall('play4');await casWait();}
+  finally{bit.hidden=true;bit.innerHTML='';host.classList.remove('big');casFit();}}
+/* v1.150.0, sixth pass (the user, 2026-12-04: "lets add those to what the announcer says"): the announcer also says what the game knows:
+   the squares at stake, what the prize does, a bet against the climb, and before every roll the exact chance from that rung (casTable), with
+   the card's chance beside it once a card can be picked, and the rung 14 rule on reaching rung 14. These lines wait their turn: casWait lets
+   the line on the card be heard (or read, with the voice off) before the next one; a tap on the card skips the wait. On the player's own
+   climb the buttons do not wait for him: a line still waiting when the next call comes is dropped. casQuick is for the tests. */
+let casTok=0,casSaidAt=0,casSkipAt=0,casQuick=false,casPre=[];
+function casVoiceBusy(){try{if(casQuick||!casDealerOn()||!soundOn())return false;const y=window.speechSynthesis;return !!(y&&(y.speaking||y.pending));}catch(_){return false;}}
+async function casWait(){const el=$('czCall'),tx=el&&!el.hidden?el.textContent:'';if(!tx)return;const need=casQuick?60:Math.min(4200,800+tx.length*40),t0=Date.now();
+  for(;;){if(casSkipAt>t0){try{window.speechSynthesis.cancel();}catch(_){}return;}const age=Date.now()-casSaidAt;if(age>Math.min(12000,1500+tx.length*90)||(age>=need&&!casVoiceBusy()))return;await sleep(casQuick?20:100);}}
+async function casTell(k){if(!k)return;await casWait();casCall(k[0],k[1],k[2],k[3],1);await casWait();}
+let casRun=0,casRollNow=false;
+/* a list of lines said one after another without holding anything up; the next roll (casRun) stops the list */
+function casLines(list){const my=++casRun;(async()=>{for(const k of list){if(!k)continue;await casWait();if(my!==casRun)return;casCall(k[0],k[1],k[2],k[3],1);}})();}
+function casAfter(k){const my=casTok;(async()=>{await casWait();if(my===casTok)casCall(k[0],k[1],k[2],k[3],1);})();}
+function casStand(st){const T=casTable(),s=Math.min(st.streak,6),pc=p=>Math.round(p*100),roll=T.R[st.pos][s];
+  let k=s<1?(st.pos<1?['floor',pc(roll)]:['stand',st.pos,pc(roll)]):[s/6>roll?'standcard':'standroll',st.pos,pc(roll),pc(s/6)];
+  if(st.rungSaid){st.rungSaid=0;if(st.pos>0)k=[t(CAS_CALL[k[0]],k[1],k[2],k[3]).replace(/^Rung \d+\. /,'')];} /* the short doubles call has just said the rung */
+  if(st.pos===14&&!st.told14){st.told14=1;k=[(k.length>1?t(CAS_CALL[k[0]],k[1],k[2],k[3]):k[0])+' '+t(CAS_CALL.r14)];}return k;}
+const casPc=()=>Math.round(casTable().W[0][0]*100); /* climbs in 100 that win with the cards played the best way */
+const casBetWord=()=>{const p=casTable().W[0][0],ev=CAS_TAKE*(1-p)-CAS_STAKE*p;return ev>.1?t('a little ahead'):ev<-.1?t('a little behind'):t('about even');};
+function casNote(s){const el=$('czNote');if(!el)return;el.textContent=s||'';el.hidden=!s;}
+function casShow(text){const el=$('casino');if(!el.dataset.sk){el.dataset.sk='1';el.addEventListener('click',()=>{casSkipAt=Date.now();});}casCall('');{const h=$('czHost');if(h)h.classList.remove('big');const bt=$('czBit');if(bt){bt.hidden=true;bt.innerHTML='';}}$('czText').textContent=text||'';$('czSay').textContent='';casNote('');$('czBtns').innerHTML='';$('czTable').hidden=true;$('czCards').innerHTML='';$('czCards').className='czCards';$('czDeckLbl').textContent='';$('czLadder').innerHTML='';$('czLadder').className='czLadder';$('czDice').hidden=true;casPrizeShow(null);casHelp('');{const sg=$('czStage');if(sg){sg.hidden=true;sg.innerHTML='';}}
+  el.hidden=false;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');casRh=26;casFit();}
+/* the prize the climb is for, floating over the table until the climb ends */
+function casPrizeShow(side,kind){const el=$('czShow');if(!el)return;if(!kind){el.hidden=true;el.innerHTML='';return;}el.innerHTML='<span>'+t('The prize')+'</span><div class="czShowDr">'+droneHTML(casPrizeDrone(side,kind))+'</div>';el.hidden=false;}
 function casHide(){const el=$('casino');el.classList.remove('show');el.hidden=true;}
 function casBtns(list){return new Promise(res=>{const b=$('czBtns');b.innerHTML='';for(const [id,label,prim] of list){const x=document.createElement('button');x.type='button';x.textContent=label;if(prim)x.className='primary';
-  x.addEventListener('click',()=>{b.innerHTML='';res(id);});b.appendChild(x);}});}
-function casLadder(pos){const el=$('czLadder');el.hidden=false;let h='';for(let i=1;i<=CAS_TOP;i++)h+='<span class="'+(CAS_WIN.includes(i)?'w ':'')+(i===pos?'on':i<pos?'past':'')+'">'+i+'</span>';el.innerHTML=h;}
-function casDice(d){const el=$('czDice');el.hidden=false;el.innerHTML=(d||[0,0,0]).map(v=>'<i>'+(v?CAS_FACE[v-1]:'·')+'</i>').join('');}
-async function casTumble(d){try{sfx('dice');}catch(_){}for(let i=0;i<7;i++){casDice([1+rnd(6),1+rnd(6),1+rnd(6)]);await sleep(70);}casDice(d);try{sfx('tap');}catch(_){}}
+  x.addEventListener('click',()=>{b.innerHTML='';res(id);});b.appendChild(x);}casFit();});}
+/* the climber: the pilot's brain and eyes on a small body with eight legs, four a side, that reach for the rails */
+const CAS_CLIMBER=(()=>{const L=[[46,58,32,48,22,36,12,24],[44,64,30,60,18,55,7,50],[44,70,30,72,18,78,7,80],[48,76,38,84,28,92,17,97]];let legs='';
+  L.forEach((p,i)=>{for(const m of [0,1]){const x=v=>m?120-v:v;legs+='<path class="lg '+((i+m)%2?'a':'b')+'" style="transform-origin:'+x(p[0])+'px '+p[1]+'px" d="M'+x(p[0])+' '+p[1]+' C'+x(p[2])+' '+p[3]+' '+x(p[4])+' '+p[5]+' '+x(p[6])+' '+p[7]+'"/>';}});
+  return '<svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="#8fc15a" stroke-width="7.5" stroke-linecap="round">'+legs+'</g><ellipse cx="60" cy="68" rx="19" ry="15" fill="#a85f80" stroke="#5d2440" stroke-width="1.4"/><g transform="translate(-84.7 -131) scale(.72)"><path d="M156 240 C150 222 160 204 176 202 C182 190 202 188 210 196 C224 190 242 198 242 212 C252 220 250 240 240 246 C236 258 216 262 206 256 C194 264 170 260 164 250 C158 248 156 244 156 240 Z" fill="#de8fac" stroke="#5d2440" stroke-width="1.7"/><g fill="none" stroke="#a15274" stroke-width="1.7" stroke-linecap="round"><path d="M206 196 C200 210 212 222 204 236"/><path d="M176 204 C184 212 174 222 182 230"/><path d="M226 200 C220 210 230 218 224 228"/><path d="M242 216 C232 220 238 230 232 234"/></g><circle cx="186" cy="246" r="11" fill="#fdfdf0" stroke="#5d2440" stroke-width="1.5"/><circle cx="188" cy="247" r="5.2" fill="#c9e04a"/><ellipse cx="188" cy="247" rx="1.7" ry="4.3" fill="#14171c"/><circle cx="221" cy="244" r="8" fill="#fdfdf0" stroke="#5d2440" stroke-width="1.5"/><circle cx="222" cy="245" r="3.8" fill="#c9e04a"/><ellipse cx="222" cy="245" rx="1.3" ry="3.1" fill="#14171c"/><path d="M191 270 Q203 286 215 270 Q203 276 191 270 Z" fill="#3b0f22" stroke="#3b0f22" stroke-width="1.4" stroke-linejoin="round"/></g></svg>';})();
+function casLadder(pos,side){const el=$('czLadder');$('czTable').hidden=false;
+  if(!el.querySelector('.czClimb')){let h='<div class="czRow floor"><em></em><i class="rg"></i></div><div class="czHalf b">';
+    for(let i=1;i<=CAS_TOP;i++)h+=(i===10?'</div><div class="czHalf t">':'')+'<div class="czRow'+(CAS_WIN.includes(i)?' w':'')+'"><em>'+i+'</em><i class="rg"></i></div>';
+    h+='</div><div class="czClimb'+((side==null?casSide:side)===YOU?'':' them')+'"><div class="czCl">'+CAS_CLIMBER+'</div></div><i class="czPoof"></i><i class="czPoof b"></i><i class="czPoof c"></i>';
+    el.className='czLadder';el.innerHTML=h;casFit();}
+  [...el.querySelectorAll('.czRow')].forEach((r,i)=>{r.classList.toggle('on',i>0&&i===pos);r.classList.toggle('past',i>0&&i<pos);});
+  el.querySelector('.czClimb').style.setProperty('--p',pos);el.setAttribute('aria-label',pos>0&&pos<=CAS_TOP?t('Rung {0} of 18',pos):t('The ladder'));}
+/* up the ladder a rung at a time, legs going; each rung's step sounds a little higher than the last */
+async function casCrawl(from,to){const el=$('czLadder'),g=el.querySelector('.czClimb');if(!g||to<=from)return;const n=to-from,ms=casCalm()?40:n<=3?210:n<=6?170:120;g.classList.add('crawl');
+  for(let p=from+1;p<=to;p++){casLadder(p);try{sfx('step',0,.8+Math.min(p,CAS_TOP)*.045);}catch(_){}await sleep(ms);}
+  g.classList.remove('crawl');}
+async function casShrug(){const g=$('czLadder').querySelector('.czClimb');if(!g||casCalm())return;g.classList.add('crawl');await sleep(380);g.classList.remove('crawl');}
+const CAS_PIPS=[[],[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
+const casPips=v=>(CAS_PIPS[v]||[]).map(k=>'<circle cx="'+(22+((k-1)%3)*28)+'" cy="'+(22+Math.floor((k-1)/3)*28)+'" r="8.5"/>').join('');
+function casDice(d,cls){const el=$('czDice'),sg=$('czStage');if(sg)sg.hidden=true;el.hidden=false;d=d||[0,0,0];
+  el.innerHTML=d.map((v,i)=>'<div class="czDie'+(v?'':' blank')+(cls?' '+(Array.isArray(cls)?cls[i]:cls):'')+'"><svg viewBox="0 0 100 100" aria-hidden="true">'+casPips(v)+'</svg></div>').join('');
+  if(d[0])el.setAttribute('aria-label',d.join(', '));else el.removeAttribute('aria-label');}
+/* what the roll's dice look like once they stop: a triple all gold, a double's odd die gold and its pair dimmed, a straight all red */
+function casDiceMark(roll){const d=roll.d;if(roll.kind==='triple')return d.map(()=>'land hot');if(roll.kind==='straight')return d.map(()=>'land bad');
+  if(roll.kind==='double')return d.map(v=>'land '+(d.filter(x=>x===v).length===1?'hot':'dim'));return d.map(()=>'land');}
+async function casTumble(roll){try{sfx('dice');}catch(_){}
+  if(!casCalm()){casAct('watch');casDice([1+rnd(6),1+rnd(6),1+rnd(6)],'roll');const ds=[...$('czDice').querySelectorAll('svg')];for(let i=0;i<9;i++){await sleep(78);ds.forEach(s=>{s.innerHTML=casPips(1+rnd(6));});}}
+  casDice(roll.d,casDiceMark(roll));casAct('');try{sfx('tap');}catch(_){}}
 function casSay(s){$('czSay').textContent=s;}
 function casRollText(side,roll,st,res){const you=side===YOU,up=n=>n===1?t('up 1 rung'):t('up {0} rungs',n);
   if(res==='bust')return st.why==='straight'?t('A straight. The climb is over.'):t('{0} would be past the top. The climb is over.',st.past);
   const head=roll.kind==='triple'?t('A triple:'):roll.kind==='double'?t('A double:'):t('Nothing:');
   const body=st.moved?up(st.moved)+', '+t('to rung {0}.',st.pos):t('a plain roll does not climb from rung 14.');
   return head+' '+body+(res==='win'?' '+(you?t('You win the climb.'):t('{0} wins the climb.',who(side))):'');}
-async function casCards(side,streak,human){const n=Math.min(6,streak),cards=[];for(let i=0;i<6;i++)cards.push(i<n);for(let i=5;i>0;i--){const j=rnd(i+1);[cards[i],cards[j]]=[cards[j],cards[i]];}
-  const el=$('czCards');el.hidden=false;el.innerHTML='';casSay(t('Six cards, {0} of them {1}.',n,n===1?t('a winner'):t('winners')));casCall('cards');
-  let pick=await new Promise(res=>{for(let i=0;i<6;i++){const b=document.createElement('button');b.type='button';b.className='czCard';b.textContent='?';if(human)b.addEventListener('click',()=>res(i));else b.disabled=true;el.appendChild(b);}if(!human)setTimeout(()=>res(rnd(6)),1100);});
-  [...el.children].forEach((b,i)=>{b.disabled=true;b.textContent=cards[i]?'★':'·';b.classList.add(cards[i]?'w':'l');if(i===pick)b.classList.add('pick');});try{sfx('card');}catch(_){}casCall(cards[pick]?'cardwin':'cardlose');try{sfx(cards[pick]?'ladder-win':'ladder-lose',250);}catch(_){}
+/* the rack: six cards, the first n of them winners, face up. A card that changes turns over where it lies. */
+function casCardFace(b,win){b.classList.toggle('w',!!win);b.classList.toggle('l',!win);b.querySelector('.fr i').textContent=win?'\u2605':'\u2715';b.querySelector('.fr b').textContent=win?t('WINNER'):t('LOSER');}
+function casDeck(n,turn){const el=$('czCards');let grew=false;
+  if(el.children.length!==6){el.innerHTML='';el.className='czCards';for(let i=0;i<6;i++){const b=document.createElement('button');b.type='button';b.className='czCd l';b.disabled=true;b.innerHTML='<span class="cf"><span class="fr"><i></i><b></b></span><span class="bk">?</span></span>';casCardFace(b,false);el.appendChild(b);}}
+  [...el.children].forEach((b,i)=>{const win=i<n;if(b.classList.contains('w')===win)return;if(win)grew=true;
+    if(turn&&!casCalm()){b.classList.remove('turn');void b.offsetWidth;b.classList.add('turn');setTimeout(()=>casCardFace(b,win),200);setTimeout(()=>b.classList.remove('turn'),420);}else casCardFace(b,win);});
+  $('czDeckLbl').textContent=t('{0} of 6 win',n);if(grew&&turn)try{sfx('card',150);}catch(_){}}
+async function casCards(side,streak,human){const n=Math.min(6,streak),cards=[],calm=casCalm();for(let i=0;i<6;i++)cards.push(i<n);for(let i=5;i>0;i--){const j=rnd(i+1);[cards[i],cards[j]]=[cards[j],cards[i]];}
+  casDeck(n);const el=$('czCards'),cs=[...el.children];casSay(t('Six cards, {0} of them {1}.',n,n===1?t('a winner'):t('winners')));casCall('cards');
+  /* face down, mixed, and only then given their new faces, which nobody can see yet */
+  cs.forEach(b=>b.classList.add('down'));try{sfx('card');}catch(_){}await sleep(calm?60:480);
+  el.classList.add('shuf');try{sfx('deal');}catch(_){}await sleep(calm?60:950);el.classList.remove('shuf');cs.forEach((b,i)=>casCardFace(b,cards[i]));
+  $('czDeckLbl').textContent=human?t('Pick one'):t('{0} picks',who(side));if(human)casSay(t('The cards are mixed. Pick one.'));
+  const pick=await new Promise(res=>{if(human){el.classList.add('live');cs.forEach((b,i)=>{b.disabled=false;b.onclick=()=>res(i);});}else setTimeout(()=>res(rnd(6)),1100);});
+  el.classList.remove('live');cs.forEach(b=>{b.disabled=true;b.onclick=null;});cs[pick].classList.add('pick');try{sfx('tap');}catch(_){}
+  $('czDeckLbl').textContent=t('{0} of 6 win',n);casSay(human?t('Your card is marked. The others first.'):t('Its card is marked. The others first.'));await sleep(calm?100:600);
+  for(let i=0;i<6;i++){if(i===pick)continue;cs[i].classList.remove('down');try{sfx('card');}catch(_){}await sleep(calm?150:560);}
+  if(!calm)casAct('watch');try{sfx('drum');}catch(_){}await sleep(calm?200:1050);
+  cs[pick].classList.remove('down');cs[pick].classList.add(cards[pick]?'won':'lost');try{sfx('card');}catch(_){}await sleep(calm?50:420);
+  casCall(cards[pick]?'cardwin':'cardlose');try{sfx(cards[pick]?'ladder-win':'ladder-lose');}catch(_){}
   casSay(cards[pick]?(side===YOU?t('A winning card. You win the climb.'):t('A winning card. {0} wins the climb.',who(side))):t('Not a winning card. The climb is over.'));return cards[pick];}
-async function casClimb(side,human){const st={pos:0,streak:0};casLadder(0);casDice(null);if(!human&&casHelpOn())casHelp(casRules());
+async function casClimb(side,human){casInClimb=true;try{return await casClimb0(side,human);}finally{casInClimb=false;casFit();}}
+async function casClimb0(side,human){const st={pos:0,streak:0};casSide=side;casLadder(0,side);casPrizeShow(side,casPrizeKind);casDice(null);casDeck(0);casFit();if(!human&&casHelpOn())casHelp(casRules());
+  const pre=casPre.splice(0);let go=human&&casRollNow,nth=0;casRollNow=false;
+  if(!human)for(const k of pre)await casTell(k);else if(!go)casLines([...pre,casStand(st)]); /* the bot's climb waits for each line; the player's does not: the lines are said while the Roll button is up, and a roll stops them */
   for(;;){let act='roll';
-    if(human){if(casHelpOn())casHelp(casHint(st));const o=[['roll',t('Roll the dice'),1]];if(st.streak>=1)o.push(['card',t('Pick a card ({0} of 6 win)',Math.min(6,st.streak))]);act=await casBtns(o);}
-    else{await sleep(1200);if(st.streak>=3)act='card';}
-    if(act==='card'){if(human)casHelp('');casEndPos=st.pos;return await casCards(side,st.streak,human);}
-    const roll=casRoll();await casTumble(roll.d);const res=casStep(st,roll);casLadder(st.pos);casSay(casRollText(side,roll,st,res));
-    { /* the dealer */
-      if(res==='win'){casCall('win',st.pos);try{sfx('ladder-win');}catch(_){}}
-      else if(res==='bust'){casCall(st.why==='straight'?'straight':'past');try{sfx('ladder-lose');}catch(_){}}
-      else{if(roll.kind==='triple')casCall('triple',t(['Ones','Twos','Threes','Fours','Fives','Sixes'][roll.d[0]-1]),t('{0} rungs',st.moved));else if(roll.kind==='double')casCall('double',roll.move);else casCall('plain'); /* a nothing roll adds a winning card even from rung 14, where it does not climb */
-        if(st.moved)try{sfx('rung');}catch(_){}}}
-    if(res==='win'||res==='bust'){if(human)casHelp('');casEndPos=st.pos;return res==='win';}}}
+    if(human){if(casHelpOn())casHelp(casHint(st));if(nth++)casAfter(casStand(st));const o=[['roll',t('Roll the dice'),1]];if(st.streak>=1)o.push(['card',t('Pick a card ({0} of 6 win)',Math.min(6,st.streak))]);if(!go)act=await casBtns(o);go=false;casRun++;}
+    else{await casTell(casStand(st));await sleep(casQuick?200:500);const T=casTable(),s=Math.min(st.streak,6);if(s>=1&&s/6>T.R[st.pos][s])act='card';} /* the bot takes the card when the table says the card is better, the same advice the player gets */
+    if(act==='card'){if(human)casHelp('');casEndPos=st.pos;casEndWhy='card';return await casCards(side,st.streak,human);}
+    const roll=casRoll(),from=st.pos;await casTumble(roll);const res=casStep(st,roll),say=casRollText(side,roll,st,res);
+    { /* the dealer, the rack and the climber */
+      if(res==='win'){await casCrawl(from,st.pos);casSay(say);casCall('win',st.pos);try{sfx('ladder-win');}catch(_){}}
+      else if(res==='bust'){casSay(say);casCall(st.why==='straight'?(side===YOU?'straight':'straightbot'):'past');if(st.why==='over')await casCrawl(from,CAS_TOP);else try{sfx('ladder-lose');}catch(_){}}
+      else{casSay(say);if(roll.kind==='triple')casCall('triple',t(['Ones','Twos','Threes','Fours','Fives','Sixes'][roll.d[0]-1]),t('{0} rungs',st.moved));else if(roll.kind==='double'){S.casDbl=(S.casDbl||0)+1;if(S.casDbl>3){casCall('dblshort',roll.move,st.pos);st.rungSaid=1;}else casCall('double',roll.move);}else casCall(st.streak>6?'plainfull':'plain'); /* a nothing roll adds a winning card even from rung 14, where it does not climb */
+        casDeck(Math.min(6,st.streak),true);if(st.moved)await casCrawl(from,st.pos);else await casShrug();}}
+    if(res==='win'||res==='bust'){if(human)casHelp('');casEndPos=st.pos;casEndWhy=st.why||'';return res==='win';}}}
 
 // ----- the bot's choices
 function casBotWants(side){if(landOf(side)<CAS_STAKE*2)return null;S.casLast=S.casLast||{};if(S.casLast[side]!=null&&S.turnNo-S.casLast[side]<CAS_BOT_GAP)return null;
@@ -6117,9 +6506,9 @@ const casWho=k=>k==='H'?t('The hunter'):k==='G'?t('The guard'):t('The siege');
 function casHelpOn(){try{return localStorage.getItem('cc_ladderhelp')==='1';}catch(_){return false;}}
 function casHelpSet(v){try{localStorage.setItem('cc_ladderhelp',v?'1':'0');}catch(_){}}
 function casHelpAsked(){try{return localStorage.getItem('cc_ladderhelp')!=null;}catch(_){return true;}}
-let casT=null; // the exact chances: W = chance to win from a rung with a streak, playing the cards the best way; R = the same if you roll now
+let casT=null; // the exact chances: W = chance to win from a rung holding s winning cards, playing the cards the best way; R = the same if you roll now. The cards are held through a double or a triple.
 function casTable(){if(casT)return casT;const Pn=96/216,Pd=15/216,Pt=1/216,W=[],R=[];for(let r=0;r<=CAS_TOP+18;r++){W.push(new Array(7).fill(CAS_WIN.includes(r)?1:0));R.push(new Array(7).fill(0));}
-  for(let r=CAS_TOP;r>=0;r--){if(CAS_WIN.includes(r))continue;for(let s=6;s>=0;s--){let rest=0;for(let o=1;o<=6;o++)rest+=Pd*W[r+o][0];for(let v=1;v<=6;v++)rest+=Pt*W[r+3*v][0];
+  for(let r=CAS_TOP;r>=0;r--){if(CAS_WIN.includes(r))continue;for(let s=6;s>=0;s--){let rest=0;for(let o=1;o<=6;o++)rest+=Pd*W[r+o][s];for(let v=1;v<=6;v++)rest+=Pt*W[r+3*v][s];
     const roll=rest+Pn*(r===14?(s<6?W[14][s+1]:1):W[r+1][Math.min(s+1,6)]);R[r][s]=roll;W[r][s]=Math.max(roll,s/6);}}
   return casT={W,R};}
 const casIn10=p=>Math.max(1,Math.min(9,Math.round(p*10)));
@@ -6127,37 +6516,69 @@ function casHint(st){const T=casTable(),s=Math.min(st.streak,6),roll=T.R[st.pos]
   const pc=p=>Math.round(p*100); /* in 100, not in 10: at rung 3 with a streak of 3 the roll is 49 and the card 50, and "5 in 10" for both read as a tie */
   if(s<1)return t('From here about {0} climbs in 100 win.',pc(roll));
   return t('Rolling on wins about {0} times in 100. A card wins {1} in 100 ({2} of the 6 cards).',pc(roll),pc(s/6),s)+' '+(s/6>roll?t('The card is the better choice.'):t('Rolling is the better choice.'));}
-const casRules=()=>t('How the climb works: you roll three dice, as many times as it takes. A triple climbs the total of the dice. A double climbs the odd die. Anything else climbs 1 rung, except from rung 14, where it does not climb. A straight, like 2, 3, 4, ends the climb, and so does going past rung 18. Land on a gold rung, 15, 17 or 18, and you win. After a plain roll you may pick a card in place of rolling: six cards, with one winner for each plain roll in a row.');
-function casHelp(s){const el=$('czHelp');if(!el)return;el.textContent=s||'';el.hidden=!s;}
+const casRules=()=>t('How the climb works: you roll three dice, as many times as it takes. A triple climbs the total of the dice. A double climbs the odd die. Anything else climbs 1 rung, except from rung 14, where it does not climb. A straight, like 2, 3, 4, ends the climb, and so does going past rung 18. Land on a gold rung, 15, 17 or 18, and you win. After a plain roll you may pick a card in place of rolling: six cards, with one winner for each plain roll of the climb. A double or a triple does not take the winners away.');
+function casHelp(s){const el=$('czHelp');if(!el)return;el.textContent=s||'';el.hidden=!s;casFit();}
 async function casHelpAsk(){if(casHelpAsked())return;casShow(t('The Lucky Ladder is a dice game inside this game. Do you want it explained as you go? You can change this on the card at any time.'));casHelpSet((await casBtns([['y',t('Explain it'),1],['n',t('No help')]]))==='y');}
 
 // ----- the fall (the user's scene and the user's lines; see the note at the top of patch_casino_fall.py and DESIGN.md)
 const CAS_SAD={H:'This player was just going to waste me anyways.',G:'I guess we will never know.',X:'So much for walking up to their Command drone.'}; /* X is Claude's draft */
 const CAS_PILOT='<svg viewBox="112 186 172 136" aria-hidden="true"><path d="M150 306 C134 276 120 252 133 224 C138 212 151 213 150 224" fill="none" stroke="#8fc15a" stroke-width="11" stroke-linecap="round"/><path d="M262 306 C276 288 282 274 276 256 C273 247 263 249 265 257" fill="none" stroke="#8fc15a" stroke-width="9" stroke-linecap="round"/><path d="M170 314 C172 284 176 268 170 250 L236 250 C230 268 234 284 236 314 Z" fill="#a85f80" stroke="#5d2440" stroke-width="1.4"/><path d="M156 240 C150 222 160 204 176 202 C182 190 202 188 210 196 C224 190 242 198 242 212 C252 220 250 240 240 246 C236 258 216 262 206 256 C194 264 170 260 164 250 C158 248 156 244 156 240 Z" fill="#de8fac" stroke="#5d2440" stroke-width="1.7"/><g fill="none" stroke="#a15274" stroke-width="1.7" stroke-linecap="round"><path d="M206 196 C200 210 212 222 204 236"/><path d="M176 204 C184 212 174 222 182 230"/><path d="M226 200 C220 210 230 218 224 228"/><path d="M242 216 C232 220 238 230 232 234"/></g><circle cx="186" cy="246" r="11" fill="#fdfdf0" stroke="#5d2440" stroke-width="1.5"/><circle cx="188" cy="247" r="5.2" fill="#c9e04a"/><ellipse cx="188" cy="247" rx="1.7" ry="4.3" fill="#14171c"/><circle cx="221" cy="244" r="8" fill="#fdfdf0" stroke="#5d2440" stroke-width="1.5"/><circle cx="222" cy="245" r="3.8" fill="#c9e04a"/><ellipse cx="222" cy="245" rx="1.3" ry="3.1" fill="#14171c"/><path d="M191 268 Q203 286 215 268 Q203 274 191 268 Z" fill="#3b0f22" stroke="#3b0f22" stroke-width="1.4" stroke-linejoin="round"/></svg>';
-let casEndPos=0;
-async function casFall(side,prize,pos){const st=$('czStage'),lad=$('czLadder');if(!st)return;
-  let calm=false;try{calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(_){}
-  const gc=prize==='G'?casGuardColors(side):[];const d={id:0,r:0,c:0,side,kind:prize,colors:gc.length?gc:[side===YOU?1:3],power:MAXP,ammo:2};
-  $('czDice').hidden=true;$('czCards').hidden=true;casHelp('');
-  st.className='czStage';st.innerHTML='<div class="czFloor"></div><div class="czGuy'+(side===YOU?'':' them')+'">'+CAS_PILOT+'</div><i class="czPoof"></i><i class="czPoof b"></i><i class="czPoof c"></i><div class="czPrize"><div class="czDr">'+droneHTML(d)+'</div></div><div class="czBub" hidden></div>';
-  st.hidden=false;const guy=st.querySelector('.czGuy'),pz=st.querySelector('.czPrize'),bub=st.querySelector('.czBub');
-  if(!calm){[...lad.children].forEach((x,i)=>{if(i+1>pos){x.classList.add('gone');x.style.animationDelay=(0.3+0.03*(i+1-pos)).toFixed(2)+'s';}});lad.classList.add('snap');try{sfx('hit');}catch(_){}
-    guy.classList.add('grab');await sleep(1000);guy.classList.remove('grab');guy.classList.add('fall');try{sfx('fall');}catch(_){}await sleep(720);st.classList.add('landed');try{sfx('ram');}catch(_){}await sleep(800);}
-  else{guy.classList.add('fall');st.classList.add('landed');}
-  const line=t(CAS_SAD[prize]);bub.textContent='\u201c'+line+'\u201d';bub.hidden=false;note(casWho(prize)+': '+line);await sleep(3000);
+let casEndPos=0,casEndWhy='';
+const casPrizeDrone=(side,prize)=>{const gc=prize==='G'?casGuardColors(side):[];return {id:0,r:0,c:0,side,kind:prize,colors:gc.length?gc:[side===YOU?1:3],power:MAXP,ammo:2};};
+/* v1.150.0: the end of a failed climb happens on the ladder itself, three ways, the first two the user's own scenes (2026-12-01):
+   A STRAIGHT ("A straight was rolled. the old ladder busted under you. Ladder breaks in half and goes poof and you guy starts spinning to
+     the ground. splat then Fart noise. 'Get out of here.' 'Cleaning bots get in here.'", and "that will only ply if the player rolls a
+     straight"): the ladder breaks in the middle and is gone in a puff, the climber spins down and lands flat, the sound, the dealer's two
+     lines, and two cleaning bots sweep it off (the bots on screen are Claude's addition to his line).
+   OVER THE TOP ("No, no, stop your going fall off the top off the ladder. 'What's over on the other side of the wall up there.'
+     Commander says 'Ship come pick me up. now!' goes over the top."): the dealer shouts while the climber crawls to the top, asks what is
+     over the wall, the Commander calls the ship and goes over. Claude's reading: both of the first two lines are the dealer's.
+   A LOSING CARD (he gave no scene for it): the quiet fall from before, the rungs above drop and the climber lands on its feet.
+   The prize's own line comes last, on the table. */
+const CAS_OVER='Ship, come pick me up. Now!';
+const CAS_SWEEPER='<svg viewBox="0 0 60 44" aria-hidden="true"><rect x="27" y="3" width="2" height="9" fill="#9fb4c6"/><circle cx="28" cy="4" r="3" fill="#ffd27a"/><path d="M8 34 C8 18 18 10 30 10 C42 10 52 18 52 34 Z" fill="#cfdde8" stroke="#3b5166" stroke-width="2"/><rect x="5" y="32" width="50" height="7" rx="3.5" fill="#3b5166"/><circle cx="22" cy="23" r="5" fill="#0d2233"/><circle cx="22" cy="23" r="2.4" fill="#5fe3ff"/><circle cx="38" cy="23" r="5" fill="#0d2233"/><circle cx="38" cy="23" r="2.4" fill="#5fe3ff"/><g class="br" fill="none" stroke="#e8a63b" stroke-width="2.5" stroke-linecap="round"><path d="M3 41 L-5 30"/><path d="M5 41 L0 29"/><path d="M8 41 L6 29"/></g></svg>';
+function casPuffs(lad){for(let i=0;i<9;i++){const s=document.createElement('i');s.className='czPuff';s.style.setProperty('--b',(2+i*1.9).toFixed(1));s.style.setProperty('--x',(rnd(44)-22)+'px');s.style.setProperty('--y',(-8-rnd(30))+'px');s.style.setProperty('--d',(i%3*.07).toFixed(2)+'s');lad.appendChild(s);}}
+async function casFall(side,prize,pos,why){const st=$('czStage'),lad=$('czLadder');if(!st)return;
+  const calm=casCalm();if(!lad.querySelector('.czClimb'))casLadder(pos,side);
+  $('czDice').hidden=true;casPrizeShow(null);casHelp('');
+  st.className='czStage';st.innerHTML='<div class="czPrize"><div class="czDr">'+droneHTML(casPrizeDrone(side,prize))+'</div></div><div class="czBub" hidden></div>';
+  st.hidden=false;const guy=lad.querySelector('.czClimb'),pz=st.querySelector('.czPrize'),bub=st.querySelector('.czBub'),rows=[...lad.querySelectorAll('.czRow')];
+  const drop=()=>{rows.forEach(r=>r.classList.remove('on','past'));guy.style.setProperty('--p',0);};
+  if(why==='straight'){
+    if(!calm){lad.classList.add('brk');try{sfx('hit');}catch(_){}guy.classList.add('grab','crawl');await sleep(780);
+      lad.classList.add('poofed');casPuffs(lad);try{sfx('poof');}catch(_){}await sleep(430);
+      guy.classList.remove('grab','crawl');guy.classList.add('fall');drop();try{sfx('fall');}catch(_){}await sleep(900);
+      guy.classList.remove('fall');guy.classList.add('splat');try{sfx('splat');}catch(_){}await sleep(600);
+      lad.classList.add('landed');try{sfx('fart');}catch(_){}await sleep(1100);}
+    else{drop();guy.classList.add('splat');lad.classList.add('poofed');}
+    casCall('out');await sleep(calm?1200:1700);casCall('clean');
+    if(!calm){lad.insertAdjacentHTML('beforeend','<div class="czBot">'+CAS_SWEEPER+'</div><div class="czBot b2">'+CAS_SWEEPER+'</div>');const bots=[...lad.querySelectorAll('.czBot')];void lad.offsetWidth;bots.forEach(b=>b.classList.add('in'));await sleep(1100);
+      bots.forEach(b=>b.classList.add('go'));guy.classList.add('swept');try{sfx('sweep');}catch(_){}try{sfx('slide',200);}catch(_){}await sleep(1400);}
+    else{guy.style.opacity='0';await sleep(1200);}}
+  else if(why==='over'){ /* the climber is on rung 18; the dealer has just told it to stop */
+    casCall('wall');if(!calm){guy.classList.add('crawl');guy.style.setProperty('--p',18.9);await sleep(450);guy.classList.remove('crawl');}await sleep(calm?1500:2100);
+    const line=t(CAS_OVER);bub.textContent='';{const b=document.createElement('b');b.textContent=t('Commander')+': ';bub.appendChild(b);bub.appendChild(document.createTextNode('\u201c'+line+'\u201d'));}bub.hidden=false;if(side===YOU)note(t('Commander')+': '+line);await sleep(calm?2000:2300);
+    if(!calm){guy.classList.add('over','crawl');guy.style.setProperty('--p',19.5);try{sfx('slide');}catch(_){}await sleep(560);guy.classList.add('goneover');await sleep(520);}
+    guy.style.visibility='hidden';rows.forEach(r=>r.classList.remove('on','past'));try{sfx('ladder-lose');}catch(_){}bub.hidden=true;await sleep(700);}
+  else{
+    if(!calm){rows.forEach((x,i)=>{if(i>pos){x.classList.add('gone');x.querySelector('.rg').style.animationDelay=(0.3+0.03*(i-pos)).toFixed(2)+'s';}});lad.classList.add('snap');try{sfx('hit');}catch(_){}guy.classList.add('grab','crawl');await sleep(1000);
+      guy.classList.remove('grab','crawl');guy.classList.add('fall');drop();try{sfx('fall');}catch(_){}await sleep(900);guy.classList.remove('fall');lad.classList.add('landq');try{sfx('ram');}catch(_){}await sleep(800);}
+    else drop();}
+  const line=t(CAS_SAD[prize]);bub.textContent='\u201c'+line+'\u201d';bub.hidden=false;bub.classList.remove('pop');note(casWho(prize)+': '+line);await sleep(2600);
   if(!calm){pz.classList.add('turn');await sleep(380);pz.classList.add('away');bub.classList.add('out');try{sfx('ride');}catch(_){}await sleep(1000);}
   else{pz.style.opacity='0';}
   bub.hidden=true;}
 
-// ----- the win: the prize flies in beside the pilot and says the user's line ("lets go save the day commander.", 2026-11-28)
+// ----- the win: the prize flies in to the table and says the user's line ("lets go save the day commander.", 2026-11-28); the climber hops on its rung
 const CAS_GLAD="Let's go save the day, Commander.";
-async function casWinScene(side,prize){const st=$('czStage');if(!st)return;
-  let calm=false;try{calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(_){}
-  const gc=prize==='G'?casGuardColors(side):[];const d={id:0,r:0,c:0,side,kind:prize,colors:gc.length?gc:[side===YOU?1:3],power:MAXP,ammo:2};
-  $('czDice').hidden=true;$('czCards').hidden=true;casHelp('');
-  st.className='czStage';st.innerHTML='<div class="czFloor"></div><div class="czGuy stand'+(side===YOU?'':' them')+'">'+CAS_PILOT+'</div><div class="czPrize in"><div class="czDr">'+droneHTML(d)+'</div></div><div class="czBub" hidden></div>';
-  st.hidden=false;const guy=st.querySelector('.czGuy'),pz=st.querySelector('.czPrize'),bub=st.querySelector('.czBub');
-  if(!calm){void pz.offsetWidth;pz.classList.remove('in');guy.classList.add('cheer');try{sfx('ride');}catch(_){}await sleep(1150);try{sfx('born-big');}catch(_){}}
+function casBurst(){const lad=$('czLadder'),g=lad.querySelector('.czClimb');if(!g)return;const p=g.style.getPropertyValue('--p')||0;
+  for(let i=0;i<14;i++){const s=document.createElement('i');s.className='czSpk'+(i%3===1?' n':i%3===2?' wt':'');s.style.setProperty('--a',(i*360/14+rnd(14))+'deg');s.style.setProperty('--d',(i%4*.07).toFixed(2)+'s');s.style.setProperty('--p',p);lad.appendChild(s);}}
+async function casWinScene(side,prize){const st=$('czStage'),lad=$('czLadder');if(!st)return;
+  const calm=casCalm();if(!lad.querySelector('.czClimb'))casLadder(casEndPos,side);
+  $('czDice').hidden=true;casPrizeShow(null);casHelp('');
+  st.className='czStage';st.innerHTML='<div class="czPrize in"><div class="czDr">'+droneHTML(casPrizeDrone(side,prize))+'</div></div><div class="czBub" hidden></div>';
+  st.hidden=false;const guy=lad.querySelector('.czClimb'),pz=st.querySelector('.czPrize'),bub=st.querySelector('.czBub');
+  if(!calm){void pz.offsetWidth;pz.classList.remove('in');guy.classList.add('cheer');lad.classList.add('won');casBurst();try{sfx('ride');}catch(_){}await sleep(1150);try{sfx('born-big');}catch(_){}}
   else pz.classList.remove('in');
   const line=t(CAS_GLAD);bub.textContent='\u201c'+line+'\u201d';bub.hidden=false;note(casWho(prize)+': '+line);await sleep(2800);
   bub.classList.add('out');await sleep(450);bub.hidden=true;}
@@ -6193,7 +6614,10 @@ const casOkList=()=>['H','G','X'].filter(casPrizeOk);
 function casPlanetPick(prev){const all=[];for(let r=3;r<=7;r++)for(let c=0;c<N;c++){if(droneAt(r,c)||isWall(r,c)||!isStar(S.grid[r][c]))continue;const k=key(r,c);if(k!==prev)all.push(k);}
   if(!all.length)return null;let far=all;if(prev!=null){const [pr,pc]=rc(prev),f=all.filter(k=>{const [r,c]=rc(k);return Math.max(Math.abs(r-pr),Math.abs(c-pc))>=3;});if(f.length)far=f;}
   return far[rnd(far.length)];}
-function casPlanetMove(first){S.casAt=casPlanetPick(S.casAt==null?null:S.casAt);if(S.casAt==null)return;const [r,c]=rc(S.casAt);
+/* quiet: the planet moves now and the log line is written by casPlanetSay after the ladder closes (a tester read "the planet moved"
+   in the log before the ladder had opened, 2026-12-02) */
+function casPlanetMove(first,quiet){S.casAt=casPlanetPick(S.casAt==null?null:S.casAt);if(!quiet)casPlanetSay(first);}
+function casPlanetSay(first){if(S.casAt==null)return;const [r,c]=rc(S.casAt);
   note(first?t('The sensors picked up a planet with lights at {0}. Land a drone on it and the Lucky Ladder opens.',sq(r,c)):t('The casino planet moved to {0}.',sq(r,c)));}
 function casPlanetTick(){if(S.casAt==null){if((S.turnNo||0)>=CAS_PLANET_FROM)casPlanetMove(true);return;}
   const [r,c]=rc(S.casAt),d=droneAt(r,c);if(isWall(r,c)||!isStar(S.grid[r][c])||(d&&d.kind==='T'))casPlanetMove(false);}
@@ -6204,47 +6628,63 @@ async function casinoTurn(side){
   if(!casOkList().length)return;
   casPlanetTick();
   if(S.casAt!=null){const [r,c]=rc(S.casAt),d=droneAt(r,c);
-    if(d){const s=d.side,at=sq(r,c);casPlanetMove(false);save();renderAll();await casOpen(s,at);return;}}
+    if(d){const s=d.side,at=sq(r,c);casPlanetMove(false,true);save();renderAll();await casOpen(s,at);casPlanetSay(false);save();renderAll();return;}}
   save();renderAll();
   S.lowT=S.lowT||{1:0,2:0};if((S.lowT[side]||0)<CAS_TURNS)return;S.lowT[side]=0;
   await casOpen(side,null);}
+/* 2026-12-06, the user: "If they lose, when they come back we will make a big deal of the spots that were lost, them flashing, back to not
+   theirs, and needs to be claimed again." Back on the board the lost squares flash in the climber's color, then drop to what they are now:
+   unclaimed, or the bettor's for the 3 a bet against took. The rule itself is unchanged. */
+async function casLostShow(side,cells,n,taker){const you=side===YOU;try{
+  const els=cells.map(k=>{const [r,c]=rc(k);return cellEl(r,c);}).filter(Boolean);if(!els.length)return;
+  for(const e of els){e.classList.remove('own1','own2','own3');e.classList.add('own'+side,'czLost');}
+  setStatus(you?t('Lost on the ladder: {0}.',casNames(cells)):t('{0} lost on the ladder: {1}.',who(side),casNames(cells)));
+  for(let i=0;i<3;i++){try{sfx('sensor',0,1.3-i*.15);}catch(_){}await sleep(casQuick?40:520);}
+  els.forEach((e,i)=>{e.classList.remove('czLost','own'+side);if(taker&&i<n)e.classList.add('own'+taker);e.classList.add('czGone');});try{sfx('ladder-lose');}catch(_){}
+  const m=(taker?(you?t('Those 6 squares are not yours any more. {0} holds {1} of them. The other {2} have to be claimed again.',who(taker),n,cells.length-n):taker===YOU?t('{0} of those squares are yours now. The other {1} are open to claim.',n,cells.length-n):t('Those 6 squares are open to claim.'))
+    :(you?t('Those 6 squares are not yours any more. They have to be claimed again.'):t('{0} lost those 6 squares. They are open to claim.',who(side))));note(m);setStatus(m);
+  await sleep(casQuick?40:2000);}catch(_){}finally{renderAll();}}
 // the ladder opens for `side`: `at` is the planet's square when a drone landed on it, null for the thin-fleet rule
 async function casOpen(side,at){
   const ok=casOkList(),him=other(side),you=side===YOU;let prize=null;
   if(landOf(side)<CAS_STAKE||!cmdOf(side)||!casPlace(side)){if(at)note(you?t('Your drone landed on the casino planet at {0}, but the ladder needs 6 squares to stake.',at):t('{0} landed on the casino planet at {1}, but has fewer than 6 squares to stake.',who(side),at));return;}
   if(you){await casIntro(side);await casHelpAsk();let a;
     const names=ok.map(casName),list=names.length>1?names.slice(0,-1).join(', ')+', '+t('or')+' '+names[names.length-1]+',':names[0];
-    for(;;){casShow((at?t('Your drone landed on the casino planet at {0}.',at):t('You have ended three turns with one drone or none.'))+' '+t('The Lucky Ladder is open: stake 6 of your squares on a climb. Win, and you get {0} beside your Command drone. Lose, and the 6 squares farthest from your Command drone go unclaimed. About 3 climbs in 10 win.',list)+' '+(at?t('Say no and nothing is lost. The planet has moved on either way.'):t('Say no and it comes back after three more turns with one drone or none.')));casCall('open');try{sfx('ladder-open');}catch(_){}
+    for(;;){casShow((at?t('Your drone landed on the casino planet at {0}.',at):t('You have ended three turns with one drone or none.'))+' '+t('The Lucky Ladder is open: stake 6 of your squares on a climb. Win, and you get {0} beside your Command drone. Lose, and the 6 squares farthest from your Command drone go unclaimed. About {1} climbs in 100 win.',list,casPc())+' '+(at?t('Say no and nothing is lost. The planet has moved on either way.'):t('Say no and it comes back after three more turns with one drone or none.')));casCall('open');try{sfx('ladder-open');}catch(_){}
       if(casHelpOn())casHelp(casRules());
-      if(ok.includes('G')){const gc=casGuardColors(side);if(gc.length)casSay(t('A guard won now would ride {0}: the star under your Command drone and the stars to its left and right.',casColorNames(gc))+(gc.length<3&&casHelpOn()?' '+t('Three different stars there would give it three colors.'):''));}
+      if(ok.includes('G')){const gc=casGuardColors(side);if(gc.length)casNote(t('A guard won now would ride {0}: the star under your Command drone and the stars to its left and right.',casColorNames(gc))+(gc.length<3&&casHelpOn()?' '+t('Three different stars there would give it three colors.'):''));}
       a=await casBtns([...ok.map(k=>[k,k==='H'?t('Climb for a hunter'):k==='G'?t('Climb for a guard'):t('Climb for a siege'),1]),['no',t('No ladder for me')],['help',casHelpOn()?t('Hide the help'):t('Explain it')]]);if(a!=='help')break;casHelpSet(!casHelpOn());}
     if(a==='no'){casHide();note(t('You passed on the Lucky Ladder.'));return;}prize=a;}
   else{prize=casBotWants(side);if(!prize){if(at)note(t('{0} landed on the casino planet at {1} and passed on the Lucky Ladder.',who(side),at));return;}if(!casPrizeOk(prize))prize=ok[0];await casIntro(side);}
   S.casLast=S.casLast||{};S.casLast[side]=S.turnNo;S.casBet=S.casBet||{1:0,2:0};
   let against=false;
   if(!S.casBet[him]&&landOf(him)>=CAS_STAKE*2){
-    if(him===YOU){await casHelpAsk();casShow(t('{0} is staking 6 squares on the Lucky Ladder for {1}. You may bet 6 of your own squares against the climb, once a game. If the climb fails you take 3 of its 6 squares and the other 3 go unclaimed. If it wins, it takes 6 of yours. About 7 climbs in 10 fail.',who(side),casName(prize)));casCall('bot');try{sfx('ladder-open');}catch(_){}
-      if(casHelpOn())casHelp(t('What the bet is worth: you win 3 squares about 7 times in 10 and lose 6 about 3 times in 10. Over many bets that comes out about even.'));
+    if(him===YOU){await casHelpAsk();casShow(t('{0} is staking 6 squares on the Lucky Ladder for {1}. You may bet 6 of your own squares against the climb, once a game. If the climb fails you take 3 of its 6 squares and the other 3 go unclaimed. If it wins, it takes 6 of yours. About {2} climbs in 100 fail.',who(side),casName(prize),100-casPc()));casCall('bot');try{sfx('ladder-open');}catch(_){}
+      if(casHelpOn())casHelp(t('What the bet is worth: you win 3 squares about {0} times in 100 and lose 6 about {1} times in 100. Over many bets that comes out {2}.',100-casPc(),casPc(),casBetWord()));
       against=(await casBtns([['yes',t('Bet against'),1],['no',t('Stay out')]]))==='yes';}
     else against=casBotAgainst(him);
     if(against)S.casBet[him]=1;}
   note(you?t('You stake 6 squares on the Lucky Ladder for {0}.',casName(prize)):t('{0} stakes 6 squares on the Lucky Ladder for {1}.',who(side),casName(prize)));
   if(against)note(him===YOU?t('You bet 6 squares against the climb.'):t('{0} bets 6 squares against the climb.',who(him)));
   casShow((you?t('Your climb, for {0}.',casName(prize)):t('{0} is climbing, for {1}.',who(side),casName(prize)))+(against?' '+(him===YOU?t('You bet 6 squares against it.'):t('{0} bet 6 squares against it.',who(him))):''));
-  casCall(you?'yours':'bot');
-  const won=await casClimb(side,you);
-  if(!won){await sleep(900);await casFall(side,prize,casEndPos);}else{await sleep(700);await casWinScene(side,prize);}
-  const lg=[],n0=note;let dp=0;note=function(s,w){if(!dp)lg.push(s);dp++;try{return n0(s,w);}finally{dp--;}}; /* the result lines are kept for the card; a line the bot says in answer (logged from inside note) is not */
+  const first=you&&!S.casBit;casRollNow=false;
+  if(first){S.casBit=1;let hit=false;casBtns([['roll',t('Roll the dice'),1]]).then(()=>{hit=true;casSkipAt=Date.now();});await casBit();casRollNow=hit;$('czBtns').innerHTML='';}else casCall(you?'yours':'bot'); /* 2026-12-06, the user: "put the roll the dice up as soon as it starts": the button is there from the first word, and pressing it ends the bit and rolls */
+  casPre=[['prize'+prize]];if(first)casPre.unshift(['rules1'],['rules2'],['rules3']); /* the show starts with how the ladder works, the ladder in view. The stake line is out (the user, the same day: "cut out what is going to be lost from the beginning announcement") */
+  if(against)casPre.push(him===YOU?['betyou']:['betbot',who(him)]);
+  casPrizeKind=prize;const won=await casClimb(side,you);casPrizeKind=null;
+  if(!won){await sleep(900);await casFall(side,prize,casEndPos,casEndWhy);}else{await sleep(700);await casWinScene(side,prize);}
+  let lost=null,lostN=0;const lg=[],n0=note;let dp=0;note=function(s,w){if(!dp)lg.push(s);dp++;try{return n0(s,w);}finally{dp--;}}; /* the result lines are kept for the card; a line the bot says in answer (logged from inside note) is not */
   try{
   if(won){const d=casBuild(side,prize);let got='';if(against)got=casMoveLand(him,side);
     if(d)note(you?t('You won the climb: {0} at {1}.',casName(prize),sq(d.r,d.c)):t('{0} won the climb: {1} at {2}.',who(side),casName(prize),sq(d.r,d.c)),{why:'born_'+prize,at:[[d.r,d.c]],lab:[t('born here')]});
     if(against)note(you?t('You take 6 squares from {0}: {1}.',who(him),got):t('{0} takes 6 of {1} squares: {2}.',who(side),him===YOU?t('your'):who(him)+t('’s'),got));}
-  else{const L=casLoseLand(side,against?him:0);
+  else{lost=casStakeCells(side);const L=casLoseLand(side,against?him:0);lostN=L.n;
     note(you?t('Your climb failed. You lose 6 squares: {0}.',L.all):t('{0}’s climb failed. It loses 6 squares: {1}.',who(side),L.all));
     if(against)note(him===YOU?t('You take {0} of them: {1}. The rest are unclaimed.',L.n,L.took):t('{0} takes {1} of them: {2}. The rest are unclaimed.',who(him),L.n,L.took));else note(t('The 6 squares are unclaimed.'));}
   }finally{note=n0;}
   $('czText').textContent=lg.join(' ');
   save();renderAll();await casBtns([['ok',t('Continue'),1]]);casHide();
+  if(lost)await casLostShow(side,lost,lostN,against?him:0);
   if(!S.over)checkLand();save();renderAll();}
 // ---------- play notes (v1.94): anonymous, opt-in. The first Launch or Story tap asks once (the waiver card); the answer
 // lives in cc_tele and in Settings → Share play notes. When on, one summary per install goes to the match database at
@@ -6420,7 +6860,7 @@ var SFX_GAIN={tap:.4,move:.55,swap:.6,'swap-no':.5,clear:.6,cascade:.65,fall:.4,
   destroy:.8,take:.8,bomb:1,'bomb-tick':.6,'your-turn':.55,hint:.5,'siege-near':.7,win:.8,lose:.7,'sector-won':.85,
   'lobby-new':.5,connected:.6,left:.6,asteroid:.7,'asteroid-crush':.8,ride:.5,slide:.6,stack:.7,claim:.7,warp:.8,ram:.9,
   fire:.7,fire2:.75,fuse:.7,'turret-build':.7,'turret-fire':.6,reshuffle:.6,salvage:.6,sweep:.7,
-  dice:.7,rung:.6,'ladder-open':.65,'ladder-win':.85,'ladder-lose':.7,card:.55,sensor:.6}; /* v1.148.0: the Lucky Ladder's own six, from sfx/make_ladder_sfx.py */
+  dice:.7,rung:.6,'ladder-open':.65,'ladder-win':.85,'ladder-lose':.7,card:.55,sensor:.6,step:.45,drum:.6,deal:.5,poof:.6,splat:.75,fart:.7}; /* v1.148.0: the Lucky Ladder's own six, from sfx/make_ladder_sfx.py */
 var SFX_ALL=Object.keys(SFX_GAIN);
 var SFX_WHY={swap:'swap',stack:'stack',take:'take',sweep:'sweep',sweep_s:'sweep',claim:'claim',warp:'warp',ram:'ram',
   fire_t:'hold',fire_m:'hold',fire_kill:'destroy',fire_hit:'hit',fire_clear:'clear',bomb:'bomb',bomb_fuse:'bomb-tick',
@@ -6438,13 +6878,13 @@ function sfxCtxGet(){if(!sfxCtx){try{sfxCtx=musicCtx||new (window.AudioContext||
   if(sfxCtx.state!=='running'){try{sfxCtx.resume();}catch(_){}}return sfxCtx;}
 function sfxLoad(name){if(sfxBuf[name]||sfxLoading[name])return;const ctx=sfxCtxGet();if(!ctx)return;sfxLoading[name]=true;
   fetch('sfx/'+name+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(ab=>ctx.decodeAudioData(ab)).then(b=>{sfxBuf[name]=b;delete sfxLoading[name];}).catch(()=>{sfxBuf[name]=null;delete sfxLoading[name];});}
-function sfxPlay(name,when){const ctx=sfxCtxGet(),b=sfxBuf[name];if(!ctx||!b)return;
-  try{const g=ctx.createGain();g.gain.value=SFX_GAIN[name]||.7;g.connect(ctx.destination);const s=ctx.createBufferSource();s.buffer=b;s.connect(g);s.start(when||0);}catch(_){}}
+function sfxPlay(name,when,rate){const ctx=sfxCtxGet(),b=sfxBuf[name];if(!ctx||!b)return;
+  try{const g=ctx.createGain();g.gain.value=SFX_GAIN[name]||.7;g.connect(ctx.destination);const s=ctx.createBufferSource();s.buffer=b;if(rate)s.playbackRate.value=rate;s.connect(g);s.start(when||0);}catch(_){}}
 // play a clip: delay in ms; the same clip twice within 90 ms plays once (a blast that breaks six drones is one bang)
-function sfx(name,delay){if(!sfxArmed||!SFX_GAIN[name])return;try{if(!soundOn())return;}catch(_){return;}
+function sfx(name,delay,rate){if(!sfxArmed||!SFX_GAIN[name])return;try{if(!soundOn())return;}catch(_){return;}
   const now=Date.now()+(delay||0);if(sfxLast[name]&&now-sfxLast[name]<90)return;sfxLast[name]=now;
-  if(sfxBuf[name]){const ctx=sfxCtxGet();if(ctx)sfxPlay(name,ctx.currentTime+(delay||0)/1000);return;}
-  if(sfxBuf[name]===null)return;sfxLoad(name);const t0=Date.now();const iv=setInterval(()=>{if(sfxBuf[name]){clearInterval(iv);if(Date.now()-t0<1500)sfxPlay(name,0);}else if(sfxBuf[name]===null||Date.now()-t0>4000)clearInterval(iv);},60);}
+  if(sfxBuf[name]){const ctx=sfxCtxGet();if(ctx)sfxPlay(name,ctx.currentTime+(delay||0)/1000,rate);return;}
+  if(sfxBuf[name]===null)return;sfxLoad(name);const t0=Date.now();const iv=setInterval(()=>{if(sfxBuf[name]){clearInterval(iv);if(Date.now()-t0<1500)sfxPlay(name,0,rate);}else if(sfxBuf[name]===null||Date.now()-t0>4000)clearInterval(iv);},60);}
 function sfxNote(w){const n=sfxWhyName(w);if(n)sfx(n,n==='born'||n==='born-big'||n==='fuse'?320:0);}
 // a guest or spectator: the host's events arrive with the state; replay the ones not heard yet
 function sfxFromState(prev){if(!S||!prev||prev.gid!==S.gid){return;}
