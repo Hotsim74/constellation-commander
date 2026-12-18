@@ -4025,8 +4025,8 @@ const ES={
 // ================= Constellation Commander, one board =================
 // Rules: see rules.html (second draft, 2026-09-27). One 11x11 board, stars born at the seam row,
 // fog of war, drones born where the shape was made, free rides on their own star color.
-const VERSION='1.150.0';
-const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
+const VERSION='1.150.1';
+const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0','1.150.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
 let simQuiet=false; // true while the bot tries a move on a copy of the board: no sounds, no boss lines, no ratings
 const N=11,KINDS=5,ROCK=9,SEAM=5,YOU=1,BOT=2,MAXP=3,MAXD=9,RANGE=5,WIN_DEFAULT=69,HUNTER_STEPS=2,FUSE=3;
 const KNAME=LANG==='fr'?KNAME_FR:LANG==='es'?KNAME_ES:['red','gold','green','blue','violet'];
@@ -4905,6 +4905,12 @@ function botOptions(me,L){const him=other(me);
       opts.push({type:'move',d,r,c,v});}
   }
   return {opts,myM,sdist};}
+/* v1.150.1 (the user, watching two bots play: "lot of bot vs bot back and forth moves"). Every turn was scored from scratch, so with nothing
+   better to do a drone stepped out and then back, in some games for 100 turns and more. botTrail keeps the last three squares each drone left;
+   stepping back to one of them, with nothing to take there, costs BACK_OFF. Small on purpose: a move that answers a danger is worth 40 and up
+   and still goes through. Kept on the drone while the page is open, not in a saved game. Measured with tools/botgames.js. */
+const botTrail=new WeakMap(),BACK_OFF=8;
+const beenAt=(d,r,c)=>(botTrail.get(d)||[]).some(p=>p[0]===r&&p[1]===c);
 async function botTurn(me){
   if(S.over)return;
   if(S.lesson){await afterAction();return;} /* v1.103.0: in a lesson the bot only passes */
@@ -4933,7 +4939,7 @@ async function botTurn(me){
       if(best&&best.v>=6&&shotCap(best.sh)>0){if(!best.sh.bombAmmo)best.sh.ammo--;best.sh.shots=(best.sh.shots||0)+1;await fireShots(me,[best],best.sh);await sleep(200);}else break;}
   }
   if(S.over)return;
-  driftExact=L>=5;let bo;try{bo=botOptions(me,L);}finally{driftExact=false;}const {opts,myM,sdist}=bo;
+  driftExact=L>=5;let bo;try{bo=botOptions(me,L);}finally{driftExact=false;}const {opts,myM,sdist}=bo;for(const o of opts)if(o.type==='move'&&beenAt(o.d,o.r,o.c)&&!droneAt(o.r,o.c))o.v-=BACK_OFF;
   if(!opts.length){note(t`${who(me)} had nothing to do.`);await afterAction();return;}
   const depth=botDepth();let deep=null;if(smart&&depth>0&&opts.length>1){if(depth>=2&&!(window.ccOldAhead&&window.ccOldAhead[me])){setStatus(t('The bot is thinking ahead.'));await sleep(40);deep=lookDeep(me,opts,depth);}else lookAhead(me,opts,depth);} /* v1.99: from 2 moves ahead the deep search picks; window.ccOldAhead is a test switch back to the old one */ /* v1.89: Settings → Thinks ahead, 0 to 5 moves in free play */
   let pick;if(smart){opts.sort((a,b)=>b.v-a.v);pick=deep||opts[0];}else{const safe=opts.filter(o=>o.v>-500&&!(o.type==='move'&&o.d&&o.d.kind==='M'&&!(myM&&sdist(myM.r,myM.c)<=2)));pick=safe.length?safe[rnd(safe.length)]:opts[rnd(opts.length)];} /* a random turn never walks the Command drone either */ /* v1.55: an off turn is a random move, never a losing one (walking the Command drone up to a siege) */
@@ -4947,7 +4953,7 @@ async function botTurn(me){
   else if(pick.type==='ram'){applyRam(pick.d);renderBoard();await playFX();}
   else if(pick.type==='turret'){applyTurret(me,pick.r,pick.c);renderBoard();await playFX();}
   else if(pick.type==='warp'){const from=[pick.d.r,pick.d.c];const html=droneHTML(pick.d);applyWarp(pick.d,pick.r,pick.c);renderBoard();await flyDrone(from,[pick.r,pick.c],html);await playFX();}
-  else{const from=[pick.d.r,pick.d.c];applyMove(pick.d,pick.r,pick.c);await movedAnim(pick.d,from);await sleep(200);}
+  else{const from=[pick.d.r,pick.d.c];botTrail.set(pick.d,[...(botTrail.get(pick.d)||[]),from].slice(-3));applyMove(pick.d,pick.r,pick.c);await movedAnim(pick.d,from);await sleep(200);}
   await afterAction();
 }
 
