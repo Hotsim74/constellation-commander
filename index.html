@@ -793,6 +793,15 @@ body.lwatch #board,body.lwatch #acts{pointer-events:none}
 .casplanet b{position:absolute;right:-8%;top:-8%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#7fd0c2 0,#2d6f8e 40%,#1b2c5a 75%,#0b1024 100%);box-shadow:0 0 0 2px #ffd27a,0 0 8px #ffd27a}
 @keyframes caspl{0%{border-color:#ffd27a}50%{border-color:#a8701c}}
 @media (prefers-reduced-motion:reduce){.casplanet{animation:none}}
+.sciat,.scito{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;z-index:3;pointer-events:none;border-radius:10px}
+.sciat{border:3px dotted #8dffb5;box-shadow:0 0 10px rgba(110,255,170,.55),inset 0 0 8px rgba(110,255,170,.3);animation:scipl 1.2s steps(1) infinite}
+.sciat b{position:absolute;left:-8%;top:-8%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#d8ffe6 0,#4fbf86 40%,#1d5a45 75%,#0b2418 100%);box-shadow:0 0 0 2px #8dffb5,0 0 8px #8dffb5}
+.sciat u{position:absolute;right:2%;bottom:1%;font:700 clamp(7px,1.7vw,11px)/1 var(--mono);color:#062514;background:#8dffb5;border-radius:3px;padding:1px 2px;text-decoration:none}
+.scito{border:3px dashed rgba(141,255,181,.55)}.scito.on{border-color:#8dffb5;box-shadow:0 0 10px rgba(110,255,170,.55),inset 0 0 8px rgba(110,255,170,.3);animation:scipl 1.2s steps(1) infinite}
+.scito b{position:absolute;left:50%;top:50%;width:44%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #8dffb5;box-shadow:0 0 0 4px rgba(6,9,13,.55),0 0 0 6px rgba(141,255,181,.6);opacity:.85}
+.dr .scib{position:absolute;right:-12%;top:33%;width:32%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#d8ffe6 0,#4fbf86 45%,#1d5a45 100%);box-shadow:0 0 0 2px #062514,0 0 6px #8dffb5;z-index:4}
+@keyframes scipl{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.sciat,.scito.on{animation:none}}
 .rockpop{position:absolute;left:8px;right:8px;top:14%;z-index:22;display:flex;gap:14px;align-items:center;background:rgba(10,16,24,.96);border:2px solid var(--you);border-radius:10px;padding:14px 16px;opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 24px rgba(232,166,59,.35)}
 .rockpop[hidden],.bark[hidden],.telepop[hidden]{display:none}
 /* v1.94: the play-notes waiver, asked once on the first Launch or Story tap */
@@ -898,6 +907,7 @@ body.replay{padding-bottom:170px}body.replay .acts,body.replay header button,bod
   <div class="field"><span class="lbl">Swap hint</span><label><input type="checkbox" id="inHint"> show me the best star swap on the board after 1 minute without a move</label></div>
   <div class="field"><span class="lbl">Starting land</span><label><input type="checkbox" id="inStart3"> begin with your three back rows already claimed, 33 squares each side, for a shorter game. Free play and two phones. Counts from your next new game.</label></div>
   <div class="field"><span class="lbl">Lucky Ladder</span><label><input type="checkbox" id="inCasino" checked> the casino: a side that ends three turns with one drone or none (not counting its Command drone and turrets) may stake 6 squares on a dice climb for a power 3 hunter or guard. Untick it and neither side gets the ladder. Free play and the story.</label></div>
+  <div class="field"><span class="lbl">Scientists</span><label><input type="checkbox" id="inSci" checked> the rescue: scientists are trapped on a planet at one edge of the board. A drone that lands there takes them aboard; carry them to the marked square nine squares across and that drone holds a force field to place. Untick it and no rescue appears. Free play and the story.</label></div>
   <div class="field"><span class="lbl">Ladder dealer</span><label><input type="checkbox" id="inDealer" checked> the dealer says the rolls out loud, in this device's own voice. Untick and the calls are only written on the card.</label></div>
   <div class="field"><span class="lbl">New player</span><label><input type="checkbox" id="inGate"> Launch stays dark until the first story is done. Turn this off to open everything now.</label></div>
   <h3 class="sgrp">The bot</h3>
@@ -4025,8 +4035,8 @@ const ES={
 // ================= Constellation Commander, one board =================
 // Rules: see rules.html (second draft, 2026-09-27). One 11x11 board, stars born at the seam row,
 // fog of war, drones born where the shape was made, free rides on their own star color.
-const VERSION='1.150.1';
-const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0','1.150.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
+const VERSION='1.151.0';
+const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0','1.150.0','1.150.1']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
 let simQuiet=false; // true while the bot tries a move on a copy of the board: no sounds, no boss lines, no ratings
 const N=11,KINDS=5,ROCK=9,SEAM=5,YOU=1,BOT=2,MAXP=3,MAXD=9,RANGE=5,WIN_DEFAULT=69,HUNTER_STEPS=2,FUSE=3;
 const KNAME=LANG==='fr'?KNAME_FR:LANG==='es'?KNAME_ES:['red','gold','green','blue','violet'];
@@ -4339,7 +4349,7 @@ function spawnFrom(side,sp){
   }
 }
 function rockOnto(side){const c=[];for(let k=0;k<N*N;k++){const [r,cc]=rc(k);if(S.own[k]===side&&!isWall(r,cc)&&!isCmd(r,cc)&&isStar(S.grid[r][cc])&&!droneAt(r,cc))c.push([r,cc]);}if(!c.length)return;const [r,cc]=c[rnd(c.length)];S.grid[r][cc]=ROCK;}
-function mergeInto(o,d){o.power=Math.min(MAXP,o.power+d.power);
+function mergeInto(o,d){o.power=Math.min(MAXP,o.power+d.power);if(d.sci)o.sci=1;if(d.gift)o.gift=1; /* v1.151.0: the scientists, or their field, go with the stack */
   if(d.fuse!=null){if(o.kind==='X'){o.charge=1;} /* v1.57: a siege turns the bomb into a shield charge it can hand to a drone beside it */
     else if(o.kind==='H'){o.ammo=0;o.bombAmmo=1;} /* a hunter drops its missiles for one bomb missile */
     else o.fuse=o.fuse!=null?Math.min(o.fuse,d.fuse):d.fuse;} /* v1.45: anyone else carries the fuse */if(o.kind==='M')S.missiles[o.side]+=ammoOf(d);else if(shotsOf(o))o.ammo=Math.min(shotsOf(o),ammoOf(o)+ammoOf(d));for(const k of d.colors)if(!o.colors.includes(k))o.colors.push(k);if(o.kind==='C'&&d.kind==='C')o.claims=Math.min(2,(o.claims||0)+(d.claims||0));}
@@ -4393,8 +4403,9 @@ function reshuffle(){for(let t=0;t<200;t++){for(let r=0;r<N;r++)for(let c=0;c<N;
 const FIELD_TURNS=8;
 const fieldsOn=()=>(S&&S.jam&&S.fields)||[];
 function jammed(d){if(!d)return false;for(const f of fieldsOn())if(f.side!==d.side&&Math.abs(f.r-d.r)<=1&&Math.abs(f.c-d.c)<=1)return true;return false;}
-function fieldOk(d,r,c){return !!(S.jam&&d&&d.kind==='X'&&d.charge&&inb(r,c)&&vis(d.side,r,c));}
-function applyField(d,r,c){if(!fieldOk(d,r,c))return;delete d.charge;(S.fields||(S.fields=[])).push({side:d.side,r,c,t:FIELD_TURNS+1});
+function fieldOk(d,r,c){return !!(S.jam&&d&&((d.kind==='X'&&d.charge)||d.gift)&&inb(r,c)&&vis(d.side,r,c));} /* v1.151.0: or any drone holding the scientists' field (d.gift) */
+function applyField(d,r,c){if(!fieldOk(d,r,c))return;const gift=!(d.kind==='X'&&d.charge);if(gift)delete d.gift;else delete d.charge;(S.fields||(S.fields=[])).push({side:d.side,r,c,t:FIELD_TURNS+1});
+  if(gift){note(t('{0}: the {1} at {2} placed the scientists\' field at {3}: {4} turns. Enemy drones in the 3 × 3 around it move 1 square and cannot fire.',who(d.side),TNAME[d.kind],sq(d.r,d.c),sq(r,c),FIELD_TURNS),{why:'field',at:[[r,c]],lab:[t('field')]});return;}
   note(t`${who(d.side)}: the siege at ${sq(d.r,d.c)} placed a field at ${sq(r,c)}: ${FIELD_TURNS} turns. Enemy drones in the 3 × 3 around it move 1 square and cannot fire.`,{why:'field',at:[[r,c]],lab:[t('field')]});}
 function targets(d){const T=targets0(d);if(jammed(d))for(const k of [...T.keys()]){const [r,c]=rc(k);if(Math.max(Math.abs(r-d.r),Math.abs(c-d.c))>1)T.delete(k);}return T;}
 function targets0(d){
@@ -4661,6 +4672,43 @@ function quitCounts(){return !!(S&&!S.over&&(S.turnNo||0)>=2*QUIT_FREE);}
 function gameTie(){if(S.over)return;S.over={w:0,reason:t`The turn limit of ${S.moveCap} was reached and no one has won.`}; /* v1.126.1: the player's word is TURN: one move by each side is one turn */if(simQuiet)return;note(t`Game over. A tie. ${S.over.reason}`,{why:'over'});rateGame(0);}
 function gameOver(w,reason){if(S.over)return;S.over={w,reason};if(simQuiet)return;if(S.tut)try{if(typeof teleEv==='function')teleEv('result',w);}catch(_){} /* v1.129.0: the coached game is not rated, so its result is noted here */note(t`Game over. ${who(w)} win${w===YOU?'':'s'}. ${reason}`,{why:'over'});rateGame(w);
   if(w===YOU&&!S.lesson&&typeof winShow==='function')setTimeout(()=>{try{if(S&&S.over&&S.over.w===YOU)winShow();}catch(_){}},1300);} /* v1.125.0: the win scene (one/win.js), once the last move has been seen */
+/* v1.151.0 THE SCIENTISTS (the user, 2026-12-23: "get the scientists trapped on a planet and if your ship gets them to there desired
+   location they give you a force field like you get if you put a bomb in an x drone. I think that the spot they want you to go to should be
+   9 spots away"; first raised 2026-12-02 and parked). S.sci={at,to,side}: at = the planet's square while they wait there (null once a drone
+   carries them), to = where they want to go. A drone that ends a move on the planet takes them aboard (d.sci); when that drone ends a move
+   on the other square they hand over a field (d.gift), which that drone places exactly as a charged siege does (fieldOk, applyField).
+   CLAUDE'S CHOICES, his to change: "9 spots" is counted the way a drone steps (straight or diagonal), and on an 11 x 11 board that leaves
+   only edge to edge, so the planet is in column a, b, j or k and the other square nine columns across, both in the middle five rows, the
+   same for both sides; any drone but a turret or a bomb carries them; a carrier that is destroyed or used up loses them; a carrier that
+   stacks onto another drone hands them on; one rescue at a time, the first at turn 9 (SCI_FROM) and the next 6 turns after one ends
+   (SCI_GAP); with the Siege field box unticked the reward is the six-turn shield on the carrier; the bot does go for it (sciPull);
+   not online, not in lessons or the coached game. Settings box "Scientists" (cc_sci), on by default. */
+const SCI_FROM=16,SCI_GAP=12,SCI_FAR=9,SCI_STEP=3,SCI_LAND=12; // S.turnNo counts single moves: 16 is the start of turn 9
+function sciOn(){try{if(localStorage.getItem('cc_sci')==='0')return false;}catch(_){}return !!(S&&!S.tut&&!S.lesson&&!online&&!(typeof RP!=='undefined'&&RP));}
+const sciCarry=d=>!!(d&&d.kind!=='T'&&d.kind!=='B');
+const sciFree=(r,c)=>inb(r,c)&&!isWall(r,c)&&!droneAt(r,c)&&isStar(S.grid[r][c])&&key(r,c)!==S.casAt;
+function sciPick(){const out=[];for(let r=3;r<=7;r++)for(const c of [0,1,N-2,N-1]){if(!sciFree(r,c))continue;const c2=c<2?c+SCI_FAR:c-SCI_FAR;for(let r2=3;r2<=7;r2++)if(sciFree(r2,c2))out.push([key(r,c),key(r2,c2)]);}
+  return out.length?out[rnd(out.length)]:null;}
+function sciTurn(){if(!S||S.over||simQuiet||!sciOn())return;
+  if(!S.sci){if((S.turnNo||0)<(S.sciNext||SCI_FROM))return;const p=sciPick();if(!p)return;S.sci={at:p[0],to:p[1]};const [r,c]=rc(p[0]),[r2,c2]=rc(p[1]);
+    note(t('Scientists are trapped on a planet at {0}. Land a drone on it, carry them to {1}, and they give you a force field.',sq(r,c),sq(r2,c2)),{why:'sci_new',at:[[r,c],[r2,c2]],lab:[t('scientists'),t('take them here')]});return;}
+  const m=S.sci,[tr,tc]=rc(m.to),end=()=>{for(const x of S.drones)delete x.sci;S.sci=null;S.sciNext=(S.turnNo||0)+SCI_GAP;},blk=droneAt(tr,tc);
+  if(isWall(tr,tc)||(blk&&blk.kind==='T')||(m.at!=null&&isWall(...rc(m.at)))){note(t('The rescue was called off: the square is closed.'),{why:'sci_off'});end();return;}
+  if(m.at!=null){const [r,c]=rc(m.at),d=droneAt(r,c);if(!sciCarry(d))return;d.sci=1;m.at=null;m.side=d.side;
+    note(t('{0}: the {1} at {2} took the scientists aboard. They want to go to {3}.',who(d.side),TNAME[d.kind],sq(r,c),sq(tr,tc)),{why:'sci_up',at:[[r,c],[tr,tc]],lab:[t('aboard'),t('take them here')]});return;}
+  const d=S.drones.find(x=>x.sci);
+  if(!d){note(t('The scientists were lost with the drone that carried them.'),{why:'sci_lost'});end();return;}
+  if(d.r!==tr||d.c!==tc)return;
+  if(S.jam){d.gift=1;note(t('{0}: the scientists are home at {1}. The {2} holds their force field: tap it, then Place the field.',who(d.side),sq(tr,tc),TNAME[d.kind]),{why:'sci_home',at:[[tr,tc]],lab:[t('delivered')]});}
+  else{d.shield=SHIELD_TURNS+1;note(t('{0}: the scientists are home at {1}. They put a shield on the {2}: {3} turns.',who(d.side),sq(tr,tc),TNAME[d.kind],SHIELD_TURNS),{why:'sci_home',at:[[tr,tc]],lab:[t('delivered')]});}
+  end();}
+/* the bot: what a move is worth toward the rescue. Before pick-up only the drone of its side nearest the planet is drawn to it, and never
+   the Command drone, a siege or a guard; after pick-up only the carrier, toward the other square. */
+function sciPull(d,r,c){const m=S.sci;if(!m||!sciOn()||!sciCarry(d))return 0;let tk;const kd=(a,b,k)=>{const [x,y]=rc(k);return Math.max(Math.abs(a-x),Math.abs(b-y));};
+  if(m.at!=null){if(d.kind==='M'||d.kind==='X'||d.kind==='G')return 0;const mine=dronesOf(d.side).filter(x=>sciCarry(x)&&x.kind!=='M'&&x.kind!=='X'&&x.kind!=='G');
+    if(mine.some(x=>x!==d&&kd(x.r,x.c,m.at)<kd(d.r,d.c,m.at)))return 0;tk=m.at;}
+  else{if(!d.sci)return 0;tk=m.to;}
+  const was=kd(d.r,d.c,tk),now=kd(r,c,tk);return (was-now)*SCI_STEP+(now===0&&!droneAt(r,c)?SCI_LAND:0);}
 async function afterAction(){const actor=S.turn;wreckSweep();
   if(S.over){closeAction(actor);save();renderAll();return;}
   if(S.rockNew&&S.turn===YOU&&!S.tut&&!(online&&net&&net.role!=='host')){S.rockNew=0;await rockPrompt();} /* v1.72: an asteroid just earned: the alert, and the throw before the turn passes */
@@ -4675,6 +4723,7 @@ async function afterAction(){const actor=S.turn;wreckSweep();
   if(S.wrecks)for(const k in S.wrecks)if(S.turnNo+1-S.wrecks[k]>=WRECK_TTL)delete S.wrecks[k];S.cleared={1:0,2:0};S.drifted=false;for(const d of S.drones)d.shots=0;mode=null;sel=null;pending=null;aimList=[];
   S.moveLeft=S.timers?60000:0;sfxTurn();storyBarkTurn();
   if(S.no3){if(!validSwaps(S.turn).length&&dronesOf(S.turn).every(d=>d.kind==='M'))reshuffle();}else if(!validSwaps().length)reshuffle();
+  sciTurn(); /* v1.151.0: the scientists: appear, come aboard, get home */
   save();renderAll();
   if(typeof casinoTurn==='function'){await casinoTurn(S.turn);if(S.over){save();renderAll();return;}} /* v1.144.0: the Lucky Ladder comes up before the move */
   if(S.turn===BOT&&!online){busy=true;await sleep(S.lesson?150:S.tut?1500:900+rnd(1200));await botSafely();busy=false;if(typeof renderActions==='function')renderActions();} /* v1.123.0: the bot's last redraw ran while busy was still set, so the action bar came up empty: a Throw an asteroid button earned earlier did not show until the player tapped something */
@@ -4855,7 +4904,7 @@ function botOptions(me,L){const him=other(me);
       opts.push({type:'claim',d,v});}}
     if(L>=5&&d.kind==='G'&&d.power>=MAXP)for(const o of throwCells(d)){const v=12*o.power+(o.kind==='H'?4:0)+(o.kind==='B'?4:0)-16; /* v1.92.1: a siege is no longer a throw target */if(v>4)opts.push({type:'throw',d,o,v});} /* v1.62: a full guard thrown at something worth more than itself */
     if(L>=5&&d.kind==='X'&&d.charge){let best=null;for(const o of shieldCells(d)){const k=key(o.r,o.c);const v=(o.kind==='X'?14:o.kind==='H'?12:o.kind==='G'?10:o.kind==='T'?8:6)*o.power+(threat.has(k)?10:0)+(fire.has(k)?6:0)+(o.kind==='X'&&dist(o.r,o.c)<=3?10:0);if(!best||v>best.v)best={o,v};}if(best)opts.push({type:'shield',d,o:best.o,v:12+best.v});} /* v1.57: the shield goes to the drone worth the most where it stands */
-    if(S.jam&&L>=3&&d.kind==='X'&&d.charge){let best=null;for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(!vis(me,r,c))continue;let n=0,sh=0;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const o=droneAt(r+dr,c+dc);if(o&&o.side!==me&&o.kind!=='M'&&!jammed(o)){n++;if(shotsOf(o)&&ammoOf(o))sh++;}}if(n<2&&!sh)continue;const v=6+8*n+8*sh;if(!best||v>best.v)best={r,c,v};}if(best)opts.push({type:'field',d,r:best.r,c:best.c,v:best.v});} /* v1.119.0: the field goes over the square with the most enemy drones round it, loaded shooters first; never for one unarmed drone */
+    if(S.jam&&L>=3&&((d.kind==='X'&&d.charge)||d.gift)){let best=null;for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(!vis(me,r,c))continue;let n=0,sh=0;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const o=droneAt(r+dr,c+dc);if(o&&o.side!==me&&o.kind!=='M'&&!jammed(o)){n++;if(shotsOf(o)&&ammoOf(o))sh++;}}if(n<2&&!sh)continue;const v=6+8*n+8*sh;if(!best||v>best.v)best={r,c,v};}if(best)opts.push({type:'field',d,r:best.r,c:best.c,v:best.v});} /* v1.119.0: the field goes over the square with the most enemy drones round it, loaded shooters first; never for one unarmed drone */
     if(L>=5&&d.kind==='X'&&shieldedBy(d)&&dronesOf(me).filter(x=>x.kind==='X').length>=2)opts.push({type:'ram',d,v:30});
     if(L>=4&&d.kind==='M'&&canTurret(me)){let best=null;for(const [r,c] of turretCells(me)){let n=0;for(const e of dronesOf(him))if(Math.max(Math.abs(e.r-r),Math.abs(e.c-c))<=2)n++;const v=28+4*n+(Math.max(Math.abs(d.r-r),Math.abs(d.c-c))<=1?2:0);if(!best||v>best.v)best={r,c,v};}if(best)opts.push({type:'turret',d,r:best.r,c:best.c,v:best.v});}
     if(L>=5&&d.kind==='W')for(const [r,c] of warpCells(d)){let land=0,prey=0;for(const [a,b] of claimCells(r,c)){const w=S.own[key(a,b)];if(w===0||w===3)land++;const o=droneAt(a,b);if(o&&o.side===him&&o.kind!=='X'&&o.kind!=='T'&&o.kind!=='M'&&!o.shield&&w!==him)prey+=5*o.power+(o.kind==='H'||o.kind==='G'?3:0);}if(land+prey>4)opts.push({type:'warp',d,r,c,v:2*land+prey});} /* v1.106.0: anywhere on the board; contested squares count as land to take */
@@ -4939,7 +4988,7 @@ async function botTurn(me){
       if(best&&best.v>=6&&shotCap(best.sh)>0){if(!best.sh.bombAmmo)best.sh.ammo--;best.sh.shots=(best.sh.shots||0)+1;await fireShots(me,[best],best.sh);await sleep(200);}else break;}
   }
   if(S.over)return;
-  driftExact=L>=5;let bo;try{bo=botOptions(me,L);}finally{driftExact=false;}const {opts,myM,sdist}=bo;for(const o of opts)if(o.type==='move'&&beenAt(o.d,o.r,o.c)&&!droneAt(o.r,o.c))o.v-=BACK_OFF;
+  driftExact=L>=5;let bo;try{bo=botOptions(me,L);}finally{driftExact=false;}const {opts,myM,sdist}=bo;for(const o of opts)if(o.type==='move'&&beenAt(o.d,o.r,o.c)&&!droneAt(o.r,o.c))o.v-=BACK_OFF;if(S.sci&&L>=3)for(const o of opts)if(o.type==='move')o.v+=sciPull(o.d,o.r,o.c); /* v1.151.0: the rescue */
   if(!opts.length){note(t`${who(me)} had nothing to do.`);await afterAction();return;}
   const depth=botDepth();let deep=null;if(smart&&depth>0&&opts.length>1){if(depth>=2&&!(window.ccOldAhead&&window.ccOldAhead[me])){setStatus(t('The bot is thinking ahead.'));await sleep(40);deep=lookDeep(me,opts,depth);}else lookAhead(me,opts,depth);} /* v1.99: from 2 moves ahead the deep search picks; window.ccOldAhead is a test switch back to the old one */ /* v1.89: Settings → Thinks ahead, 0 to 5 moves in free play */
   let pick;if(smart){opts.sort((a,b)=>b.v-a.v);pick=deep||opts[0];}else{const safe=opts.filter(o=>o.v>-500&&!(o.type==='move'&&o.d&&o.d.kind==='M'&&!(myM&&sdist(myM.r,myM.c)<=2)));pick=safe.length?safe[rnd(safe.length)]:opts[rnd(opts.length)];} /* a random turn never walks the Command drone either */ /* v1.55: an off turn is a random move, never a losing one (walking the Command drone up to a siege) */
@@ -5052,7 +5101,7 @@ function onCell(r,c){
   sel={star:[r,c]};sfx('tap');setStatus(t('Now tap a star next to it to swap. Tap the star in the red box again to let go.'));renderBoard();renderActions();
 }
 function describe(d){const rides=d.kind==='S'?t('slides the diagonals'):d.kind==='H'?t('moves up to 3 squares'):d.kind==='X'?t('no free rides'):t('rides {0}',d.colors.map(k=>KNAME[k]).join(t(' and ')));
-  const parts=[cap(own(d.side,d.kind))+(d.kind==='S'?(d.sq?t(' (white)'):t(' (red)')):'')+(d.charge?(S.jam?t(', holding a field'):t(', holding a shield')):'')+(jammed(d)?t(', inside an enemy field: 1 square a turn, no missiles'):'')+(d.shield?t(', shielded ({0} turns)',Math.min(SHIELD_TURNS,d.shield)):'')+(d.bombAmmo?t(', a bomb missile loaded'):'')];if(d.power>1)parts.push(t('power {0}',d.power));if(d.kind==='C')parts.push(t('{0} claim{1}',d.claims,d.claims===1?'':'s'));if(d.fuse!=null)parts.push(t('{0} turn{1} to go',d.fuse,d.fuse===1?'':'s'));parts.push(rides);return parts.join(', ');}
+  const parts=[cap(own(d.side,d.kind))+(d.kind==='S'?(d.sq?t(' (white)'):t(' (red)')):'')+(d.charge?(S.jam?t(', holding a field'):t(', holding a shield')):'')+(d.gift?t(', holding the scientists\' field'):'')+(d.sci&&S.sci?t(', carrying the scientists to {0}',sq(...rc(S.sci.to))):'')+(jammed(d)?t(', inside an enemy field: 1 square a turn, no missiles'):'')+(d.shield?t(', shielded ({0} turns)',Math.min(SHIELD_TURNS,d.shield)):'')+(d.bombAmmo?t(', a bomb missile loaded'):'')];if(d.power>1)parts.push(t('power {0}',d.power));if(d.kind==='C')parts.push(t('{0} claim{1}',d.claims,d.claims===1?'':'s'));if(d.fuse!=null)parts.push(t('{0} turn{1} to go',d.fuse,d.fuse===1?'':'s'));parts.push(rides);return parts.join(', ');}
 
 // ---------- render ----------
 const cells=[];
@@ -5071,7 +5120,7 @@ function plates(d){if(!(d.power>1)||d.kind==='T')return '';const col=i=>KCOL[d.c
   return d.power>=3?`<i class="plate pc" style="--pc:${col(2)}"></i><i class="plate pb" style="--pc:${col(1)}"></i>`:`<i class="plate pa" style="--pc:${col(1)}"></i>`;}
 function hFace(d){const f=d.face!=null?d.face:(d.side===YOU?0:180);return ((f%360)+360)%360;} /* v1.90: the way a hunter points, degrees clockwise from nose-up; born facing the other side */
 function droneHTML(d){const art=d.kind==='T'?turretSVG(d.side):d.kind==='M'?cmdSVG(d.side):d.kind==='C'?claimSVG(d.side):d.kind==='G'?guardSVG(d.side):d.kind==='S'?strikeSVG(d.side):d.kind==='H'?hunterSVG(d.side):d.kind==='W'?warpSVG(d.side):d.kind==='X'?siegeSVG(d.side):`<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="#23282f" stroke="${d.side===YOU?'#ffb84a':'#00e5ff'}" stroke-width="1.5"/><path d="M14 5 q3 -3 5 0" stroke="#ff9a3c" stroke-width="1.5" fill="none"/><circle cx="19" cy="4" r="1.6" fill="#ffd27a"/></svg>`;
-  return `<div class="dr s${d.side} k${d.kind}${d.power>1&&d.kind!=='T'?' st'+Math.min(3,d.power):''}${jammed(d)?' jam':''}" style="border-color:${KCOL[d.colors[0]]}${d.kind==='H'?';--face:'+hFace(d)+'deg':''}">${art}<b class="lt">${LETTER[d.kind]}</b>${d.power>1?`<span class="pw">${d.power}</span>`:''}${d.fuse!=null?`<span class="fuse">${d.fuse}</span>`:d.charge?`<span class="fuse sh">◆</span>`:d.shield?`<span class="fuse sh">${Math.min(SHIELD_TURNS,d.shield)}</span>`:''}${shotsOf(d)&&ammoOf(d)&&(d.side===YOU||d.kind==='H')?'<span class="ammo">'+'<i></i>'.repeat(Math.min(3,ammoOf(d)))+'</span>':''}${d.kind==='M'&&d.side===YOU&&S&&S.missiles&&S.missiles[d.side]?`<span class="am">${S.missiles[d.side]}</span>`:''}${badges(d)}</div>${plates(d)}${d.kind==='W'?'<i class="wfog"><s></s><s></s><s></s><s></s><s></s></i>':''}`;} /* v1.91: the warp drone's cloud spills into the squares around it (user) */
+  return `<div class="dr s${d.side} k${d.kind}${d.power>1&&d.kind!=='T'?' st'+Math.min(3,d.power):''}${jammed(d)?' jam':''}" style="border-color:${KCOL[d.colors[0]]}${d.kind==='H'?';--face:'+hFace(d)+'deg':''}">${art}<b class="lt">${LETTER[d.kind]}</b>${d.power>1?`<span class="pw">${d.power}</span>`:''}${d.fuse!=null?`<span class="fuse">${d.fuse}</span>`:(d.charge||d.gift)?`<span class="fuse sh">◆</span>`:d.shield?`<span class="fuse sh">${Math.min(SHIELD_TURNS,d.shield)}</span>`:''}${shotsOf(d)&&ammoOf(d)&&(d.side===YOU||d.kind==='H')?'<span class="ammo">'+'<i></i>'.repeat(Math.min(3,ammoOf(d)))+'</span>':''}${d.kind==='M'&&d.side===YOU&&S&&S.missiles&&S.missiles[d.side]?`<span class="am">${S.missiles[d.side]}</span>`:''}${d.sci?'<span class="scib"></span>':''}${badges(d)}</div>${plates(d)}${d.kind==='W'?'<i class="wfog"><s></s><s></s><s></s><s></s><s></s></i>':''}`;} /* v1.91: the warp drone's cloud spills into the squares around it (user) */
 // the box at a drone's bottom-left: the color it rides for free. A raider's is the red or white of the squares it slides on; a hunter's is every color; guards and sieges ride nothing.
 function badges(d){if(d.bombAmmo&&d.side===YOU)return '<span class="ammo"><i class="bm"></i></span>'+badgesPlain(d);return badgesPlain(d);}
 function badgesPlain(d){if(d.kind==='S')return `<span class="badge ${d.sq?'w':'r'}"></span>`;if(d.kind==='G'||d.kind==='X')return '';if(d.kind==='H')return '<span class="bdg"><i class="any"></i></span>';return '<span class="bdg">'+d.colors.slice(0,3).map(k=>`<i style="background:${KCOL[k]}"></i>`).join('')+'</span>';}
@@ -5091,9 +5140,15 @@ function drawHint(){const b=$('board');if(!b)return;for(const el of [...b.queryS
   const box=(a,q,n,cls)=>{const ce=cellEl(a[0],a[1]);if(!ce||!ce.lastChild)return;const el=document.createElement('i');el.className='hintbox '+(q?(q[0]===a[0]?'hz':'vt'):'one')+(cls?' '+cls:'');if(n)el.dataset.n=n;ce.insertBefore(el,ce.lastChild);};
   if(hintShow.shot){const sh=S.drones.find(d=>d.id===hintShow.shot.id);if(sh)box([sh.r,sh.c],null,'','who');box(hintShow.shot.at,null,'1','shot');if(hintShow.swap)box(hintShow.swap[0],hintShow.swap[1],'2');}
   else if(hintShow.swap)box(hintShow.swap[0],hintShow.swap[1],'');}
+/* v1.151.0: the scientists' two squares: the planet they are trapped on (green dotted frame, a green planet, SOS) until a drone takes them
+   aboard, and the square they want to reach (green dashed frame with rings). Drawn like the casino planet, under the ships. */
+function sciDraw(){const b=$('board');if(!b)return;for(const el of [...b.querySelectorAll('.sciat,.scito')])el.remove();
+  if(!S||!S.sci||typeof sciOn!=='function'||(!sciOn()&&!(typeof RP!=='undefined'&&RP)))return;
+  const put=(k,cls,inner)=>{if(k==null)return;const [r,c]=rc(k),ce=cellEl(r,c);if(!ce||!ce.lastChild)return;const el=document.createElement('i');el.className=cls;el.innerHTML=inner;ce.insertBefore(el,ce.lastChild);};
+  put(S.sci.at,'sciat','<b></b><u>SOS</u>');put(S.sci.to,'scito'+(S.sci.at==null?' on':''),'<b></b>');}
 function drawFields(){const b=$('board');if(!b)return;for(const el of [...b.querySelectorAll('.jfield')])el.remove();fieldGhost();if(!S||!S.jam||!S.fields)return;
   for(const f of S.fields){const ce=cellEl(f.r,f.c);if(!ce||!ce.lastChild)continue;const el=document.createElement('i');el.className='jfield s'+f.side;el.dataset.t=Math.min(FIELD_TURNS,f.t);ce.insertBefore(el,ce.lastChild);}}
-function renderBoard(gone,born,mark,fall){seeThru();drawFields();drawHint();if(typeof casPlanetDraw==='function')casPlanetDraw();
+function renderBoard(gone,born,mark,fall){seeThru();drawFields();drawHint();if(typeof casPlanetDraw==='function')casPlanetDraw();sciDraw();
   if(!S)return;if(S.tut)renderGuide();
   const sd=sel&&sel.id?S.drones.find(x=>x.id===sel.id):null;
   const T=sd&&!mode?targets(sd):null;
@@ -5123,7 +5178,7 @@ function renderBoard(gone,born,mark,fall){seeThru();drawFields();drawHint();if(t
     else if(!fall){gem.style.transition='';gem.style.transform='';gem.style.opacity='';}
     if(isCmd(r,c)&&seen){dd.textContent='★';dd.className='dd keep';dd.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2';dd.dataset.did='';continue;}
     const d=droneAt(r,c);const show=d&&(d.side===YOU||seen);
-    const sig=show?`${d.id}:${d.kind}:${d.power}:${d.fuse||0}:${d.colors.join('')}:${d.claims||0}:${d.ammo||0}:${d.kind==='M'?S.missiles[d.side]:0}:${sel&&sel.id===d.id?1:0}:${isStar(v)?v:'-'}:${d.shield||0}:${d.charge||0}:${jammed(d)?1:0}:${d.kind==='G'?guardLook(d):''}`:'';
+    const sig=show?`${d.id}:${d.kind}:${d.power}:${d.fuse||0}:${d.colors.join('')}:${d.claims||0}:${d.ammo||0}:${d.kind==='M'?S.missiles[d.side]:0}:${sel&&sel.id===d.id?1:0}:${isStar(v)?v:'-'}:${d.shield||0}:${d.charge||0}:${d.sci||0}:${d.gift||0}:${jammed(d)?1:0}:${d.kind==='G'?guardLook(d):''}`:'';
     if(dd.dataset.did!==sig){dd.dataset.did=sig;dd.style.cssText='';dd.className='dd';dd.innerHTML=show?droneHTML(d):'';if(show&&sel&&sel.id===d.id)dd.firstChild.classList.add('sel');if(show&&isStar(v))dd.firstChild.classList.add('on'+v);if(show&&d.shield)dd.firstChild.classList.add('shd');if(show&&d.kind==='G'){const lk=guardLook(d);if(lk!=null){dd.firstChild.classList.add('angry');dd.firstChild.style.setProperty('--look',lk+'deg');}}} /* v1.49: a drone glows in the color of the star under it */
   }
 }
@@ -5161,7 +5216,7 @@ function renderActions(){
   if(mine&&sd){
     if(canShoot(sd)&&mode!=='aim')acts.push('<button data-a="aim" class="'+(sd.bombAmmo?'danger':'')+'">'+(sd.bombAmmo?t('Fire the bomb missile'):t`Fire missile${shotsOf(sd)===2?'s':''} (${ammoOf(sd)} loaded)`)+'</button>');
     if(sd.kind==='G'&&sd.power>=MAXP&&throwCells(sd).length)acts.push('<button data-a="throw" class="danger">'+t('Throw at a drone')+'</button>');
-    if(S.jam&&sd.kind==='X'&&sd.charge&&mode!=='field')acts.push('<button data-a="field" class="primary">'+t('Place the field')+'</button>');
+    if(S.jam&&((sd.kind==='X'&&sd.charge)||sd.gift)&&mode!=='field')acts.push('<button data-a="field" class="primary">'+t('Place the field')+'</button>');
     if(sd.kind==='X'&&sd.charge&&shieldCells(sd).length)acts.push('<button data-a="shield" class="primary">'+t('Shield a drone')+'</button>');
     if(mode==='aim'&&aimList.length)acts.push('<button data-a="firenow" class="primary">'+t('Fire now')+'</button>');
     if(sd.kind==='C'&&sd.claims>0)acts.push(`<button data-a="claim" class="primary" ${claimGain(sd)?'':'disabled'}>`+t`Claim the 3 × 3 here (${claimGain(sd)} to take)`+'</button>');
@@ -5192,7 +5247,7 @@ $('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   else if(a==='fire'){if(canFire(sd))humanFireSiege(sd);}
   else if(a==='ram'){if(shieldedBy(sd))humanRam(sd);}
   else if(a==='throw'){if(sd.power>=MAXP&&throwCells(sd).length){mode='throw';setStatus(t('Tap the enemy drone beside the guard to throw at it. Both are destroyed.'));renderBoard();renderActions();}}
-  else if(a==='field'){if(S.jam&&sd&&sd.charge){mode='field';fieldAt=null;setStatus(t('Tap the square for the middle of the field. It covers the 3 × 3 around it for eight turns.'));renderBoard();renderActions();}}
+  else if(a==='field'){if(S.jam&&sd&&(sd.charge||sd.gift)){mode='field';fieldAt=null;setStatus(t('Tap the square for the middle of the field. It covers the 3 × 3 around it for eight turns.'));renderBoard();renderActions();}}
   else if(a==='shield'){if(sd.charge&&shieldCells(sd).length){mode='shield';setStatus(t('Tap one of your drones beside the siege to shield it for six turns. Not the Command drone.'));renderBoard();renderActions();}}
   else if(a==='ok'){if(mode==='confirm'&&pending){const p=pending;pending=null;mode=null;if(S.drones.includes(p.d)&&droneAt(p.r,p.c))humanMove(p.d,p.r,p.c);else renderAll();}}
 });
@@ -5699,7 +5754,7 @@ showCover();
 /* v1.101.2 (user: set skill 90, a new version loaded, it was back at 10). Bot skill, the land needed, fog and timers lived only in the game in
    progress; a new version drops an unfinished game, so they fell back to the page's defaults. They are kept on their own now, and a story
    sector no longer leaves its own skill in the Settings box. */
-const PREFS=[['inSkill','cc_skill','value'],['inWin','cc_win','value'],['inFog','cc_fog','value'],['inTimers','cc_timers','checked'],['inMoves','cc_moves','value'],['inHWreck','cc_hwreck2','checked'],['inWClean','cc_wclean2','checked'],['inJam','cc_jam2','checked'],['inThrow','cc_throw','value'],['inDealer','cc_dealer','checked'],['inCalm','cc_calm','checked'],['inStart3','cc_start3','checked'],['inSwap3','cc_swap3','checked'],['inCasino','cc_casino','checked']];
+const PREFS=[['inSkill','cc_skill','value'],['inWin','cc_win','value'],['inFog','cc_fog','value'],['inTimers','cc_timers','checked'],['inMoves','cc_moves','value'],['inHWreck','cc_hwreck2','checked'],['inWClean','cc_wclean2','checked'],['inJam','cc_jam2','checked'],['inThrow','cc_throw','value'],['inDealer','cc_dealer','checked'],['inCalm','cc_calm','checked'],['inStart3','cc_start3','checked'],['inSwap3','cc_swap3','checked'],['inCasino','cc_casino','checked'],['inSci','cc_sci','checked']];
 function prefSave(id){const p=PREFS.find(x=>x[0]===id);const el=$(id);if(!p||!el)return;try{localStorage.setItem(p[1],p[2]==='checked'?(el.checked?'1':'0'):String(el.value));}catch(_){}}
 function prefHas(id){const p=PREFS.find(x=>x[0]===id);try{return !!p&&localStorage.getItem(p[1])!=null;}catch(_){return false;}}
 for(const [id,k,prop] of PREFS){const el=$(id);if(!el)continue;let v=null;try{v=localStorage.getItem(k);}catch(_){}if(v!=null){if(prop==='checked')el.checked=v==='1';else el.value=v;}el.addEventListener('change',()=>prefSave(id));}
@@ -6338,6 +6393,10 @@ function casVoice(lang){try{const vs=window.speechSynthesis.getVoices()||[];if(!
   const norm=v=>(v.lang||'').replace('_','-').toLowerCase(),mine=vs.filter(v=>norm(v).startsWith(lang.slice(0,2).toLowerCase())&&!casVoiceBad[v.name]);if(!mine.length)return casVoiceMemo[lang]=null;
   const score=v=>(/natural|neural/i.test(v.name)?8:0)+(/google/i.test(v.name)?4:0)+(norm(v)===lang.toLowerCase()?2:0)+(/andrew|brian|guy|davis|christopher|roger|eric/i.test(v.name)?1:0)+(v.default?1:0);
   return casVoiceMemo[lang]=mine.slice().sort((a,b)=>score(b)-score(a))[0];}catch(_){return null;}}
+/* v1.151.0 (the user, 2026-12-23: "The casino announcer voice changes"): the browser hands over its list of voices a moment after it is first asked.
+   Until now the first ask was the first line of the show, so that line could be said in the device's default voice and the rest in the picked one.
+   The list is asked for when the page loads, so it is there long before the ladder opens. */
+try{if(window.speechSynthesis)window.speechSynthesis.getVoices();}catch(_){}
 function casCall(key,a,b,c,q){casTok++;casSaidAt=Date.now();const el=$('czCall');if(!el)return;const tx=key?t(CAS_CALL[key]||key,a,b,c):'',mood=CAS_MOOD[key]||[1,1,''];el.textContent=tx;el.hidden=!tx;{const h=$('czHost');if(h)h.hidden=!tx;}casMouth(tx,mood[2],CAS_ACT[key]||(mood[2]==='up'?'yes':mood[2]==='down'?'ouch':''));if(!tx)return;el.className='czCall'+(mood[2]?' '+mood[2]:'')+(q?' fact':''); /* a fact line is set smaller, so a long one is no taller than a call */void el.offsetWidth;el.classList.add('pop');
   try{if(casDealerOn()&&soundOn()&&window.speechSynthesis&&typeof SpeechSynthesisUtterance==='function'){const lang=casLang(),v=casVoice(lang),segs=CAS_SEG[key]?CAS_SEG[key].map(g=>[t(g[0]),g[1],g[2]]):[[tx,mood[0],mood[1]]];if(!q)window.speechSynthesis.cancel();
     for(const g of segs){const u=new SpeechSynthesisUtterance(g[0]);u.lang=lang;if(v)u.voice=v;u.pitch=g[1];u.rate=g[2];u.volume=1;
@@ -6617,7 +6676,7 @@ async function casIntro(side){const b=$('board');if(!b)return;let el=$('czIntro'
    The thin-fleet rule (three turns with one drone or none) still opens the ladder too. */
 const CAS_PLANET_FROM=8; // S.turnNo counts single moves: 8 is the start of turn 5
 const casOkList=()=>['H','G','X'].filter(casPrizeOk);
-function casPlanetPick(prev){const all=[];for(let r=3;r<=7;r++)for(let c=0;c<N;c++){if(droneAt(r,c)||isWall(r,c)||!isStar(S.grid[r][c]))continue;const k=key(r,c);if(k!==prev)all.push(k);}
+function casPlanetPick(prev){const all=[];for(let r=3;r<=7;r++)for(let c=0;c<N;c++){if(droneAt(r,c)||isWall(r,c)||!isStar(S.grid[r][c]))continue;const k=key(r,c);if(S.sci&&(k===S.sci.at||k===S.sci.to))continue; /* v1.151.0: not on the scientists' squares */if(k!==prev)all.push(k);}
   if(!all.length)return null;let far=all;if(prev!=null){const [pr,pc]=rc(prev),f=all.filter(k=>{const [r,c]=rc(k);return Math.max(Math.abs(r-pr),Math.abs(c-pc))>=3;});if(f.length)far=f;}
   return far[rnd(far.length)];}
 /* quiet: the planet moves now and the log line is written by casPlanetSay after the ladder closes (a tester read "the planet moved"
@@ -7724,7 +7783,7 @@ function recPack(){
   return {g:S.grid.map(r=>r.map(v=>v<0?'.':v===ROCK?'%':String(v)).join('')).join(''),o:S.own.join(''),d:JSON.parse(JSON.stringify(S.drones)),
     m:[S.missiles[1],S.missiles[2]],th:S.throws?[S.throws[1]||0,S.throws[2]||0]:[0,0],tn:S.turnNo||0,tu:S.turn,c:[S.cmd[1],S.cmd[2]],
     w:S.wrecks&&Object.keys(S.wrecks).length?JSON.parse(JSON.stringify(S.wrecks)):0,fl:S.fields&&S.fields.length?JSON.parse(JSON.stringify(S.fields)):0,
-    wl:S.wall&&Object.keys(S.wall).length?JSON.parse(JSON.stringify(S.wall)):0,ov:S.over?{w:S.over.w,reason:S.over.reason}:0,cp:S.casAt!=null?S.casAt+1:0};} /* v1.149.0: cp = the casino planet's square + 1 */
+    wl:S.wall&&Object.keys(S.wall).length?JSON.parse(JSON.stringify(S.wall)):0,ov:S.over?{w:S.over.w,reason:S.over.reason}:0,cp:S.casAt!=null?S.casAt+1:0,sc:S.sci?JSON.parse(JSON.stringify(S.sci)):0};} /* v1.151.0: sc = the scientists */ /* v1.149.0: cp = the casino planet's square + 1 */
 function recFrame(){try{if(RP||!S||S.lesson||simQuiet||(online&&net&&net.role==='spec'))return;
   if(!REC||REC.gid!==S.gid){let o=null;try{o=JSON.parse(localStorage.getItem('cc_rec')||'null');}catch(_){}
     if(o&&o.f&&o.gid===S.gid)REC=o;else{const base=JSON.parse(JSON.stringify(S));for(const k of ['log','last','ev','grid','own','drones','wrecks','fields','seen'])delete base[k];
@@ -7746,7 +7805,7 @@ async function recRead(code){try{const tx=String(code||'').replace(/\s+/g,'');co
 function recPick(){let cur=REC&&REC.f&&REC.f.length>1?REC:null,last=null;try{last=JSON.parse(localStorage.getItem('cc_rec_last')||'null');}catch(_){}return cur||(last&&last.f&&last.f.length>1?last:null);}
 function rpState(i){const R=RP.rec,f=R.f[i],log=[];for(let j=0;j<=i;j++)for(const x of (R.f[j].l||[]))log.unshift(x);
   return Object.assign({},JSON.parse(JSON.stringify(R.base)),{grid:(f.g.match(/.{11}/g)||[]).map(row=>Array.from(row).map(ch=>ch==='.'?-1:ch==='%'?ROCK:+ch)),own:Array.from(f.o).map(Number),
-    drones:JSON.parse(JSON.stringify(f.d)),missiles:{1:f.m[0],2:f.m[1]},throws:{1:f.th?f.th[0]:0,2:f.th?f.th[1]:0},turn:f.tu,turnNo:f.tn,cmd:{1:f.c[0],2:f.c[1]},wrecks:f.w||{},fields:f.fl||[],wall:f.wl||{},casAt:f.cp?f.cp-1:null,
+    drones:JSON.parse(JSON.stringify(f.d)),missiles:{1:f.m[0],2:f.m[1]},throws:{1:f.th?f.th[0]:0,2:f.th?f.th[1]:0},turn:f.tu,turnNo:f.tn,cmd:{1:f.c[0],2:f.c[1]},wrecks:f.w||{},fields:f.fl||[],wall:f.wl||{},casAt:f.cp?f.cp-1:null,sci:f.sc||null,
     seen:{1:[],2:[]},fog:0,over:null,timers:false,moveLeft:0,tut:false,lesson:null,story:null,auto:0,rated:true,log:log.slice(0,60),last:null,ev:[],gid:-1});}
 function rpDraw(){if(!RP)return;const R=RP.rec,i=RP.i,f=R.f[i],p=i>0?R.f[i-1]:null;S=rpState(i);sel=null;mode=null;pending=null;aimList=[];busy=true;renderAll();
   if(p){const dk=fr=>{const m={};for(const d of fr.d)m[d.r*N+d.c]=d.side+d.kind+(d.power||1);return m;},a=dk(p),b=dk(f);
