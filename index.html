@@ -4042,8 +4042,8 @@ const ES={
 // ================= Constellation Commander, one board =================
 // Rules: see rules.html (second draft, 2026-09-27). One 11x11 board, stars born at the seam row,
 // fog of war, drones born where the shape was made, free rides on their own star color.
-const VERSION='1.152.0';
-const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0','1.150.0','1.150.1','1.151.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
+const VERSION='1.153.0';
+const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0','1.150.0','1.150.1','1.151.0','1.152.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
 let simQuiet=false; // true while the bot tries a move on a copy of the board: no sounds, no boss lines, no ratings
 const N=11,KINDS=5,ROCK=9,SEAM=5,YOU=1,BOT=2,MAXP=3,MAXD=9,RANGE=5,WIN_DEFAULT=69,HUNTER_STEPS=2,FUSE=3;
 const KNAME=LANG==='fr'?KNAME_FR:LANG==='es'?KNAME_ES:['red','gold','green','blue','violet'];
@@ -6447,8 +6447,39 @@ function casVoice(lang){try{const vs=window.speechSynthesis.getVoices()||[];if(!
    Until now the first ask was the first line of the show, so that line could be said in the device's default voice and the rest in the picked one.
    The list is asked for when the page loads, so it is there long before the ladder opens. */
 try{if(window.speechSynthesis)window.speechSynthesis.getVoices();}catch(_){}
-function casCall(key,a,b,c,q){casTok++;casSaidAt=Date.now();const el=$('czCall');if(!el)return;const tx=key?t(CAS_CALL[key]||key,a,b,c):'',mood=CAS_MOOD[key]||[1,1,''];el.textContent=tx;el.hidden=!tx;{const h=$('czHost');if(h)h.hidden=!tx;}casMouth(tx,mood[2],CAS_ACT[key]||(mood[2]==='up'?'yes':mood[2]==='down'?'ouch':''));if(!tx)return;el.className='czCall'+(mood[2]?' '+mood[2]:'')+(q?' fact':''); /* a fact line is set smaller, so a long one is no taller than a call */void el.offsetWidth;el.classList.add('pop');
-  try{if(casDealerOn()&&soundOn()&&window.speechSynthesis&&typeof SpeechSynthesisUtterance==='function'){const lang=casLang(),v=casVoice(lang),segs=CAS_SEG[key]?CAS_SEG[key].map(g=>[t(g[0]),g[1],g[2]]):[[tx,mood[0],mood[1]]];if(!q)window.speechSynthesis.cancel();
+/* v1.153.0: THE ANNOUNCER IS RECORDED (the user, 2026-12-23: "We have to redue all the announcer lines with eleven labs some time he
+   sounds like a woman and sometimes a man", then "yes record them in the Ed voice"). Until now every line was the phone's own voice with
+   its pitch pushed from 0.6 to 1.9, which is why one voice sounded like two people. In English the lines are now clips in ann/ (ElevenLabs,
+   voice "Ed - Late Night Announcer", made and levelled by voice/ed: ids.txt, get.sh, level.py). A line with a clip plays it; a line
+   without one (the odds lines, where any number from 0 to 100 can appear, and a bet line with a player's name in it) is shown and not
+   said, so there is one voice only. "Four. Rung 9." is two clips, one after the other. French and Spanish keep the phone's voice.
+   If a clip cannot be loaded (no network), the phone's voice is used for the rest of the visit (casClipBad). The contestant's cut-off
+   "I'm a Brel" is still the phone's voice, pitched up: it is another character. */
+const CAS_CLIP_DIR='ann/',CAS_CLIP_KEYS=['open','bot','yours','plain','straight','straightbot','out','clean','past','wall','cardwin','cardlose','cards','prizeH','prizeG','prizeX','betyou','plainfull','play1','play2','play3','play4','rules1','rules2','rules3'];
+let casAud=null,casAudQ=[],casClipBad=false,casLineClip=null,casWarmed=false;
+function casClipsOn(){return LANG==='en'&&!casClipBad;}
+/* the clips for a line, or null when it is shown and not said */
+function casClipFor(key,tx,a,b){
+  if(CAS_CLIP_KEYS.indexOf(key)>=0)return [key];
+  if(key==='betbot')return a==='Bot'?['betbot']:null;
+  if(key==='floor')return +a===35?['floor35']:null;
+  if(key==='triple'){const m=/(\d+)/.exec(String(b)),n=m?+m[1]/3:0;return n>=1&&n<=5&&n===Math.floor(n)?['triple'+n]:null;}
+  if(key==='double')return a>=1&&a<=6?['double'+a]:null;
+  if(key==='dblshort')return a>=1&&a<=6&&((b>=4&&b<=13)||b===14||b===16)?['n'+a,b===14?'rg14':'r'+b]:null;
+  if(key==='win')return [15,16,17,18].indexOf(+a)>=0?['win'+a]:null;
+  if(typeof key==='string'&&!CAS_CALL[key]&&tx.length>CAS_CALL.r14.length&&tx.slice(-CAS_CALL.r14.length)===CAS_CALL.r14)return ['r14']; /* an odds line with the rung 14 rule after it: the rule is said */
+  return null;}
+function casClipAll(){const o=CAS_CLIP_KEYS.concat(['betbot','floor35','r14','rg14','r16']);for(let i=1;i<=6;i++)o.push('n'+i,'double'+i);for(let i=1;i<=5;i++)o.push('triple'+i);for(let i=4;i<=13;i++)o.push('r'+i);for(const w of [15,16,17,18])o.push('win'+w);return o;}
+function casClipStop(){casAudQ=[];const a=casAud;casAud=null;if(a){try{a.pause();}catch(_){}}}
+function casClipNext(){const a=casAudQ.shift();if(!a){casAud=null;return;}casAud=a;const done=()=>{if(casAud===a){casAud=null;casClipNext();}};
+  a.addEventListener('ended',done);a.addEventListener('error',()=>{casClipBad=true;done();});
+  try{const p=a.play();if(p&&p.then)p.then(()=>{try{musicVoice(a);}catch(_){}}).catch(done);}catch(_){done();}}
+function casClipPlay(files){for(const f of files){const a=new Audio(CAS_CLIP_DIR+f+'.mp3');a.preload='auto';casAudQ.push(a);}if(!casAud)casClipNext();}
+/* when the ladder first opens the clips are asked for, a few a second, so each is already on the phone when its line comes */
+function casClipWarm(){try{if(casWarmed||!casClipsOn()||!casDealerOn()||!soundOn()||typeof fetch!=='function')return;casWarmed=true;
+  casClipAll().forEach((f,i)=>setTimeout(()=>{try{fetch(CAS_CLIP_DIR+f+'.mp3').catch(()=>{});}catch(_){}},300+i*90));}catch(_){}}
+function casCall(key,a,b,c,q){casTok++;casSaidAt=Date.now();if(!q)casClipStop();const el=$('czCall');if(!el)return;const tx=key?t(CAS_CALL[key]||key,a,b,c):'',mood=CAS_MOOD[key]||[1,1,''];casLineClip=tx&&casClipsOn()?casClipFor(key,tx,a,b):null;el.textContent=tx;el.hidden=!tx;{const h=$('czHost');if(h)h.hidden=!tx;}casMouth(tx,mood[2],CAS_ACT[key]||(mood[2]==='up'?'yes':mood[2]==='down'?'ouch':''));if(!tx)return;el.className='czCall'+(mood[2]?' '+mood[2]:'')+(q?' fact':''); /* a fact line is set smaller, so a long one is no taller than a call */void el.offsetWidth;el.classList.add('pop');
+  try{if(casClipsOn()){if(casLineClip&&!casQuick&&casDealerOn()&&soundOn())casClipPlay(casLineClip);}else if(casDealerOn()&&soundOn()&&window.speechSynthesis&&typeof SpeechSynthesisUtterance==='function'){const lang=casLang(),v=casVoice(lang),segs=CAS_SEG[key]?CAS_SEG[key].map(g=>[t(g[0]),g[1],g[2]]):[[tx,mood[0],mood[1]]];if(!q)window.speechSynthesis.cancel();
     for(const g of segs){const u=new SpeechSynthesisUtterance(g[0]);u.lang=lang;if(v)u.voice=v;u.pitch=g[1];u.rate=g[2];u.volume=1;
       u.onerror=e=>{if(v&&e&&e.error&&!/interrupted|canceled/.test(e.error))casVoiceBad[v.name]=1;};window.speechSynthesis.speak(u);}}}catch(_){}}
 /* 2026-12-05 (the user: "We need to get that Announcer out of the back ground"): until now the announcer was only a line of words on the card.
@@ -6488,7 +6519,7 @@ const CAS_ACT={triple:'wow',win:'wow',cardwin:'wow',play1:'wow',play4:'wow',play
 function casAct(name){const a=$('czAnn');if(!a)return;if(!a.firstChild)a.innerHTML=CAS_ANN;const want=name?'a-'+name:'';if(want&&a.classList.contains(want))return;
   [...a.classList].forEach(c=>{if(c.indexOf('a-')===0)a.classList.remove(c);});if(want){void a.offsetWidth;a.classList.add(want);}}
 function casMouth(tx,look,act){const a=$('czAnn');if(!a)return;if(!a.firstChild)a.innerHTML=CAS_ANN;a.className='czAnn'+(look?' '+look:'');if(!tx)return;void a.offsetWidth;a.className+=' talk'+(act?' a-'+act:'');
-  const my=casTok,t0=Date.now(),est=Math.min(6000,600+tx.length*55);let voice=false;try{voice=casDealerOn()&&soundOn()&&!casQuick&&!!window.speechSynthesis;}catch(_){}
+  const my=casTok,t0=Date.now(),est=Math.min(6000,600+tx.length*55);let voice=false;try{voice=casDealerOn()&&soundOn()&&!casQuick&&(casClipsOn()?!!casLineClip:!!window.speechSynthesis);}catch(_){}
   (async()=>{for(;;){await sleep(150);if(my!==casTok)return;const age=Date.now()-t0;if(age>12000||(voice?age>700&&!casVoiceBusy():age>=est)){a.classList.remove('talk');if(act)a.classList.remove('a-'+act);return;}}})();}
 /* the contestant starts its line in a small high voice and is cut off `cut` ms after the voice starts (or after about that long with no voice) */
 async function casPeep(tx,cut){const t0=Date.now();let started=0,spoke=false;
@@ -6514,9 +6545,9 @@ async function casBit(){const host=$('czHost'),bit=$('czBit');if(!host||!bit){ca
    the line on the card be heard (or read, with the voice off) before the next one; a tap on the card skips the wait. On the player's own
    climb the buttons do not wait for him: a line still waiting when the next call comes is dropped. casQuick is for the tests. */
 let casTok=0,casSaidAt=0,casSkipAt=0,casQuick=false,casPre=[];
-function casVoiceBusy(){try{if(casQuick||!casDealerOn()||!soundOn())return false;const y=window.speechSynthesis;return !!(y&&(y.speaking||y.pending));}catch(_){return false;}}
+function casVoiceBusy(){try{if(casQuick||!casDealerOn()||!soundOn())return false;if(casAud||casAudQ.length)return true;const y=window.speechSynthesis;return !!(y&&(y.speaking||y.pending));}catch(_){return false;}}
 async function casWait(){const el=$('czCall'),tx=el&&!el.hidden?el.textContent:'';if(!tx)return;const need=casQuick?60:Math.min(4200,800+tx.length*40),t0=Date.now();
-  for(;;){if(casSkipAt>t0){try{window.speechSynthesis.cancel();}catch(_){}return;}const age=Date.now()-casSaidAt;if(age>Math.min(12000,1500+tx.length*90)||(age>=need&&!casVoiceBusy()))return;await sleep(casQuick?20:100);}}
+  for(;;){if(casSkipAt>t0){casClipStop();try{window.speechSynthesis.cancel();}catch(_){}return;}const age=Date.now()-casSaidAt;if(age>Math.min(12000,1500+tx.length*90)||(age>=need&&!casVoiceBusy()))return;await sleep(casQuick?20:100);}}
 async function casTell(k){if(!k)return;await casWait();casCall(k[0],k[1],k[2],k[3],1);await casWait();}
 let casRun=0,casRollNow=false;
 /* a list of lines said one after another without holding anything up; the next roll (casRun) stops the list */
@@ -6760,7 +6791,7 @@ async function casLostShow(side,cells,n,taker){const you=side===YOU;try{
     :(you?t('Those 6 squares are not yours any more. They have to be claimed again.'):t('{0} lost those 6 squares. They are open to claim.',who(side))));note(m);setStatus(m);
   await sleep(casQuick?40:2000);}catch(_){}finally{renderAll();}}
 // the ladder opens for `side`: `at` is the planet's square when a drone landed on it, null for the thin-fleet rule
-async function casOpen(side,at){
+async function casOpen(side,at){casClipWarm();
   const ok=casOkList(),him=other(side),you=side===YOU;let prize=null;
   if(landOf(side)<CAS_STAKE||!cmdOf(side)||!casPlace(side)){if(at)note(you?t('Your drone landed on the casino planet at {0}, but the ladder needs 6 squares to stake.',at):t('{0} landed on the casino planet at {1}, but has fewer than 6 squares to stake.',who(side),at));return;}
   if(you){await casIntro(side);await casHelpAsk();let a;
