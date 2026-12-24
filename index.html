@@ -4042,8 +4042,8 @@ const ES={
 // ================= Constellation Commander, one board =================
 // Rules: see rules.html (second draft, 2026-09-27). One 11x11 board, stars born at the seam row,
 // fog of war, drones born where the shape was made, free rides on their own star color.
-const VERSION='1.153.0';
-const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0','1.150.0','1.150.1','1.151.0','1.152.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
+const VERSION='1.153.2';
+const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0','1.150.0','1.150.1','1.151.0','1.152.0','1.153.0','1.153.1']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
 let simQuiet=false; // true while the bot tries a move on a copy of the board: no sounds, no boss lines, no ratings
 const N=11,KINDS=5,ROCK=9,SEAM=5,YOU=1,BOT=2,MAXP=3,MAXD=9,RANGE=5,WIN_DEFAULT=69,HUNTER_STEPS=2,FUSE=3;
 const KNAME=LANG==='fr'?KNAME_FR:LANG==='es'?KNAME_ES:['red','gold','green','blue','violet'];
@@ -4696,15 +4696,26 @@ const sciCarry=d=>!!(d&&d.kind!=='T'&&d.kind!=='B');
 const sciFree=(r,c)=>inb(r,c)&&!isWall(r,c)&&!droneAt(r,c)&&isStar(S.grid[r][c])&&key(r,c)!==S.casAt;
 function sciPick(){const out=[];for(let r=3;r<=7;r++)for(const c of [0,1,N-2,N-1]){if(!sciFree(r,c))continue;const c2=c<2?c+SCI_FAR:c-SCI_FAR;for(let r2=3;r2<=7;r2++)if(sciFree(r2,c2))out.push([key(r,c),key(r2,c2)]);}
   return out.length?out[rnd(out.length)]:null;}
+/* v1.153.2 (the user's own game, 2026-12-24: "the raider picked up the scientists and the spot they need to go to is not reachable by the
+   raider"; of three fixes offered he chose the first: "Lets do 1"). A raider slides on diagonals and never leaves its square colour, and
+   the wanted square, 9 columns from the planet, has the planet's colour only about half the time. So whenever a raider carries them
+   (picked up, or handed on by a stack) and the wanted square is the other colour, the wanted square moves one row up or down in the same
+   column: still 9 away. An open square with a star is preferred; never a wall, a turret or the casino planet. Returns the old square. */
+function sciFit(d){const m=S.sci;if(!m||!d||d.kind!=='S')return null;const [tr,tc]=rc(m.to);if((tr+tc)%2===(d.r+d.c)%2)return null;
+  const ok=r=>{const o=droneAt(r,tc);return inb(r,tc)&&!isWall(r,tc)&&key(r,tc)!==S.casAt&&!(o&&o.kind==='T');};
+  let c=[tr-1,tr+1].filter(ok);if(!c.length)return null;for(const f of [r=>sciFree(r,tc),r=>!droneAt(r,tc)]){const e=c.filter(f);if(e.length){c=e;break;}}
+  m.to=key(c[rnd(c.length)],tc);return [tr,tc];}
+function sciMoved(old){const [r2,c2]=rc(S.sci.to);note(t('A raider cannot reach {0}: it only slides on its own colour of square. The scientists now want {1}.',sq(old[0],old[1]),sq(r2,c2)),{why:'sci_move',at:[[r2,c2]],lab:[t('take them here')]});}
 function sciTurn(){if(!S||S.over||simQuiet||!sciOn())return;
   if(!S.sci){if((S.turnNo||0)<(S.sciNext||SCI_FROM))return;const p=sciPick();if(!p)return;S.sci={at:p[0],to:p[1]};const [r,c]=rc(p[0]),[r2,c2]=rc(p[1]);S.sciN=(S.sciN||0)+1;sciSay(S.sciN>1?'again':'call',S.sciN>1&&!S.sciPod?[1,2]:null);
     note(t('Scientists are trapped on a planet at {0}. Land a drone on it, carry them to {1}, and they give you a force field.',sq(r,c),sq(r2,c2)),{why:'sci_new',at:[[r,c],[r2,c2]],lab:[t('scientists'),t('take them here')]});return;}
-  const m=S.sci,[tr,tc]=rc(m.to),end=()=>{for(const x of S.drones)delete x.sci;S.sci=null;S.sciNext=(S.turnNo||0)+SCI_GAP;},blk=droneAt(tr,tc);
+  const m=S.sci;let [tr,tc]=rc(m.to);const end=()=>{for(const x of S.drones)delete x.sci;S.sci=null;S.sciNext=(S.turnNo||0)+SCI_GAP;},blk=droneAt(tr,tc);
   if(isWall(tr,tc)||(blk&&blk.kind==='T')||(m.at!=null&&isWall(...rc(m.at)))){S.sciPod=0;note(t('The rescue was called off: the square is closed.'),{why:'sci_off'});end();return;}
-  if(m.at!=null){const [r,c]=rc(m.at),d=droneAt(r,c);if(!sciCarry(d))return;d.sci=1;m.at=null;m.side=d.side;m.upT=S.turnNo||0;sciSay('aboard');
-    note(t('{0}: the {1} at {2} took the scientists aboard. They want to go to {3}.',who(d.side),TNAME[d.kind],sq(r,c),sq(tr,tc)),{why:'sci_up',at:[[r,c],[tr,tc]],lab:[t('aboard'),t('take them here')]});return;}
+  if(m.at!=null){const [r,c]=rc(m.at),d=droneAt(r,c);if(!sciCarry(d))return;d.sci=1;m.at=null;m.side=d.side;m.upT=S.turnNo||0;sciSay('aboard');const old=sciFit(d);[tr,tc]=rc(m.to);
+    note(t('{0}: the {1} at {2} took the scientists aboard. They want to go to {3}.',who(d.side),TNAME[d.kind],sq(r,c),sq(tr,tc)),{why:'sci_up',at:[[r,c],[tr,tc]],lab:[t('aboard'),t('take them here')]});if(old)sciMoved(old);return;}
   const d=S.drones.find(x=>x.sci);
   if(!d){S.sciPod=1;sciSay('lost');note(t('The scientists were lost with the drone that carried them.'),{why:'sci_lost'});end();return;}
+  {const old=sciFit(d);if(old){[tr,tc]=rc(m.to);sciMoved(old);}}
   if(d.r!==tr||d.c!==tc){const age=(S.turnNo||0)-(m.upT||0);if((age>=4&&!m.way)||(age>=12&&m.way===1)){m.way=(m.way||0)+1;sciSay('way');}return;} /* v1.152.0: a line on the way, two turns after pick-up and again four turns later */
   S.sciPod=0;sciSay('home',S.jam?null:[0,2]);
   if(S.jam){d.gift=1;note(t('{0}: the scientists are home at {1}. The {2} holds their force field: tap it, then Place the field.',who(d.side),sq(tr,tc),TNAME[d.kind]),{why:'sci_home',at:[[tr,tc]],lab:[t('delivered')]});}
@@ -6469,7 +6480,7 @@ function casClipFor(key,tx,a,b){
   if(key==='win')return [15,16,17,18].indexOf(+a)>=0?['win'+a]:null;
   if(typeof key==='string'&&!CAS_CALL[key]&&tx.length>CAS_CALL.r14.length&&tx.slice(-CAS_CALL.r14.length)===CAS_CALL.r14)return ['r14']; /* an odds line with the rung 14 rule after it: the rule is said */
   return null;}
-function casClipAll(){const o=CAS_CLIP_KEYS.concat(['betbot','floor35','r14','rg14','r16']);for(let i=1;i<=6;i++)o.push('n'+i,'double'+i);for(let i=1;i<=5;i++)o.push('triple'+i);for(let i=4;i<=13;i++)o.push('r'+i);for(const w of [15,16,17,18])o.push('win'+w);return o;}
+function casClipAll(){const o=CAS_CLIP_KEYS.concat(['betbot','floor35','r14','rg14','r16','peep']);for(let i=1;i<=6;i++)o.push('n'+i,'double'+i);for(let i=1;i<=5;i++)o.push('triple'+i);for(let i=4;i<=13;i++)o.push('r'+i);for(const w of [15,16,17,18])o.push('win'+w);return o;}
 function casClipStop(){casAudQ=[];const a=casAud;casAud=null;if(a){try{a.pause();}catch(_){}}}
 function casClipNext(){const a=casAudQ.shift();if(!a){casAud=null;return;}casAud=a;const done=()=>{if(casAud===a){casAud=null;casClipNext();}};
   a.addEventListener('ended',done);a.addEventListener('error',()=>{casClipBad=true;done();});
@@ -6522,9 +6533,14 @@ function casMouth(tx,look,act){const a=$('czAnn');if(!a)return;if(!a.firstChild)
   const my=casTok,t0=Date.now(),est=Math.min(6000,600+tx.length*55);let voice=false;try{voice=casDealerOn()&&soundOn()&&!casQuick&&(casClipsOn()?!!casLineClip:!!window.speechSynthesis);}catch(_){}
   (async()=>{for(;;){await sleep(150);if(my!==casTok)return;const age=Date.now()-t0;if(age>12000||(voice?age>700&&!casVoiceBusy():age>=est)){a.classList.remove('talk');if(act)a.classList.remove('a-'+act);return;}}})();}
 /* the contestant starts its line in a small high voice and is cut off `cut` ms after the voice starts (or after about that long with no voice) */
-async function casPeep(tx,cut){const t0=Date.now();let started=0,spoke=false;
-  try{if(!casQuick&&casDealerOn()&&soundOn()&&window.speechSynthesis&&typeof SpeechSynthesisUtterance==='function'){const u=new SpeechSynthesisUtterance(tx),lang=casLang(),v=casVoice(lang);u.lang=lang;if(v)u.voice=v;u.pitch=2;u.rate=1.15;u.volume=.9;u.onstart=()=>{started=Date.now();};window.speechSynthesis.cancel();window.speechSynthesis.speak(u);spoke=true;}}catch(_){}
-  for(;;){await sleep(casQuick?20:40);const now=Date.now();if(casSkipAt>t0||(started&&now-started>=cut)||now-t0>=(casQuick?60:spoke?cut+1400:cut+350))break;}
+/* v1.153.1 (the user, 2026-12-23: "record the contestant in a different eleven labs voice"): in English the line is the clip ann/peep.mp3
+   (ElevenLabs "Nups - High Pitched Muppet Cartoon"; "I'm a Breling!" cut in the file after "I'm a Brel", 0.71 s), played to its end. */
+async function casPeep(tx,cut){const t0=Date.now();let started=0,spoke=false,clip=null,done=false;
+  try{if(!casQuick&&casDealerOn()&&soundOn()&&casClipsOn()){casClipStop();clip=new Audio(CAS_CLIP_DIR+'peep.mp3');const end=()=>{done=true;};clip.addEventListener('ended',end);clip.addEventListener('error',()=>{casClipBad=true;end();});
+      const p=clip.play();if(p&&p.then)p.then(()=>{try{musicVoice(clip);}catch(_){}}).catch(end);spoke=true;}
+    else if(!casQuick&&casDealerOn()&&soundOn()&&window.speechSynthesis&&typeof SpeechSynthesisUtterance==='function'){const u=new SpeechSynthesisUtterance(tx),lang=casLang(),v=casVoice(lang);u.lang=lang;if(v)u.voice=v;u.pitch=2;u.rate=1.15;u.volume=.9;u.onstart=()=>{started=Date.now();};window.speechSynthesis.cancel();window.speechSynthesis.speak(u);spoke=true;}}catch(_){}
+  for(;;){await sleep(casQuick?20:40);const now=Date.now();if(casSkipAt>t0||done||(started&&now-started>=cut)||now-t0>=(casQuick?60:spoke?cut+1400:cut+350))break;}
+  if(clip){try{clip.pause();}catch(_){}}
   try{window.speechSynthesis.cancel();}catch(_){}}
 /* THE OPENING BIT (the user's lines, 2026-12-05), before the ladder comes into view: the announcer, big, says "Let's play!", sees the contestant,
    asks what it is, the contestant gets as far as "I'm a Brel" and is cut off, "No one cares.", and the show starts. Claude's choices, his to
