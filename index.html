@@ -2221,6 +2221,7 @@ const FR={
 "Save as a file": "Enregistrer en fichier",
 "Close": "Fermer",
 "Press Copy, or select the text and press Ctrl+C.": "Appuyez sur Copier, ou sélectionnez le texte et appuyez sur Ctrl+C.",
+"Skip the talking": "Passer les paroles",
 "Skip": "Passer",
 "Tap for sound": "Touchez pour le son",
 "Watch the film": "Voir le film",
@@ -3527,6 +3528,7 @@ const ES={
 "Save as a file": "Guardar como archivo",
 "Close": "Cerrar",
 "Press Copy, or select the text and press Ctrl+C.": "Pulsa Copiar, o selecciona el texto y pulsa Ctrl+C.",
+"Skip the talking": "Saltar la charla",
 "Skip": "Saltar",
 "Tap for sound": "Toca para el sonido",
 "Watch the film": "Ver la película",
@@ -4042,8 +4044,8 @@ const ES={
 // ================= Constellation Commander, one board =================
 // Rules: see rules.html (second draft, 2026-09-27). One 11x11 board, stars born at the seam row,
 // fog of war, drones born where the shape was made, free rides on their own star color.
-const VERSION='1.153.2';
-const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0','1.150.0','1.150.1','1.151.0','1.152.0','1.153.0','1.153.1']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
+const VERSION='1.154.0';
+const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0','1.150.0','1.150.1','1.151.0','1.152.0','1.153.0','1.153.1','1.153.2']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
 let simQuiet=false; // true while the bot tries a move on a copy of the board: no sounds, no boss lines, no ratings
 const N=11,KINDS=5,ROCK=9,SEAM=5,YOU=1,BOT=2,MAXP=3,MAXD=9,RANGE=5,WIN_DEFAULT=69,HUNTER_STEPS=2,FUSE=3;
 const KNAME=LANG==='fr'?KNAME_FR:LANG==='es'?KNAME_ES:['red','gold','green','blue','violet'];
@@ -4744,6 +4746,7 @@ async function afterAction(){const actor=S.turn;wreckSweep();
   if(S.no3){if(!validSwaps(S.turn).length&&dronesOf(S.turn).every(d=>d.kind==='M'))reshuffle();}else if(!validSwaps().length)reshuffle();
   sciTurn(); /* v1.151.0: the scientists: appear, come aboard, get home */
   save();renderAll();
+  if(typeof sciScOn!=='undefined'&&sciScOn)await sciSceneWait(); /* v1.154.0: the scientists' scene is up: the ladder and the bot wait for it */
   if(typeof casinoTurn==='function'){await casinoTurn(S.turn);if(S.over){save();renderAll();return;}} /* v1.144.0: the Lucky Ladder comes up before the move */
   if(S.turn===BOT&&!online){busy=true;await sleep(S.lesson?150:S.tut?1500:900+rnd(1200));await botSafely();busy=false;if(typeof renderActions==='function')renderActions();} /* v1.123.0: the bot's last redraw ran while busy was still set, so the action bar came up empty: a Throw an asteroid button earned earlier did not show until the player tapped something */
 }
@@ -6299,10 +6302,12 @@ function sciSay(beat,only){if(!S||simQuiet)return;const set=SCI_SAY[beat];if(!se
   S.sciK=S.sciK||{};let k=S.sciK[beat];if(k==null)k=Math.floor(Math.random()*pool.length);S.sciK[beat]=k+1;const take=set[pool[k%pool.length]];
   const n=t(SCI_NUM[SCI_FAR]||String(SCI_FAR)),rows=take.map(([w,l])=>[w?t(SCI_WHO[w]):'',t(l,n,cap(n)),w]);
   note(rows.map(([w,l])=>w?w+': '+l:l).join(' / '));
-  const el=$('scisay');if(!el)return;{const bk=$('bark');el.classList.toggle('low',!!(bk&&!bk.hidden));} /* at the top like the bot's bubble, so your own rows stay in view; at the foot only while that bubble is up */
+  const show=()=>{const el=$('scisay');if(!el)return;{const bk=$('bark');el.classList.toggle('low',!!(bk&&!bk.hidden));} /* at the top like the bot's bubble, so your own rows stay in view; at the foot only while that bubble is up */
   el.innerHTML=rows.map(([w,l,f])=>w?'<div class="sr"><i class="sf">'+SCI_FACE[f]+'</i><div class="bk"><b>'+w+'</b><span>“'+l+'”</span></div></div>':'<div class="sr nar"><div class="bk"><span>'+l+'</span></div></div>').join('');
   el.hidden=false;el.classList.remove('show','out');void el.offsetWidth;el.classList.add('show');clearTimeout(sciSayT);clearTimeout(sciSayH);
-  sciSayT=setTimeout(()=>{el.classList.add('out');sciSayH=setTimeout(()=>{el.hidden=true;el.classList.remove('show','out');},400);},rows.length>1?10000:7000);}
+  sciSayT=setTimeout(()=>{el.classList.add('out');sciSayH=setTimeout(()=>{el.hidden=true;el.classList.remove('show','out');},400);},rows.length>1?10000:7000);};
+  if(beat==='call'&&typeof sciScene==='function'&&sciScene(rows,show))return; /* v1.154.0: the first call of a game opens with the scene (one/sciscene.js); the card comes up when it closes */
+  show();}
 // ----- the end of a sector: the dispatcher's word, and where to go next
 function storyOver(){const inStory=!!(S&&S.story&&S.over);const sec=inStory?secById(S.story):null;
   for(const id of ['btnStoryNext','btnStoryRetry','btnStoryMap'])$(id).hidden=true;$('btnAgain').hidden=inStory;
@@ -6490,7 +6495,7 @@ function casClipPlay(files){for(const f of files){const a=new Audio(CAS_CLIP_DIR
 function casClipWarm(){try{if(casWarmed||!casClipsOn()||!casDealerOn()||!soundOn()||typeof fetch!=='function')return;casWarmed=true;
   casClipAll().forEach((f,i)=>setTimeout(()=>{try{fetch(CAS_CLIP_DIR+f+'.mp3').catch(()=>{});}catch(_){}},300+i*90));}catch(_){}}
 function casCall(key,a,b,c,q){casTok++;casSaidAt=Date.now();if(!q)casClipStop();const el=$('czCall');if(!el)return;const tx=key?t(CAS_CALL[key]||key,a,b,c):'',mood=CAS_MOOD[key]||[1,1,''];casLineClip=tx&&casClipsOn()?casClipFor(key,tx,a,b):null;el.textContent=tx;el.hidden=!tx;{const h=$('czHost');if(h)h.hidden=!tx;}casMouth(tx,mood[2],CAS_ACT[key]||(mood[2]==='up'?'yes':mood[2]==='down'?'ouch':''));if(!tx)return;el.className='czCall'+(mood[2]?' '+mood[2]:'')+(q?' fact':''); /* a fact line is set smaller, so a long one is no taller than a call */void el.offsetWidth;el.classList.add('pop');
-  try{if(casClipsOn()){if(casLineClip&&!casQuick&&casDealerOn()&&soundOn())casClipPlay(casLineClip);}else if(casDealerOn()&&soundOn()&&window.speechSynthesis&&typeof SpeechSynthesisUtterance==='function'){const lang=casLang(),v=casVoice(lang),segs=CAS_SEG[key]?CAS_SEG[key].map(g=>[t(g[0]),g[1],g[2]]):[[tx,mood[0],mood[1]]];if(!q)window.speechSynthesis.cancel();
+  try{if(casHush){}else if(casClipsOn()){if(casLineClip&&!casQuick&&casDealerOn()&&soundOn())casClipPlay(casLineClip);}else if(casDealerOn()&&soundOn()&&window.speechSynthesis&&typeof SpeechSynthesisUtterance==='function'){const lang=casLang(),v=casVoice(lang),segs=CAS_SEG[key]?CAS_SEG[key].map(g=>[t(g[0]),g[1],g[2]]):[[tx,mood[0],mood[1]]];if(!q)window.speechSynthesis.cancel();
     for(const g of segs){const u=new SpeechSynthesisUtterance(g[0]);u.lang=lang;if(v)u.voice=v;u.pitch=g[1];u.rate=g[2];u.volume=1;
       u.onerror=e=>{if(v&&e&&e.error&&!/interrupted|canceled/.test(e.error))casVoiceBad[v.name]=1;};window.speechSynthesis.speak(u);}}}catch(_){}}
 /* 2026-12-05 (the user: "We need to get that Announcer out of the back ground"): until now the announcer was only a line of words on the card.
@@ -6530,7 +6535,7 @@ const CAS_ACT={triple:'wow',win:'wow',cardwin:'wow',play1:'wow',play4:'wow',play
 function casAct(name){const a=$('czAnn');if(!a)return;if(!a.firstChild)a.innerHTML=CAS_ANN;const want=name?'a-'+name:'';if(want&&a.classList.contains(want))return;
   [...a.classList].forEach(c=>{if(c.indexOf('a-')===0)a.classList.remove(c);});if(want){void a.offsetWidth;a.classList.add(want);}}
 function casMouth(tx,look,act){const a=$('czAnn');if(!a)return;if(!a.firstChild)a.innerHTML=CAS_ANN;a.className='czAnn'+(look?' '+look:'');if(!tx)return;void a.offsetWidth;a.className+=' talk'+(act?' a-'+act:'');
-  const my=casTok,t0=Date.now(),est=Math.min(6000,600+tx.length*55);let voice=false;try{voice=casDealerOn()&&soundOn()&&!casQuick&&(casClipsOn()?!!casLineClip:!!window.speechSynthesis);}catch(_){}
+  const my=casTok,t0=Date.now(),est=Math.min(6000,600+tx.length*55);let voice=false;try{voice=casDealerOn()&&soundOn()&&!casQuick&&!casHush&&(casClipsOn()?!!casLineClip:!!window.speechSynthesis);}catch(_){}
   (async()=>{for(;;){await sleep(150);if(my!==casTok)return;const age=Date.now()-t0;if(age>12000||(voice?age>700&&!casVoiceBusy():age>=est)){a.classList.remove('talk');if(act)a.classList.remove('a-'+act);return;}}})();}
 /* the contestant starts its line in a small high voice and is cut off `cut` ms after the voice starts (or after about that long with no voice) */
 /* v1.153.1 (the user, 2026-12-23: "record the contestant in a different eleven labs voice"): in English the line is the clip ann/peep.mp3
@@ -6561,8 +6566,12 @@ async function casBit(){const host=$('czHost'),bit=$('czBit');if(!host||!bit){ca
    the line on the card be heard (or read, with the voice off) before the next one; a tap on the card skips the wait. On the player's own
    climb the buttons do not wait for him: a line still waiting when the next call comes is dropped. casQuick is for the tests. */
 let casTok=0,casSaidAt=0,casSkipAt=0,casQuick=false,casPre=[];
-function casVoiceBusy(){try{if(casQuick||!casDealerOn()||!soundOn())return false;if(casAud||casAudQ.length)return true;const y=window.speechSynthesis;return !!(y&&(y.speaking||y.pending));}catch(_){return false;}}
-async function casWait(){const el=$('czCall'),tx=el&&!el.hidden?el.textContent:'';if(!tx)return;const need=casQuick?60:Math.min(4200,800+tx.length*40),t0=Date.now();
+/* v1.154.0 (the user, 2026-12-24: "When the bot does the casino. We need a skip paste all the talking button."): on the bot's climb a
+   button "Skip the talking" is on the card. Pressing it sets casHush for the rest of that climb: the announcer says nothing more and
+   nothing waits for him. The dice, the cards, the climber and the end scene still play. casOpen clears it. */
+let casHush=false;
+function casVoiceBusy(){try{if(casQuick||casHush||!casDealerOn()||!soundOn())return false;if(casAud||casAudQ.length)return true;const y=window.speechSynthesis;return !!(y&&(y.speaking||y.pending));}catch(_){return false;}}
+async function casWait(){const el=$('czCall'),tx=el&&!el.hidden?el.textContent:'';if(!tx||casHush)return;const need=casQuick?60:Math.min(4200,800+tx.length*40),t0=Date.now();
   for(;;){if(casSkipAt>t0){casClipStop();try{window.speechSynthesis.cancel();}catch(_){}return;}const age=Date.now()-casSaidAt;if(age>Math.min(12000,1500+tx.length*90)||(age>=need&&!casVoiceBusy()))return;await sleep(casQuick?20:100);}}
 async function casTell(k){if(!k)return;await casWait();casCall(k[0],k[1],k[2],k[3],1);await casWait();}
 let casRun=0,casRollNow=false;
@@ -6807,7 +6816,7 @@ async function casLostShow(side,cells,n,taker){const you=side===YOU;try{
     :(you?t('Those 6 squares are not yours any more. They have to be claimed again.'):t('{0} lost those 6 squares. They are open to claim.',who(side))));note(m);setStatus(m);
   await sleep(casQuick?40:2000);}catch(_){}finally{renderAll();}}
 // the ladder opens for `side`: `at` is the planet's square when a drone landed on it, null for the thin-fleet rule
-async function casOpen(side,at){casClipWarm();
+async function casOpen(side,at){casClipWarm();casHush=false;
   const ok=casOkList(),him=other(side),you=side===YOU;let prize=null;
   if(landOf(side)<CAS_STAKE||!cmdOf(side)||!casPlace(side)){if(at)note(you?t('Your drone landed on the casino planet at {0}, but the ladder needs 6 squares to stake.',at):t('{0} landed on the casino planet at {1}, but has fewer than 6 squares to stake.',who(side),at));return;}
   if(you){await casIntro(side);await casHelpAsk();let a;
@@ -6830,7 +6839,8 @@ async function casOpen(side,at){casClipWarm();
   if(against)note(him===YOU?t('You bet 6 squares against the climb.'):t('{0} bets 6 squares against the climb.',who(him)));
   casShow((you?t('Your climb, for {0}.',casName(prize)):t('{0} is climbing, for {1}.',who(side),casName(prize)))+(against?' '+(him===YOU?t('You bet 6 squares against it.'):t('{0} bet 6 squares against it.',who(him))):''));
   const first=you&&!S.casBit;casRollNow=false;
-  if(first){S.casBit=1;let hit=false;casBtns([['roll',t('Roll the dice'),1]]).then(()=>{hit=true;casSkipAt=Date.now();});await casBit();casRollNow=hit;$('czBtns').innerHTML='';}else casCall(you?'yours':'bot'); /* 2026-12-06, the user: "put the roll the dice up as soon as it starts": the button is there from the first word, and pressing it ends the bit and rolls */
+  if(first){S.casBit=1;let hit=false;casBtns([['roll',t('Roll the dice'),1]]).then(()=>{hit=true;casSkipAt=Date.now();});await casBit();casRollNow=hit;$('czBtns').innerHTML='';}else casCall(you?'yours':'bot');
+  if(!you)casBtns([['hush',t('Skip the talking')]]).then(()=>{casHush=true;casSkipAt=Date.now();casClipStop();try{window.speechSynthesis.cancel();}catch(_){}}); /* v1.154.0 */ /* 2026-12-06, the user: "put the roll the dice up as soon as it starts": the button is there from the first word, and pressing it ends the bit and rolls */
   casPre=[['prize'+prize]];if(first)casPre.unshift(['rules1'],['rules2'],['rules3']); /* the show starts with how the ladder works, the ladder in view. The stake line is out (the user, the same day: "cut out what is going to be lost from the beginning announcement") */
   if(against)casPre.push(him===YOU?['betyou']:['betbot',who(him)]);
   casPrizeKind=prize;const won=await casClimb(side,you);casPrizeKind=null;
@@ -6845,7 +6855,7 @@ async function casOpen(side,at){casClipWarm();
     if(against)note(him===YOU?t('You take {0} of them: {1}. The rest are unclaimed.',L.n,L.took):t('{0} takes {1} of them: {2}. The rest are unclaimed.',who(him),L.n,L.took));else note(t('The 6 squares are unclaimed.'));}
   }finally{note=n0;}
   $('czText').textContent=lg.join(' ');
-  save();renderAll();await casBtns([['ok',t('Continue'),1]]);casHide();
+  casHush=false;save();renderAll();await casBtns([['ok',t('Continue'),1]]);casHide();
   if(lost)await casLostShow(side,lost,lostN,against?him:0);
   if(!S.over)checkLand();save();renderAll();}
 // ---------- play notes (v1.94): anonymous, opt-in. The first Launch or Story tap asks once (the waiver card); the answer
@@ -7861,6 +7871,124 @@ function winShow(force){const w=$('winShow');if(!w||winOn)return;const full=forc
   at(18000+o,winClose);}
 (()=>{const b=$('wsSkip');if(b)b.addEventListener('click',winClose);
   if(/[?&]winscene\b/.test(location.search)){const iv=setInterval(()=>{const cv=$('cover');if(cv&&!cv.hidden)return;clearInterval(iv);setTimeout(()=>{try{winShow(true);}catch(_){}},900);},300);}})(); /* to look at the scene without winning a game: it plays once the start screen is gone and the board shows */
+// ---------- the scientists' scene (v1.154.0). The user, 2026-12-24: "I would like a seen to the scientists that can be skipped wrecked ship.
+// Some hut built up and a robot with eyes that have light ring around them that moves around to show where it is looking. A Bouncing around
+// green girl." Drawn in the page like the win scene: nothing to download. It plays on the first call for help of a game (the 'call' moment
+// of sciSay), about 13 seconds, with a Skip button; the two lines of that call come up under the picture, and when the scene closes the
+// usual card shows at the top of the board. The game waits for it (afterAction awaits sciSceneWait). Not with reduced motion: then only
+// the card. The address ...?sciscene plays it once the start screen is gone.
+// CLAUDE'S CHOICES, his to change: the wreck is the small landing boat they came down in (the story lines say the big ship drifted off, so
+// that one is not wrecked); the hut is built from its panels; the robot has no name and no lines; the Professor stands at the back naming
+// rocks with flags; the planet has low gravity, which is why Dr. Moss bounces; every fifth hop is a somersault. The robot's eye rings: a
+// bright arc sits on the side of each ring it is looking toward, and the whole ring lights when it looks straight at the player.
+// Functions and var only, like the other late parts of the script.
+var sciScOn=false,sciScRaf=0,sciScTimers=[],sciScDone=null,sciScWaiters=[];
+var SCI_SC_CSS='#sciScene{position:fixed;inset:0;z-index:94;background:#05070c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 12px calc(58px + env(safe-area-inset-bottom));opacity:0;transition:opacity .45s}'
+ +'#sciScene[hidden]{display:none}#sciScene.on{opacity:1}#sciScene.out{opacity:0}'
+ +'#sciScene .ssArt{width:100%;max-width:min(760px,calc(60vh*4/3));border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.14)}'
+ +'#sciScene svg.ssSvg{display:block;width:100%;height:auto}'
+ +'.ssCap{width:100%;max-width:560px;display:flex;flex-direction:column;gap:8px;min-height:112px}'
+ +'.ssRow{display:flex;gap:10px;align-items:flex-start;text-align:left;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}.ssRow.on{opacity:1;transform:none}'
+ +'.ssFace{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:#16202c;overflow:hidden;display:block}.ssFace svg{width:100%;height:100%;display:block}'
+ +'.ssRow b{display:block;font-size:12px;letter-spacing:.06em;color:#ffd27a}.ssRow span{font-size:15px;line-height:1.35;color:#e4e9ef}'
+ +'#ssSkip{position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));background:rgba(10,16,24,.6);border:1px solid rgba(255,255,255,.3);color:#e4e9ef;padding:8px 16px;font-size:13px;letter-spacing:.1em}'
+ +'.ssTw{animation:ssTw 2.4s ease-in-out infinite}@keyframes ssTw{50%{opacity:.15}}'
+ +'.ssSmoke{transform-box:fill-box;transform-origin:center;opacity:0;animation:ssSmoke 3.6s linear infinite}@keyframes ssSmoke{0%{transform:translate(0,0) scale(.5);opacity:0}12%{opacity:.5}100%{transform:translate(18px,-78px) scale(2.3);opacity:0}}'
+ +'.ssBlink{animation:ssBlink 1.3s steps(1) infinite}.ssSpark{animation:ssBlink .5s steps(1) infinite}@keyframes ssBlink{50%{opacity:.12}}'
+ +'.ssWin{animation:ssWin 2.8s ease-in-out infinite}@keyframes ssWin{50%{opacity:.7}}'
+ +'.ssProf{transform-box:fill-box;transform-origin:50% 100%;animation:ssProf 1.7s ease-in-out infinite}@keyframes ssProf{50%{transform:rotate(3deg)}}';
+function sciScEye(x){return '<g transform="translate('+x+' -49.5)"><circle r="10.2" fill="#10202d"/><circle r="8" fill="none" stroke="#1d5568" stroke-width="2.6"/>'
+  +'<circle class="ssArcG" r="8" fill="none" stroke="#5fe3ff" stroke-width="5.6" opacity=".3" stroke-dasharray="13 37.27"/>'
+  +'<circle class="ssArc" r="8" fill="none" stroke="#c4f8ff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="13 37.27"/>'
+  +'<circle r="4.3" fill="#07121b"/><circle class="ssPup" r="1.5" fill="#5fe3ff"/></g>';}
+function sciScSvg(){var st='',s=11,rn=function(){s=(s*16807)%2147483647;return s/2147483647;}; /* the same sky every time */
+  for(var i=0;i<54;i++){var x=(rn()*400).toFixed(1),y=(rn()*185).toFixed(1),r=(.45+rn()*1).toFixed(2),o=(.3+rn()*.6).toFixed(2);st+='<circle'+(i%5===0?' class="ssTw" style="animation-delay:'+(rn()*2).toFixed(2)+'s"':'')+' cx="'+x+'" cy="'+y+'" r="'+r+'" opacity="'+o+'"/>';}
+  var flag=function(x,y,c){return '<path d="M'+(x-8)+' '+(y+10)+'Q'+(x-6)+' '+(y+1)+' '+x+' '+y+'Q'+(x+7)+' '+(y+1)+' '+(x+8)+' '+(y+10)+'Z" fill="#6a3324"/><path d="M'+x+' '+y+'V'+(y-10)+'" stroke="#e9e3d0" stroke-width="1"/><path d="M'+x+' '+(y-10)+'l7 2.5l-7 2.5z" fill="'+c+'"/>';};
+  return '<svg class="ssSvg" viewBox="0 0 400 300" aria-hidden="true"><defs>'
+  +'<linearGradient id="ssSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b1f"/><stop offset=".55" stop-color="#231a47"/><stop offset="1" stop-color="#7a3b5e"/></linearGradient>'
+  +'<linearGradient id="ssGnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bd6b3e"/><stop offset="1" stop-color="#6a3324"/></linearGradient></defs>'
+  +'<rect width="400" height="300" fill="url(#ssSky)"/><g fill="#fff">'+st+'</g>'
+  /* a ringed planet and a small moon */
+  +'<g transform="translate(322 56) rotate(-18)"><path d="M-46 0A46 9 0 0 1 46 0" fill="none" stroke="#f1dcc0" stroke-width="3" opacity=".7"/><circle r="29" fill="#caa27e"/><path d="M0 -29A29 29 0 0 1 0 29A18 29 0 0 0 0 -29Z" fill="#000" opacity=".2"/><path d="M-22 -8Q0 -2 26 -12M-27 6Q-2 12 24 4" stroke="#b08a66" stroke-width="2.4" fill="none" opacity=".7"/><path d="M-46 0A46 9 0 0 0 46 0" fill="none" stroke="#f1dcc0" stroke-width="3"/></g>'
+  +'<circle cx="62" cy="44" r="8" fill="#aab6c2"/><path d="M62 36A8 8 0 0 1 62 52A5 8 0 0 0 62 36Z" fill="#000" opacity=".22"/>'
+  /* the far dunes and the ground */
+  +'<path d="M0 204Q60 178 130 196T260 190T400 198V300H0Z" fill="#7c4238"/>'
+  +'<path d="M0 212Q90 196 190 206T400 204V300H0Z" fill="url(#ssGnd)"/>'
+  /* the Professor at the back, naming rocks */
+  +flag(374,202,'#ef5d6f')+flag(334,206,'#ffd27a')+flag(392,208,'#4ea8dc')+flag(226,208,'#6bd68a')
+  +'<g class="ssProf"><g transform="translate(352 211)"><path d="M-3 0V-10M3 0V-10" stroke="#5b4a2e" stroke-width="3" stroke-linecap="round"/><rect x="-6" y="-22" width="12" height="13" rx="3" fill="#b59c5c"/><path d="M4 -18L13 -15" stroke="#b59c5c" stroke-width="2.6" stroke-linecap="round"/><path d="M13 -15L21 -9" stroke="#3b2a1a" stroke-width="1"/><path d="M-5 -18L-9 -13L-5 -11" stroke="#b59c5c" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="0" cy="-27" r="5" fill="#e9bb94"/><path d="M-6.5 -28Q0 -38 6.5 -28Z" fill="#dcc88f"/><rect x="-8" y="-29" width="16" height="2" rx="1" fill="#b59c5c"/><path d="M-.5 -24.4q2.5 -1.6 5 .4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="2.4" cy="-27" r="1.8" fill="none" stroke="#ffd86b" stroke-width=".7"/></g></g>'
+  /* the wrecked landing boat, nose in the sand */
+  +'<g transform="translate(92 198) rotate(-16)"><path d="M26 -21L52 -50L60 -46L46 -17Z" fill="#9fb0bf"/><path d="M-66 0C-66 -24 -24 -24 34 -22L62 -11V11L34 22C-24 24 -66 24 -66 0Z" fill="#c9d3dc"/><path d="M-66 0C-66 24 -24 24 34 22L62 11V4C20 13 -30 13 -66 0Z" fill="#8e9dab"/><path d="M36 -22L46 -18V18L36 22Z" fill="#e8a63b"/><path d="M62 -11L74 -15V15L62 11Z" fill="#5b6876"/>'
+  +'<path d="M-12 -23L-2 -9L-10 1L4 9L-4 23L20 22.5L13 7L24 -3L11 -22.5Z" fill="#141922"/><path d="M-2 -9l7 4M4 9l6 -1M13 7l-5 4" stroke="#e8a63b" stroke-width="1" fill="none"/><circle cx="-38" cy="-5" r="6" fill="#1b2633" stroke="#6f7f8f" stroke-width="2"/><path d="M-41 -8L-36 -4L-39 -1" stroke="#9fb0bf" stroke-width="1" fill="none"/><path d="M-52 8H-24M-8 -16H-30" stroke="#8e9dab" stroke-width="1" opacity=".7"/></g>'
+  +'<path d="M2 228Q28 198 62 216Q36 230 2 228Z" fill="#a85c38"/><path d="M140 227L160 215L166 219L150 229Z" fill="#9fb0bf"/><path d="M140 227L150 229L166 219" stroke="#6f7f8f" stroke-width="1" fill="none"/>'
+  +'<circle class="ssSmoke" cx="96" cy="184" r="7" fill="#9aa3ad"/><circle class="ssSmoke" style="animation-delay:1.2s" cx="98" cy="184" r="6" fill="#b3bac2"/><circle class="ssSmoke" style="animation-delay:2.4s" cx="94" cy="184" r="7" fill="#8a929b"/><circle class="ssSpark" cx="101" cy="193" r="1.6" fill="#ffe08a"/>'
+  /* the hut, built from the boat\'s panels */
+  +'<ellipse cx="250" cy="217" rx="13" ry="3" fill="#ffd27a" opacity=".18"/>'
+  +'<path d="M240 214L243 170L262 166V214Z" fill="#aebdca"/><path d="M262 214V164L300 162V214Z" fill="#c9d3dc"/><path d="M300 214V162L322 168L325 214Z" fill="#97a7b5"/><path d="M300 176L323 181V190L300 186Z" fill="#e8a63b"/>'
+  +'<path d="M306 197l11 2v10l-11 -2z" fill="#b9683c"/><path d="M308 199l7 7M315 200l-7 5" stroke="#6a3324" stroke-width=".9"/>'
+  +'<g fill="#5b6876"><circle cx="246" cy="176" r=".9"/><circle cx="246" cy="208" r=".9"/><circle cx="266" cy="170" r=".9"/><circle cx="296" cy="168" r=".9"/><circle cx="266" cy="209" r=".9"/><circle cx="296" cy="209" r=".9"/><circle cx="320" cy="174" r=".9"/><circle cx="321" cy="209" r=".9"/></g>'
+  +'<path d="M308 157L313 130L324 121" stroke="#9fb0bf" stroke-width="1.6" fill="none"/><circle class="ssBlink" cx="324" cy="121" r="2.3" fill="#ff6b6b"/>'
+  +'<path d="M232 174Q281 128 332 172L326 179Q281 142 238 181Z" fill="#7f8f9e"/><path d="M246 165Q281 137 318 163" stroke="#c9d3dc" stroke-width="2" fill="none" opacity=".55"/>'
+  +'<rect x="272" y="182" width="20" height="32" rx="9" fill="#2a3340" stroke="#6f7f8f" stroke-width="2"/><circle cx="282" cy="197" r="4.2" fill="none" stroke="#9fb0bf" stroke-width="1.6"/><path d="M282 192.8V201.2M277.8 197H286.2" stroke="#9fb0bf" stroke-width="1.2"/>'
+  +'<circle class="ssWin" cx="252" cy="189" r="6.5" fill="#ffd27a"/><circle cx="252" cy="189" r="6.5" fill="none" stroke="#5b6876" stroke-width="2"/><path d="M252 182.5V195.5M245.5 189H258.5" stroke="#5b6876" stroke-width="1"/>'
+  /* the robot on a rise: the arcs on its eye rings are turned by sciScFrame */
+  +'<path d="M138 216Q178 196 218 214Z" fill="#a85c38"/>'
+  +'<g transform="translate(178 205)"><rect x="-17" y="-9" width="34" height="10" rx="5" fill="#2b3440"/><circle cx="-10" cy="-4" r="2.4" fill="#5b6876"/><circle cx="0" cy="-4" r="2.4" fill="#5b6876"/><circle cx="10" cy="-4" r="2.4" fill="#5b6876"/>'
+  +'<path d="M-13 -27Q-22 -22 -19 -12M13 -27Q22 -22 19 -12" stroke="#8e9dab" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="-19" cy="-11" r="2.4" fill="#5b6876"/><circle cx="19" cy="-11" r="2.4" fill="#5b6876"/>'
+  +'<rect x="-13" y="-33" width="26" height="25" rx="5" fill="#d7dde3"/><path d="M-13 -15H13V-13Q13 -8 8 -8H-8Q-13 -8 -13 -13Z" fill="#aab6c2"/><rect x="-7" y="-28" width="14" height="8" rx="2" fill="#2b3440"/><circle cx="-3" cy="-24" r="1.4" fill="#6bd68a"/><circle class="ssBlink" cx="2.5" cy="-24" r="1.4" fill="#e8a63b"/>'
+  +'<rect x="-3" y="-39" width="6" height="7" fill="#5b6876"/>'
+  +'<g id="ssHead"><path d="M0 -62V-70" stroke="#8e9dab" stroke-width="1.6"/><circle class="ssBlink" cx="0" cy="-71.5" r="2.2" fill="#5fe3ff"/><rect x="-24" y="-62" width="48" height="25" rx="9" fill="#e4e9ee"/><path d="M-24 -46H24V-46Q24 -37 15 -37H-15Q-24 -37 -24 -46Z" fill="#b9c4ce"/>'+sciScEye(-11.5)+sciScEye(11.5)+'</g></g>'
+  /* Dr. Moss, moved by sciScFrame */
+  +'<ellipse id="ssShadow" cx="120" cy="252" rx="12" ry="3" fill="#000" opacity=".3"/><g id="ssPuffs" fill="#e0a57c"><circle r="0"/><circle r="0"/><circle r="0"/><circle r="0"/></g>'
+  +'<g id="ssGirl"><g id="ssGirlB"><path id="ssTail" d="M-4 -36Q-20 -36 -17 -17Q-13 -24 -5 -27Z" fill="#3a2466"/>'
+  +'<path d="M-3 -12L-4 -2M3 -12L4 -2" stroke="#f2f2ea" stroke-width="3.6" stroke-linecap="round"/><path d="M-7.5 -2.5H-1.5V0H-8ZM1.5 -2.5H7L8.5 0H1.5Z" fill="#3b5166"/>'
+  +'<path d="M-5 -22L-12 -30M5 -22L12 -30" stroke="#f2f2ea" stroke-width="3" stroke-linecap="round"/><circle cx="-12.6" cy="-30.8" r="1.9" fill="#74d68e"/><circle cx="12.6" cy="-30.8" r="1.9" fill="#74d68e"/>'
+  +'<path d="M-6 -24Q0 -27 6 -24L5 -11Q0 -9 -5 -11Z" fill="#f2f2ea"/><rect x="-5.4" y="-14.6" width="10.8" height="2.2" fill="#e8a63b"/>'
+  +'<circle cx="0" cy="-32" r="7.5" fill="#74d68e"/><path d="M-7.6 -32Q-7 -42 1 -41Q8.4 -40 7.6 -32Q4 -37.5 -2 -36.5Q-6 -35.5 -7.6 -32Z" fill="#3a2466"/>'
+  +'<circle cx="1.6" cy="-31.4" r="1.1" fill="#0f2a1c"/><circle cx="5.2" cy="-31.4" r="1.1" fill="#0f2a1c"/><path d="M1.2 -28.4q2.2 2 4.4 0" stroke="#1d5a45" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="-1.4" cy="-28.8" r="1.3" fill="#5cc47c"/></g></g>'
+  +'<path d="M0 278Q120 262 240 273T400 267V300H0Z" fill="#4a2219"/></svg>';}
+function sciSceneWait(){return sciScOn?new Promise(function(r){sciScWaiters.push(r);}):Promise.resolve();}
+function sciSceneClose(){if(!sciScOn)return;sciScOn=false;for(var i=0;i<sciScTimers.length;i++)clearTimeout(sciScTimers[i]);sciScTimers=[];if(sciScRaf)cancelAnimationFrame(sciScRaf);sciScRaf=0;
+  var el=$('sciScene');if(el){el.hidden=true;el.className='';}var f=sciScDone;sciScDone=null;if(f)try{f();}catch(_){}
+  var w=sciScWaiters.splice(0);for(var j=0;j<w.length;j++)w[j]();}
+/* the moving parts. g = the girl's state; look = 'girl', 'prof' or 'you' */
+function sciScFrame(el,t0){var girl=el.querySelector('#ssGirl'),gb=el.querySelector('#ssGirlB'),tail=el.querySelector('#ssTail'),sh=el.querySelector('#ssShadow'),head=el.querySelector('#ssHead'),
+    puffs=[].slice.call(el.querySelectorAll('#ssPuffs circle')),arcs=[].slice.call(el.querySelectorAll('.ssArc,.ssArcG')),pups=[].slice.call(el.querySelectorAll('.ssPup')),
+    EX=[166.5,189.5],EY=155.5,GY=250,g={x:96,dir:1,u:0,n:0},ang=[0,0],pf=[],last=0,full=0;
+  var frame=function(now){if(!sciScOn){sciScRaf=0;return;}var tm=(now-t0)/1000,dt=Math.min(.05,Math.max(0,tm-last));last=tm;
+    var flip=g.n%5===4,T=flip?.95:.7,H=flip?62:40,L=flip?46:32;g.u+=dt/T;g.x+=g.dir*L*dt/T;
+    if(g.u>=1){g.u-=1;g.n++;pf.push({x:g.x,t:tm});if(pf.length>2)pf.shift();if(g.x>332)g.dir=-1;else if(g.x<74)g.dir=1;}
+    var u=g.u,h=4*H*u*(1-u),y=GY-h,k=Math.min(1,Math.min(u,1-u)*7),sy=.84+.2*k,sx=1.14-.17*k,vy=(1-2*u);
+    girl.setAttribute('transform','translate('+g.x.toFixed(1)+' '+y.toFixed(1)+') scale('+(g.dir*1.35)+' 1.35)');
+    gb.setAttribute('transform',(flip?'rotate('+(360*u).toFixed(0)+' 0 -20) ':'')+'scale('+sx.toFixed(3)+' '+sy.toFixed(3)+')');
+    tail.setAttribute('transform','rotate('+(-vy*26).toFixed(1)+' -5 -31)');
+    sh.setAttribute('cx',g.x.toFixed(1));sh.setAttribute('rx',(12*(1-.45*h/62)).toFixed(1));sh.setAttribute('opacity',(.32*(1-.5*h/62)).toFixed(2));
+    for(var i=0;i<4;i++){var p=pf[i>>1],c=puffs[i];if(!p){c.setAttribute('r',0);continue;}var a=(tm-p.t)/.45;if(a>=1){c.setAttribute('r',0);continue;}
+      c.setAttribute('cx',(p.x+(i%2?1:-1)*(5+a*12)).toFixed(1));c.setAttribute('cy',(GY+1-a*4).toFixed(1));c.setAttribute('r',(1.5+a*4).toFixed(1));c.setAttribute('opacity',(.5*(1-a)).toFixed(2));}
+    /* where the robot looks: at her, at the Professor while he speaks, and at the player at the end */
+    var look=tm>11.3?'you':(tm>2.6&&tm<4.5)?'prof':'girl',tx=look==='prof'?352:g.x,ty=look==='prof'?186:y-43;
+    full+=((look==='you'?1:0)-full)*Math.min(1,dt*6);var blink=(tm%3.7)<.13?.12:1,len=13+37.27*full;
+    for(var e=0;e<2;e++){var want=Math.atan2(ty-EY,tx-EX[e]),d=want-ang[e];while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;ang[e]+=d*Math.min(1,dt*9);
+      var deg=ang[e]*180/Math.PI-46.5*(1-full),da=len.toFixed(2)+' '+(50.27-len).toFixed(2);
+      for(var q=0;q<2;q++){var ar=arcs[e*2+q];ar.setAttribute('transform','rotate('+deg.toFixed(1)+')');ar.setAttribute('stroke-dasharray',da);ar.style.opacity=(q?1:.3)*blink;}
+      pups[e].setAttribute('cx',(Math.cos(ang[e])*2.1*(1-full)).toFixed(2));pups[e].setAttribute('cy',(Math.sin(ang[e])*2.1*(1-full)).toFixed(2));}
+    head.setAttribute('transform','rotate('+(Math.max(-1,Math.min(1,(tx-178)/160))*5*(1-full)).toFixed(1)+' 0 -38)');
+    sciScRaf=requestAnimationFrame(frame);};
+  sciScRaf=requestAnimationFrame(frame);}
+/* rows = [[who, line, face key], ...] as sciSay makes them; done runs when the scene closes. Returns false when it does not play. */
+function sciScene(rows,done){if(sciScOn)return false;try{if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return false;}catch(_){}
+  var el=$('sciScene');if(!el){var css=document.createElement('style');css.textContent=SCI_SC_CSS;document.head.appendChild(css);el=document.createElement('div');el.id='sciScene';el.hidden=true;document.body.appendChild(el);}
+  var cap='';rows=rows||[];for(var i=0;i<rows.length;i++){var r=rows[i];cap+='<div class="ssRow">'+(r[0]?'<i class="ssFace">'+(SCI_FACE[r[2]]||'')+'</i>':'')+'<div>'+(r[0]?'<b></b>':'')+'<span></span></div></div>';}
+  el.innerHTML='<div class="ssArt">'+sciScSvg()+'</div><div class="ssCap">'+cap+'</div><button type="button" id="ssSkip"></button>';
+  var rs=el.querySelectorAll('.ssRow');for(var j=0;j<rows.length;j++){var b=rs[j].querySelector('b');if(b)b.textContent=rows[j][0];rs[j].querySelector('span').textContent=rows[j][0]?'\u201c'+rows[j][1]+'\u201d':rows[j][1];}
+  var sk=el.querySelector('#ssSkip');sk.textContent=t('Skip');sk.addEventListener('click',sciSceneClose);
+  sciScOn=true;sciScDone=done||null;el.className='';el.hidden=false;void el.offsetWidth;el.classList.add('on');try{sfx('sensor');}catch(_){}
+  var at=function(ms,f){sciScTimers.push(setTimeout(function(){if(sciScOn)f();},ms));};
+  at(2400,function(){if(rs[0])rs[0].classList.add('on');});at(6400,function(){for(var k=1;k<rs.length;k++)rs[k].classList.add('on');});
+  at(12700,function(){el.classList.add('out');});at(13200,sciSceneClose);
+  sciScFrame(el,performance.now());return true;}
+function sciSceneDemo(){var take=SCI_SAY.call[0],n=t(SCI_NUM[SCI_FAR]||String(SCI_FAR));return sciScene(take.map(function(x){return [x[0]?t(SCI_WHO[x[0]]):'',t(x[1],n,cap(n)),x[0]];}),null);}
+(function(){if(/[?&]sciscene\b/.test(location.search)){var iv=setInterval(function(){var cv=$('cover');if(cv&&!cv.hidden)return;clearInterval(iv);setTimeout(function(){try{sciSceneDemo();}catch(_){}},900);},300);}})();
 // ---------- the replay recorder and player (v1.134.0). User: "I am thinking we could add a player we put in the code and can watch the moves"
 // and "I think the player needs to be smart enough to play older version of the game".
 // So a replay is NOT the moves run again through the rules (a rule change would make an old game play out differently). It is a record of what
