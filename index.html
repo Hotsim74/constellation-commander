@@ -837,6 +837,10 @@ body.lwatch #board,body.lwatch #acts{pointer-events:none}
 .storyHead{font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bot);margin:14px 0 6px;padding-top:10px;border-top:1px solid var(--line,rgba(255,255,255,.12))}
 /* v1.84: the gate. Until four sectors are held a new player sees no free play: no Launch, no Play a friend; Again and New game lead to the story. */
 body.gated #btnNet,body.gated #netbox,body.gated #btnAgain{display:none!important}
+body.gated #coverStory{opacity:.28;filter:grayscale(.85) brightness(.7);cursor:default;box-shadow:none;text-shadow:none}
+.cvLinks .go{pointer-events:auto;font-size:20px;padding:16px 40px;border-radius:4px;margin-top:0;letter-spacing:.1em;animation:cvPulse 1.8s ease-out infinite}
+body.gated .cvLinks{flex-direction:column;align-items:center;gap:2px}body.gated .cvBtns{order:1;margin-top:10px}body.gated .cvBtns .primary{animation:none}
+body.stage1 #btnSettings{opacity:.3;pointer-events:none} /* v1.155.0 */
 body.gated #coverGo{opacity:.28;filter:grayscale(.85) brightness(.7);cursor:default;box-shadow:none;text-shadow:none} /* v1.86: dark until the first story is played */
 #cover.lit #coverGo{animation:launchLit 2.4s ease-out both}
 @keyframes launchLit{0%{opacity:.28;filter:grayscale(.85) brightness(.7)}40%{opacity:1;filter:grayscale(0) brightness(1.9) drop-shadow(0 0 18px rgba(255,200,90,.9))}100%{opacity:1;filter:none}}
@@ -2222,6 +2226,21 @@ const FR={
 "Close": "Fermer",
 "Press Copy, or select the text and press Ctrl+C.": "Appuyez sur Copier, ou sélectionnez le texte et appuyez sur Ctrl+C.",
 "Skip the talking": "Passer les paroles",
+"Stage 1: the siege drone": "Étape 1 : le drone de siège",
+"Stage 1: build siege drones and take the enemy Command drone.": "Étape 1 : construisez des drones de siège et prenez le drone de commandement ennemi.",
+"Guard! Get over here!": "Garde ! Viens ici !",
+"A guard arrived beside the Bot’s Command drone at {0}.": "Un garde est arrivé à côté du drone de commandement du Bot en {0}.",
+"You took the Command drone. That is how the game is won. Launch and Story are open now.": "Vous avez pris le drone de commandement. C'est ainsi que la partie se gagne. Lancer et Histoire sont ouverts maintenant.",
+"A guard stands beside the Command drone now. While it is there, your siege drones cannot take it. Build a third siege drone.": "Un garde se tient maintenant à côté du drone de commandement. Tant qu'il est là, vos drones de siège ne peuvent pas le prendre. Construisez un troisième drone de siège.",
+"Tap a siege drone.": "Touchez un drone de siège.",
+"Tap a siege drone": "Touchez un drone de siège",
+"Next to the Command drone it can ram the guard.": "À côté du drone de commandement, il peut éperonner le garde.",
+"Slam a siege drone into the guard: walk one next to the enemy Command drone, then press Ram. It costs you that siege drone.": "Lancez un drone de siège contre le garde : amenez-en un à côté du drone de commandement ennemi, puis appuyez sur Éperonner. Vous perdez ce drone de siège.",
+"Ram this guard": "Éperonnez ce garde",
+"The guard is gone. Move a siege drone next to the enemy Command drone.": "Le garde a disparu. Amenez un drone de siège à côté du drone de commandement ennemi.",
+"It moves one square a turn. Walk your siege drones toward the enemy Command drone, and keep away from the asteroids.": "Il avance d'une case par tour. Amenez vos drones de siège vers le drone de commandement ennemi, et restez loin des astéroïdes.",
+"Asteroid: keep away": "Astéroïde : restez loin",
+"Launch and Story open when Training is done. To open them now, untick New player in Settings.": "Lancer et Histoire s'ouvrent quand l'Entraînement est fait. Pour les ouvrir maintenant, décochez Nouveau joueur dans les Réglages.",
 "Skip": "Passer",
 "Tap for sound": "Touchez pour le son",
 "Watch the film": "Voir le film",
@@ -3529,6 +3548,21 @@ const ES={
 "Close": "Cerrar",
 "Press Copy, or select the text and press Ctrl+C.": "Pulsa Copiar, o selecciona el texto y pulsa Ctrl+C.",
 "Skip the talking": "Saltar la charla",
+"Stage 1: the siege drone": "Etapa 1: el dron de asedio",
+"Stage 1: build siege drones and take the enemy Command drone.": "Etapa 1: construye drones de asedio y toma el dron de mando enemigo.",
+"Guard! Get over here!": "¡Guardia! ¡Ven aquí!",
+"A guard arrived beside the Bot’s Command drone at {0}.": "Un guardia llegó junto al dron de mando del Bot en {0}.",
+"You took the Command drone. That is how the game is won. Launch and Story are open now.": "Tomaste el dron de mando. Así se gana la partida. Lanzar e Historia ya están abiertos.",
+"A guard stands beside the Command drone now. While it is there, your siege drones cannot take it. Build a third siege drone.": "Ahora hay un guardia junto al dron de mando. Mientras esté ahí, tus drones de asedio no pueden tomarlo. Construye un tercer dron de asedio.",
+"Tap a siege drone.": "Toca un dron de asedio.",
+"Tap a siege drone": "Toca un dron de asedio",
+"Next to the Command drone it can ram the guard.": "Junto al dron de mando puede embestir al guardia.",
+"Slam a siege drone into the guard: walk one next to the enemy Command drone, then press Ram. It costs you that siege drone.": "Lanza un dron de asedio contra el guardia: lleva uno junto al dron de mando enemigo y pulsa Embestir. Pierdes ese dron de asedio.",
+"Ram this guard": "Embiste a este guardia",
+"The guard is gone. Move a siege drone next to the enemy Command drone.": "El guardia ya no está. Lleva un dron de asedio junto al dron de mando enemigo.",
+"It moves one square a turn. Walk your siege drones toward the enemy Command drone, and keep away from the asteroids.": "Avanza una casilla por turno. Lleva tus drones de asedio hacia el dron de mando enemigo y mantente lejos de los asteroides.",
+"Asteroid: keep away": "Asteroide: mantente lejos",
+"Launch and Story open when Training is done. To open them now, untick New player in Settings.": "Lanzar e Historia se abren cuando el Entrenamiento está hecho. Para abrirlos ahora, desmarca Jugador nuevo en Ajustes.",
 "Skip": "Saltar",
 "Tap for sound": "Toca para el sonido",
 "Watch the film": "Ver la película",
@@ -4044,8 +4078,8 @@ const ES={
 // ================= Constellation Commander, one board =================
 // Rules: see rules.html (second draft, 2026-09-27). One 11x11 board, stars born at the seam row,
 // fog of war, drones born where the shape was made, free rides on their own star color.
-const VERSION='1.154.0';
-const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0','1.150.0','1.150.1','1.151.0','1.152.0','1.153.0','1.153.1','1.153.2']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
+const VERSION='1.155.0';
+const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0','1.150.0','1.150.1','1.151.0','1.152.0','1.153.0','1.153.1','1.153.2','1.154.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
 let simQuiet=false; // true while the bot tries a move on a copy of the board: no sounds, no boss lines, no ratings
 const N=11,KINDS=5,ROCK=9,SEAM=5,YOU=1,BOT=2,MAXP=3,MAXD=9,RANGE=5,WIN_DEFAULT=69,HUNTER_STEPS=2,FUSE=3;
 const KNAME=LANG==='fr'?KNAME_FR:LANG==='es'?KNAME_ES:['red','gold','green','blue','violet'];
@@ -5254,6 +5288,7 @@ function renderActions(){
   if(S&&S.tut){const c=coach();if(c&&c.btn){const bt=$('acts').querySelector(`button[data-a="${c.btn}"]`);if(bt)bt.classList.add('callbtn');}} // the buttons were just rebuilt: put the coach's pulse back
   /* v1.116.0: in a lesson the panel, the blurbs and the arrow on the button follow every tap. Before, they were redrawn only by renderAll, so
      after "Tap your scout" the lesson kept saying it while the player looked for what to press next. */
+  document.body.classList.toggle('stage1',!!(S&&S.lesson&&S.lesson.id==='stage1')); /* v1.155.0: Settings is dark in Stage 1 */
   if(S&&S.lesson&&typeof lessonGuide==='function')lessonGuide();
 }
 $('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const a=b.dataset.a;if(rockWait&&a!=='rock'&&a!=='cancel'){rockPopClose();rockDone();return;}const sd=sel&&sel.id?S.drones.find(x=>x.id===sel.id):null;
@@ -5700,11 +5735,11 @@ $('askYes').addEventListener('click',()=>{if(askDone)askDone($('askIn').hidden?t
 $('btnNew').addEventListener('click',async()=>{if(typeof RP!=='undefined'&&RP)return;
   if(busy){const now=Date.now();if(busyTap&&now-busyTap>12000&&now-busyTap<120000){if(!(await askCard(t('The game is still in the middle of a move. Start a new game anyway?'),t('New game'),t('Keep waiting'))))return;busyTap=0;busy=false;sel=null;mode=null;newGame();return;}
     if(!busyTap||now-busyTap>=120000)busyTap=now;setStatus(t('A move is still being made. Try New game again in a moment.'));return;}
-  busyTap=0;if(storyGate()){openStoryMap();return;} /* v1.84: a new player's New game is the story map */
+  busyTap=0;if(storyGate()){lessonStart('stage1');return;} /* v1.84: a new player's New game is the story map */
   if(online&&net){if(await askCard(quitCounts()?t('Leave the match? An unfinished match counts as a loss.'):t('Leave the match? Fewer than 7 turns were played, so it does not count as a loss.'),t('Leave'),t('Stay')))netLeave();return;}
   if(S&&!S.over&&S.turnNo>2&&!(await askCard(quitCounts()?t('Start a new game? This one counts as a loss.'):t('Start a new game? Fewer than 7 turns were played, so this one does not count as a loss.'),t('New game'),t('Keep playing'))))return;
   if(busy)return;if(quitCounts()){gameOver(BOT,t('The game was abandoned.'));}newGame();});
-$('btnAgain').addEventListener('click',()=>{if(online&&net)netLeave();else if(storyGate())openStoryMap();else newGame();});
+$('btnAgain').addEventListener('click',()=>{if(online&&net)netLeave();else if(storyGate())lessonStart('stage1');else newGame();});
 $('btnTut').addEventListener('click',()=>{if(busy)return;$('setup').classList.remove('open');newGame({tut:true});});
 $('btnHow').addEventListener('click',()=>{$('intro').hidden=false;});
 $('introGo').addEventListener('click',()=>{$('intro').hidden=true;try{localStorage.setItem('cc1_intro','1');}catch(_){}if(!S)newGame();});
@@ -5752,13 +5787,13 @@ let setPopLaid=false;
 function setPop(laid){const p=$('setpop');if(!p)return;setPopLaid=!!laid;const mid=!laid&&quitCounts();$('setpopH').textContent=laid?t('New setting is on'):t('Press New game');
   $('setpopP').textContent=laid?t('No move had been made yet, so the board was laid out again with your new setting.'):t('Press New game for the new setting to take effect. The game on the board keeps the settings it began with.');
   const l=$('setpopL');l.hidden=!mid;l.textContent=mid?t('Starting a new game now counts this one as a loss.'):'';
-  $('setpopGo').textContent=laid?t('OK'):storyGate()?t('Story map'):t('New game now');$('setpopNo').textContent=t('Keep playing');$('setpopNo').hidden=!!laid;p.hidden=false;}
+  $('setpopGo').textContent=laid?t('OK'):storyGate()?t('Training'):t('New game now');$('setpopNo').textContent=t('Keep playing');$('setpopNo').hidden=!!laid;p.hidden=false;}
 $('setup').addEventListener('change',e=>{const id=e.target&&e.target.id;if(!NEWGAME_ONLY.includes(id)||!S||S.lesson)return;
   if(online&&net){setStatus(t('That setting starts with the next game.'));return;}
   if(!S.over&&!S.turnNo&&!S.story&&!S.tut&&!busy){newGame({auto:1});setStatus(t('New game laid out with your settings.'));setPop(true);return;}
   setPop(false);});
 $('setpopNo').addEventListener('click',()=>{$('setpop').hidden=true;});
-$('setpopGo').addEventListener('click',()=>{$('setpop').hidden=true;setAsked=false;if(setPopLaid){setPopLaid=false;return;}if(busy){const l=$('setpopL');l.hidden=false;l.textContent=t('A move is still being made. Try New game again in a moment.');$('setpop').hidden=false;return;} /* v1.144.1: it used to close the card and do nothing */$('setup').classList.remove('open');if(storyGate()){openStoryMap();return;}if(quitCounts())gameOver(BOT,t('The game was abandoned.'));newGame();});
+$('setpopGo').addEventListener('click',()=>{$('setpop').hidden=true;setAsked=false;if(setPopLaid){setPopLaid=false;return;}if(busy){const l=$('setpopL');l.hidden=false;l.textContent=t('A move is still being made. Try New game again in a moment.');$('setpop').hidden=false;return;} /* v1.144.1: it used to close the card and do nothing */$('setup').classList.remove('open');if(storyGate()){lessonStart('stage1');return;}if(quitCounts())gameOver(BOT,t('The game was abandoned.'));newGame();});
 $('btnSettings').addEventListener('click',()=>{setAsked=false;$('inHint').checked=hintOn();});
 $('inHint').addEventListener('change',()=>{try{localStorage.setItem('cc_hint',$('inHint').checked?'1':'0');}catch(_){}hintAt=Date.now();hintShow=null;if(S)renderBoard();});$('inHint').checked=hintOn();$('btnNew').addEventListener('click',()=>{setAsked=false;});
 $('inMoves').addEventListener('change',()=>{if(S&&!S.over&&!S.lesson&&!S.tut&&!(online&&net)){S.moveCap=moveCapPref();save();renderSide();}}); /* v1.126.0: the game on the board takes the new limit too */
@@ -5771,7 +5806,7 @@ $('inLang').value=LANG;
 function setLang(l){if(l===LANG)return;try{localStorage.setItem('cc_lang',l);}catch(_){}if(S)save();location.reload();}
 $('inLang').addEventListener('change',()=>setLang($('inLang').value));
 for(const b of document.querySelectorAll('#cover [data-lang]')){b.classList.toggle('on',b.dataset.lang===LANG);b.addEventListener('click',()=>setLang(b.dataset.lang));}
-$('coverGo').addEventListener('click',()=>{if(storyGate()){$('coverSay').textContent=t('Launch opens when the first story is won. To open it now, untick New player in Settings.');return;} /* v1.144.1: the dark button said nothing */teleAsk(()=>{welcomeSay();$('cover').hidden=true;$('cvFleet').innerHTML='';});}); /* v1.94: the play-notes waiver first, once */ /* v1.70: the hidden cover's drone defs must not shadow the board's (a gradient inside display:none paints black) */
+$('coverGo').addEventListener('click',()=>{if(storyGate()){$('coverSay').textContent=t('Launch and Story open when Training is done. To open them now, untick New player in Settings.');return;} /* v1.144.1: the dark button said nothing */teleAsk(()=>{welcomeSay();$('cover').hidden=true;$('cvFleet').innerHTML='';});}); /* v1.94: the play-notes waiver first, once */ /* v1.70: the hidden cover's drone defs must not shadow the board's (a gradient inside display:none paints black) */
 showCover();
 /* v1.101.2 (user: set skill 90, a new version loaded, it was back at 10). Bot skill, the land needed, fog and timers lived only in the game in
    progress; a new version drops an unfinished game, so they fell back to the page's defaults. They are kept on their own now, and a story
@@ -6142,9 +6177,11 @@ const SECTORS=[
   pts:[[10,30],[30,35],[48,45],[62,42],[80,45],[78,70],[58,72]],lines:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]}];
 // ----- v1.82: the fleet ladder. One ship joins per sector, in this order; the ninth sector plays with everything.
 const LADDER=['C','G','S','H','W','X','B','T'];
-function storyAllow(id){const i=SECTORS.findIndex(s=>s.id===id);if(i<0)return null;return i>=LADDER.length-1?LADDER.slice():LADDER.slice(0,i+1);}
+function storyAllow(id){return null;} /* v1.155.0 (the user, 2026-12-25: "it is not going to do any learning in the story. We are going to have them start with a normal start in story and be able to build everything"): the fleet ladder is off; the old rule is kept below, unused */
+function storyAllowOld(id){const i=SECTORS.findIndex(s=>s.id===id);if(i<0)return null;return i>=LADDER.length-1?LADDER.slice():LADDER.slice(0,i+1);}
 function storyJoins(letter){const i=LADDER.indexOf(letter);return i>=0&&SECTORS[i]?t(SECTORS[i].name):'';} /* v1.88: which sector a locked ship joins in */
-function storyIntro(id){const i=SECTORS.findIndex(s=>s.id===id);return i>=0&&i<LADDER.length?LADDER[i]:null;}
+function storyIntro(id){return null;}
+function storyIntroOld(id){const i=SECTORS.findIndex(s=>s.id===id);return i>=0&&i<LADDER.length?LADDER[i]:null;}
 function introLabel(id){if(storyHard(id))return t('thinks ahead');const k=storyIntro(id);const base=k==='C'?t('scouts only'):k?cap(TNAME[k]):t('full fleet');return storyAhead(id)?base+', '+t('thinks ahead'):base;}
 function briefShip(sec){const k=storyIntro(sec.id);let who,text,art;const fake=kind=>droneHTML({side:YOU,kind,colors:[0],power:1,claims:2});
   if(sec.hard){$('briefShipWho').textContent=t('Second run');$('briefShipArt').innerHTML=fake('M');$('briefShipText').textContent=t('The same fleet on both sides, from the first turn. This boss plays its best move every turn and looks one move ahead before it chooses. Nothing is held back.');$('briefShip').hidden=false;return;}
@@ -6156,14 +6193,16 @@ function briefShip(sec){const k=storyIntro(sec.id);let who,text,art;const fake=k
 // ----- v1.84: the gate. A new player (flag cc_gate, set on a first open from this version on) has only the coached game
 // and the story until FREE_AFTER sectors are held; then Launch, New game and Play a friend open. Players from before keep everything.
 const FREE_AFTER=9; /* v1.86: the whole first story (user: Launch stays dark till the first story is played) */
-function storyGate(){let g=false;try{g=localStorage.getItem('cc_gate')==='1';}catch(_){}return g&&SECTORS.filter(s=>story.won[s.id]).length<FREE_AFTER;}
+/* v1.155.0: the lock is now Training, not the story: for a new player (cc_gate) Launch and Story are dark until Stage 1 is done (cc_stage1), and the Training button is the big one */
+function stage1Done(){try{return localStorage.getItem('cc_stage1')==='1';}catch(_){return false;}}
+function storyGate(){let g=false;try{g=localStorage.getItem('cc_gate')==='1';}catch(_){}return g&&!stage1Done();}
 // v1.86: the first Launch after the gate opens: Dispatch says hello, once.
 // v1.123.0 (user: "taking out the I see you know how to play. and just play Welcome Commander when they hit the story or launch button"): the
 // line is now "Welcome, Commander.", a new take in the same Dispatch voice (story/dispatch-welcome2.mp3; a new name so no browser plays the
 // old one from its cache). The old file stays in the story folder.
 function welcomeDue(){let g=false,w=false;try{g=localStorage.getItem('cc_gate')==='1';w=localStorage.getItem('cc_welcomed')==='1';}catch(_){}return g&&!w&&!storyGate();}
 function welcomeSay(){if(storyGate())return false;const due=welcomeDue();if(due){try{localStorage.setItem('cc_welcomed','1');}catch(_){}}storyPlayUrl('story/dispatch-welcome2.mp3');return due;} /* v1.88: says hello on every Launch and Story tap from the cover (user); the lit cover text still shows once */
-function storyGateApply(){document.body.classList.toggle('gated',storyGate());try{const g=$('inGate');if(g)g.checked=localStorage.getItem('cc_gate')==='1';}catch(_){} /* v1.144.1: on a first visit the flag is set after the box was read, so the box showed unticked while the lock was on */const w=welcomeDue();if(w)$('coverSay').textContent=t('Welcome, Commander.');$('cover').classList.toggle('lit',w);}
+function storyGateApply(){document.body.classList.toggle('gated',storyGate());{const b=$('coverTrain'),g=storyGate();if(b){b.classList.toggle('go',g);b.classList.toggle('primary',g);b.classList.toggle('cvFilm',!g);}}try{const g=$('inGate');if(g)g.checked=localStorage.getItem('cc_gate')==='1';}catch(_){} /* v1.144.1: on a first visit the flag is set after the box was read, so the box showed unticked while the lock was on */const w=welcomeDue();if(w)$('coverSay').textContent=t('Welcome, Commander.');$('cover').classList.toggle('lit',w);}
 // ----- v1.85: Story 2. The same nine bosses, the full fleet from the first turn, no softening, and they look a move ahead.
 // Each borrows its first-run boss's name, title, barks, sky and bark voices (bark:); brief, brag, win and lose are its own.
 const SECTORS2=[
@@ -6326,12 +6365,12 @@ $('briefText').addEventListener('click',()=>{if(typeDone)typeDone();});$('briefB
 $('btnStoryNext').addEventListener('click',()=>{const n=storyNext();if(n)openBrief(n);});
 $('btnStoryRetry').addEventListener('click',()=>{const sec=secById(S.story);if(sec)openBrief(sec);});
 $('btnStoryMap').addEventListener('click',openStoryMap);
-$('coverStory').addEventListener('click',()=>{teleAsk(()=>{welcomeSay();openStoryMap();});});$('btnStory').addEventListener('click',openStoryMap);
+$('coverStory').addEventListener('click',()=>{if(storyGate()){$('coverSay').textContent=t('Launch and Story open when Training is done. To open them now, untick New player in Settings.');return;}teleAsk(()=>{welcomeSay();openStoryMap();});});$('btnStory').addEventListener('click',openStoryMap);
 $('inSound').addEventListener('change',()=>{try{localStorage.setItem('cc_sound',$('inSound').checked?'1':'0');}catch(_){}});
 $('inSound').checked=soundOn();
 // v1.86.1: the gate is a switch in Settings too, so any phone can see it. Off while the story is unfinished: Dispatch's welcome plays as the confirmation.
 $('inGate').checked=(()=>{try{return localStorage.getItem('cc_gate')==='1';}catch(_){return false;}})();
-$('inGate').addEventListener('change',()=>{const on=$('inGate').checked;try{if(on){localStorage.setItem('cc_gate','1');localStorage.removeItem('cc_welcomed');}else{localStorage.removeItem('cc_gate');localStorage.setItem('cc_welcomed','1');}}catch(_){}storyGateApply();if(!on)storyPlayUrl('story/dispatch-welcome2.mp3');});
+$('inGate').addEventListener('change',()=>{const on=$('inGate').checked;try{if(on){localStorage.setItem('cc_gate','1');localStorage.removeItem('cc_welcomed');localStorage.removeItem('cc_stage1');}else{localStorage.removeItem('cc_gate');localStorage.setItem('cc_welcomed','1');}}catch(_){}storyGateApply();if(!on)storyPlayUrl('story/dispatch-welcome2.mp3');});
 /* v1.144.0: THE CASINO. LUCKY LADDER, from the user's own board game (the 2009 board had a casino corner; Lucky Ladder was his second, more
    involved casino game, and he wrote it as a program in 2025: source\repos\Lucky Ladder). His words, 2026-11-28: "We could put the Lucky
    ladder in the game. bet some of your claimed land. To get a 3 hunter with 2 missiles. or a 3 guard. The Opponent can bet against you with
@@ -7165,7 +7204,7 @@ function filmOpen(){const v=$('filmV'),f=$('film');if(!v||!f||filmOn)return;film
 // player who goes their own way is still told the next useful thing. A game in progress is put aside (cc1_hold) and comes back afterwards.
 const LESSON_SIDE={L:{a:[9,3],b:[8,3],home:[9,4],foe:[6,3],up:[8,3],up2:[7,2]},R:{a:[9,7],b:[8,7],home:[9,6],foe:[6,7],up:[8,7],up2:[7,8]}}; /* up2: where it stands for its second claim */
 const LESSON_LIST=['scout','command','guard','raider','hunter','warp','siege','bomb','field','asteroid']; /* v1.120.0: in the order a new player meets the drones: the fleet they start with first */
-const LESSON_INFO={scout:{title:'The scout',line:'The scout: make one, load it, shoot, claim.'},warp:{title:'The warp drone',line:'The warp drone: jump anywhere, take the 3 × 3.'},hunter:{title:'The hunter',line:'The hunter: two missiles at once, reloaded from wrecks.'},siege:{title:'The siege drone',line:'The siege drone: slow, hard to stop, and it wins at the Command drone.'},field:{title:'The siege field',line:'The siege field: a bomb on a siege drone slows the enemy in a 3 × 3.'},bomb:{title:'The bomb',line:'The bomb: three turns on the fuse, then it clears its row and its column.'},guard:{title:'The guard',line:'The guard: it takes what stands on your land, and it blocks a siege.'},raider:{title:'The raider',line:'The raider: it slides along a diagonal and takes what it lands on.'},command:{title:'The Command drone',line:'The Command drone: your missiles, your turrets, and the one drone you cannot lose.'},asteroid:{title:'Asteroids',line:'Asteroids: they block, they drift, and they can be thrown.'}};
+const LESSON_INFO={stage1:{title:'Stage 1: the siege drone',line:'Stage 1: build siege drones and take the enemy Command drone.'},scout:{title:'The scout',line:'The scout: make one, load it, shoot, claim.'},warp:{title:'The warp drone',line:'The warp drone: jump anywhere, take the 3 × 3.'},hunter:{title:'The hunter',line:'The hunter: two missiles at once, reloaded from wrecks.'},siege:{title:'The siege drone',line:'The siege drone: slow, hard to stop, and it wins at the Command drone.'},field:{title:'The siege field',line:'The siege field: a bomb on a siege drone slows the enemy in a 3 × 3.'},bomb:{title:'The bomb',line:'The bomb: three turns on the fuse, then it clears its row and its column.'},guard:{title:'The guard',line:'The guard: it takes what stands on your land, and it blocks a siege.'},raider:{title:'The raider',line:'The raider: it slides along a diagonal and takes what it lands on.'},command:{title:'The Command drone',line:'The Command drone: your missiles, your turrets, and the one drone you cannot lose.'},asteroid:{title:'Asteroids',line:'Asteroids: they block, they drift, and they can be thrown.'}};
 /* the asteroid lesson (v1.123.0). Four things: they are there from the start, more on the stronger player's side (the handicap); a missile
    cannot pass one; they drift a square toward whoever clears 8 stars on their own side in one turn; and one can be thrown.
    a, b: an up-and-down swap that closes two lines of 4 at once, one in each row: 8 stars, the fewest that make the asteroids drift. (No single
@@ -7266,7 +7305,7 @@ function lessonLayField(){S.missiles={1:0,2:0};S.jam=true;S.fields=[];S.lesson.m
   S.drones=[mk(YOU,N-1,5,'M',0),mk(BOT,0,5,'M',0)];
   for(const s of ['L','R']){const P=FIELD_SIDE[s],x=mk(YOU,P.siege[0],P.siege[1],'X',3),b=mk(YOU,P.bomb[0],P.bomb[1],'B',1);if(s==='R')b.fuse=FUSE+2;S.drones.push(x,b);S.lesson.ids[s]={x:x.id,b:b.id};
     S.drones.push(mk(BOT,P.foes[0][0],P.foes[0][1],'S',0,0),mk(BOT,P.foes[1][0],P.foes[1][1],'C',2),mk(BOT,P.foes[2][0],P.foes[2][1],'H',4));}}
-function lessonMoveOk(d,r,c){if(!S||!S.lesson||S.lesson.id!=='field'||S.lesson.phase!=='do'||S.lesson.done)return true;const I=S.lesson.ids&&S.lesson.ids.R;if(!I)return true;const o=droneAt(r,c);return d.id===I.b&&!!o&&o.id===I.x;}
+function lessonMoveOk(d,r,c){if(S&&S.lesson&&S.lesson.id==='stage1'&&!S.lesson.done)return stage1MoveOk(); /* v1.155.0 */if(!S||!S.lesson||S.lesson.id!=='field'||S.lesson.phase!=='do'||S.lesson.done)return true;const I=S.lesson.ids&&S.lesson.ids.R;if(!I)return true;const o=droneAt(r,c);return d.id===I.b&&!!o&&o.id===I.x;}
 function lessonLayGuard(){S.missiles={1:0,2:0};
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(isCmd(r,c)||isWall(r,c))continue;S.grid[r][c]=+GUARD_GRID[r][c];}
   for(let r=8;r<N;r++)for(let c=1;c<=9;c++)S.own[key(r,c)]=YOU;
@@ -7288,6 +7327,7 @@ function lessonLayAsteroid(){S.missiles={1:0,2:0};S.throws={1:2,2:0};
   for(const P of [AST_SIDE.L,AST_SIDE.R]){S.drones.push(mk(BOT,P.victim[0],P.victim[1],'C',2));
     for(const [dr,dc] of [[-1,-1],[-1,1],[0,0],[1,-1],[1,1]])S.drones.push(dr||dc?mk(BOT,P.aim[0]+dr,P.aim[1]+dc,'C',3):mk(BOT,P.aim[0],P.aim[1],'S',0,0));}}
 function lessonLay(id){S.lesson={id,phase:'watch',w:0,demoId:0,done:false};S.jam=false;S.wclean=false;S.moveCap=0; /* v1.114.0: the lessons do not teach clearing wrecks */S.skill=0;S.timers=false;S.fog=0;S.story=null;S.asteroids={1:0,2:0};S.missiles={1:2,2:0};S.throws={1:0,2:0};S.tut=false;
+  if(id==='stage1'){stage1Lay();return;} /* v1.155.0: one/stage1.js */
   if(id==='warp'){lessonLayWarp();return;}
   if(id==='hunter'){lessonLayHunter();return;}
   if(id==='siege'){lessonLaySiege();return;}
@@ -7306,7 +7346,7 @@ function lessonLay(id){S.lesson={id,phase:'watch',w:0,demoId:0,done:false};S.jam
 /* A match-3 board always holds other swaps that pay. In a lesson only the marked one is taken, and once the scout is made the stars stay put,
    so nothing else appears on the board to explain. The game's own demonstration (phase watch) is not held to this. */
 function lessonWarpOk(r,c){if(!S||!S.lesson||S.lesson.id!=='warp'||S.lesson.phase!=='do')return true;const T=WARP_SIDE.R.t;return r===T[0]&&c===T[1];} /* in its lesson the player's warp goes to the marked square */
-function lessonSwapOk(a,b){if(!S||!S.lesson||S.lesson.phase!=='do')return true;if(S.lesson.id==='command'||S.lesson.id==='field')return false;if(S.lesson.id==='asteroid'){if(S.lesson.made)return false;const P=AST_SIDE.R,eq=(p,q)=>p[0]===q[0]&&p[1]===q[1];return (eq(a,P.a)&&eq(b,P.b))||(eq(a,P.b)&&eq(b,P.a));}const id=S.lesson.id,kind=id==='warp'?'W':id==='hunter'?'H':id==='siege'?'X':id==='bomb'?'B':id==='guard'?'G':id==='raider'?'S':'C';
+function lessonSwapOk(a,b){if(!S||!S.lesson||S.lesson.phase!=='do')return true;if(S.lesson.id==='stage1')return stage1SwapOk(a,b);if(S.lesson.id==='command'||S.lesson.id==='field')return false;if(S.lesson.id==='asteroid'){if(S.lesson.made)return false;const P=AST_SIDE.R,eq=(p,q)=>p[0]===q[0]&&p[1]===q[1];return (eq(a,P.a)&&eq(b,P.b))||(eq(a,P.b)&&eq(b,P.a));}const id=S.lesson.id,kind=id==='warp'?'W':id==='hunter'?'H':id==='siege'?'X':id==='bomb'?'B':id==='guard'?'G':id==='raider'?'S':'C';
   if(S.lesson.made||dronesOf(YOU).some(x=>x.kind===kind&&x.id!==S.lesson.demoId))return false;
   const P=(id==='warp'?WARP_SIDE:id==='hunter'?HUNT_SIDE:id==='siege'?SIEGE_SIDE:id==='bomb'?BOMB_SIDE:id==='guard'?GUARD_SIDE:id==='raider'?RAIDER_SIDE:LESSON_SIDE).R,same=(p,q)=>p[0]===q[0]&&p[1]===q[1];return (same(a,P.a)&&same(b,P.b))||(same(a,P.b)&&same(b,P.a));}
 function lessonScout(){if(!S||!S.lesson)return null;return dronesOf(YOU).filter(d=>d.kind==='C'&&d.id!==S.lesson.demoId).sort((a,b)=>b.id-a.id)[0]||null;}
@@ -7557,7 +7597,7 @@ function lessonCoachAsteroid(){const Ls=S.lesson,lit=new Set();
   if(!Ls.made){const B=build(P,t('Swap these two'));return L(D,t('Swap the two marked stars.'),t('Two lines of 4 at once clear 8 stars, and 8 in one turn make the asteroids drift.'),B.cells,B.calls,null,B.arrows);}
   if(mode==='rock')return L(D,t('Tap the marked square: the middle of the 3 × 3.'),t('It lands on one of the nine squares, by chance.'),[P.aim],[{at:P.aim,label:t('Tap here')}]);
   return L(D,t('Press Throw an asteroid, at the bottom of the screen.'),t('The asteroids drifted, and one rolled over the enemy scout. Now throw one.'),up(P.victim)?[]:[P.victim],up(P.victim)?[]:[{at:P.victim,label:t('Rolled over: destroyed')}],'rock');}
-function lessonCoach(){if(!S||!S.lesson)return null;if(S.lesson.id==='asteroid')return lessonCoachAsteroid();if(S.lesson.id==='command')return lessonCoachCommand();if(S.lesson.id==='raider')return lessonCoachRaider();if(S.lesson.id==='guard')return lessonCoachGuard();if(S.lesson.id==='bomb')return lessonCoachBomb();if(S.lesson.id==='field')return lessonCoachField();if(S.lesson.id==='warp')return lessonCoachWarp();if(S.lesson.id==='hunter')return lessonCoachHunter();if(S.lesson.id==='siege')return lessonCoachSiege();const Ls=S.lesson,lit=new Set();
+function lessonCoach(){if(!S||!S.lesson)return null;if(S.lesson.id==='stage1')return stage1Coach();if(S.lesson.id==='asteroid')return lessonCoachAsteroid();if(S.lesson.id==='command')return lessonCoachCommand();if(S.lesson.id==='raider')return lessonCoachRaider();if(S.lesson.id==='guard')return lessonCoachGuard();if(S.lesson.id==='bomb')return lessonCoachBomb();if(S.lesson.id==='field')return lessonCoachField();if(S.lesson.id==='warp')return lessonCoachWarp();if(S.lesson.id==='hunter')return lessonCoachHunter();if(S.lesson.id==='siege')return lessonCoachSiege();const Ls=S.lesson,lit=new Set();
   /* v1.104.0 (user: more explanation, "wrote in blurbs and arrows", "like you are explaining this to a busy adult with stuff going on and half
      paying attention"). The telling is on the board now: one or two short blurbs a step, each with an arrow to the very thing it is about (the
      stars, the Command drone, the missile on the scout's corner, the land). The panel above says the same in one plain sentence.
@@ -7783,7 +7823,7 @@ async function lessonDemoAsteroid(){const gid=S.gid,P=AST_SIDE.L;const here=()=>
     await say(7,5200);if(!here())return;
     await say(8,2000);if(!here())return;S.lesson.phase='do';sel=null;mode=null;}
   finally{lessonLock(false);if(S&&S.lesson&&S.gid===gid){save();renderAll();}}}
-async function lessonDemo(){if(S.lesson.id==='asteroid')return lessonDemoAsteroid();if(S.lesson.id==='command')return lessonDemoCommand();if(S.lesson.id==='raider')return lessonDemoRaider();if(S.lesson.id==='guard')return lessonDemoGuard();if(S.lesson.id==='bomb')return lessonDemoBomb();if(S.lesson.id==='field')return lessonDemoField();if(S.lesson.id==='warp')return lessonDemoWarp();if(S.lesson.id==='hunter')return lessonDemoHunter();if(S.lesson.id==='siege')return lessonDemoSiege();const gid=S.gid,P=LESSON_SIDE.L;const here=()=>S&&S.lesson&&S.gid===gid&&S.lesson.phase==='watch';
+async function lessonDemo(){if(S.lesson.id==='stage1')return stage1Begin(); /* v1.155.0: no watch part */if(S.lesson.id==='asteroid')return lessonDemoAsteroid();if(S.lesson.id==='command')return lessonDemoCommand();if(S.lesson.id==='raider')return lessonDemoRaider();if(S.lesson.id==='guard')return lessonDemoGuard();if(S.lesson.id==='bomb')return lessonDemoBomb();if(S.lesson.id==='field')return lessonDemoField();if(S.lesson.id==='warp')return lessonDemoWarp();if(S.lesson.id==='hunter')return lessonDemoHunter();if(S.lesson.id==='siege')return lessonDemoSiege();const gid=S.gid,P=LESSON_SIDE.L;const here=()=>S&&S.lesson&&S.gid===gid&&S.lesson.phase==='watch';
   const say=async(w,ms)=>{S.lesson.w=w;renderAll();await lessonNap(ms);};
   lessonLock(true);
   try{await say(0,3600);if(!here())return;await humanSwap(P.a,P.b);if(!here())return;
@@ -7809,13 +7849,89 @@ function lessonStart(id){try{if(typeof teleLessonOut==='function')teleLessonOut(
   newGame({lesson:id});S.log=[];note(t('Lesson')+': '+t((LESSON_INFO[id]||LESSON_INFO.scout).title)+'.');renderAll();lessonDemo();}
 /* the lesson list: Training on the start screen opens it; a lesson already finished carries a tick */
 function lessonPick(){const pk=$('lessonPick'),ls=$('lessonList');if(!pk||!ls){lessonStart(LESSON_LIST[0]);return;}const done=lessonDone();ls.innerHTML='';
-  LESSON_LIST.forEach((id,n)=>{const bt=document.createElement('button');bt.type='button';bt.className=done.includes(id)?'':'primary';bt.textContent=(n+1)+'. '+t(LESSON_INFO[id].title)+(done.includes(id)?' ✓':'');bt.addEventListener('click',()=>lessonStart(id));ls.appendChild(bt);});
+  ['stage1'].concat(LESSON_LIST).forEach((id,n)=>{const bt=document.createElement('button');bt.type='button';bt.className=done.includes(id)?'':'primary';bt.textContent=(n?n+'. ':'')+t(LESSON_INFO[id].title)+(done.includes(id)?' ✓':'');bt.addEventListener('click',()=>lessonStart(id));ls.appendChild(bt);});
   pk.hidden=false;}
 function lessonLeave(){try{if(typeof teleLessonOut==='function')teleLessonOut();}catch(_){}lessonLock(false);{const l=$('land1');if(l)l.classList.remove('lpoint');}let held=null;try{const s=localStorage.getItem('cc1_hold');if(s){held=JSON.parse(s);localStorage.removeItem('cc1_hold');}}catch(_){}
   if(held&&held.grid&&held.grid.length===N){S=held;sel=null;mode=null;pending=null;aimList=[];save();renderAll();}else newGame({auto:1});}
-(()=>{const b=$('coverTrain');if(b)b.addEventListener('click',lessonPick);
+(()=>{const b=$('coverTrain');if(b)b.addEventListener('click',()=>{if(storyGate())lessonStart('stage1');else lessonPick();}); /* v1.155.0: a new player's Training is Stage 1 */
   const pk=$('lessonPick');if(pk){$('lessonPickClose').addEventListener('click',()=>{pk.hidden=true;});pk.addEventListener('click',e=>{if(e.target===pk)pk.hidden=true;});}
   if(S&&S.lesson)lessonLeave();})(); /* a page reloaded in the middle of a lesson goes back to the game that was put aside, or a fresh one */
+// ---------- Stage 1 (v1.155.0). The user, 2026-12-25: "The story scares people away who don't know how to play the game. So we are going to
+// have the story and launch button blacked out till they do the training. We should have that button for training be bigger for new players
+// at the start. Then the launch button will light up. And start them at stage 1. No story just a command drone and a seige x drone and a
+// move waiting for them to build a second seige x drone in the middle. They have to make that move for there move 1. Then they need voiced
+// instructions on what to do with those 2 drones. And to stay away from the asteroids. The settings will be blacked out for this stage, and
+// this is going to be very scripted. When one of the players seige x drones gets close to the bot command drone. The bot calls for a guard.
+// Which shows up and stays by the side of the bot command drone. So you have to move a 3rd seige x drone. Which the game will show the
+// player the move then the game will tell the player to slam the seige x drone into the guard to destroy it. Then the other seige x drones
+// move in and take the bots command drone."
+// Built on the lessons (one/lesson.js): the lesson id is 'stage1', it has no watch part, the bot only passes, and no game ends. The stars
+// are the siege lesson's board, which was already checked: its left swap builds the second siege drone, its right swap the third.
+// S.lesson.step: swap1 (the marked swap is the only move allowed) -> walk (siege drones move freely, stars stay put) -> call (a siege drone
+// is within STAGE1_NEAR squares of the bot's Command drone: the bot's line, then a guard beside the Command drone, on the side the siege
+// drone came from) -> swap3 (only the second marked swap) -> ram -> take -> done (cc_stage1 is set: Launch and Story open).
+// The voice: train/s1-1.mp3 to s1-6.mp3 and s1-guard.mp3, English only, each said once, with Sound on. The same words are on the panel.
+// CLAUDE'S CHOICES, his to change: the bot's Command drone stands at f8 so the walk is short; "close" is two squares; four asteroids, two
+// of them in the middle lane; the siege drones may walk anywhere, only the swaps are fixed; the stage ends on the lesson's Finish buttons.
+// Functions and var only, like the other late parts of the script.
+var STAGE1_CMD=[3,5],STAGE1_ROCKS=[[7,5],[6,5],[5,0],[5,10]],STAGE1_NEAR=2;
+function stage1Lay(){S.missiles={1:0,2:0};
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++){if(isCmd(r,c)||isWall(r,c))continue;S.grid[r][c]=(r*2+c)%5;}
+  var put=function(r,c,v){S.grid[r][c]=v;};
+  [[7,1],[7,2],[7,4],[8,3],[9,3],[6,3]].forEach(function(p){put(p[0],p[1],1);});put(8,5,2); /* left: gold, as in lessonLaySiege */
+  [[7,9],[7,8],[7,6],[8,7],[9,7],[6,7]].forEach(function(p){put(p[0],p[1],3);});put(5,8,0); /* right: blue */
+  STAGE1_ROCKS.forEach(function(p){put(p[0],p[1],ROCK);});
+  S.drones=[mk(YOU,N-1,5,'M',0),mk(YOU,N-1,6,'X',0),mk(BOT,STAGE1_CMD[0],STAGE1_CMD[1],'M',0)];
+  S.lesson.phase='do';S.lesson.step='swap1';}
+function stage1Voice(n){var Ls=S&&S.lesson;if(!Ls||Ls.id!=='stage1')return;Ls.said=Ls.said||{};if(Ls.said[n])return;Ls.said[n]=1;try{if(LANG==='en')storyPlayUrl('train/s1-'+n+'.mp3');}catch(_){}}
+function stage1Begin(){S.lesson.phase='do';sel=null;mode=null;try{$('setup').classList.remove('open');}catch(_){}stage1Voice(1);save();renderAll();}
+function stage1SwapOk(a,b){var Ls=S.lesson,P=Ls.step==='swap1'?SIEGE_SIDE.L:Ls.step==='swap3'?SIEGE_SIDE.R:null;if(!P)return false;
+  var same=function(p,q){return p[0]===q[0]&&p[1]===q[1];};return (same(a,P.a)&&same(b,P.b))||(same(a,P.b)&&same(b,P.a));}
+function stage1MoveOk(){var s=S.lesson.step;return s==='walk'||s==='ram'||s==='take';}
+/* the bot's call: waits for the player's turn, says the line, then the guard stands beside the Command drone */
+async function stage1Call(){var gid=S.gid,here=function(){return S&&S.lesson&&S.lesson.id==='stage1'&&S.gid===gid&&S.lesson.step==='call';};
+  await lessonNap(60); /* never from inside the drawing that noticed it */
+  for(var i=0;i<200&&here()&&(busy||S.turn!==YOU);i++)await lessonNap(100);if(!here())return;
+  lessonLock(true);
+  try{var m=cmdOf(BOT);if(!m)return;var xs=dronesOf(YOU).filter(function(d){return d.kind==='X';}),dd=function(x){return Math.max(Math.abs(x.r-m.r),Math.abs(x.c-m.c));};xs.sort(function(a,b){return dd(a)-dd(b);});
+    try{barkBubble(t('Bot'),t('Guard! Get over here!'));}catch(_){}try{if(LANG==='en')storyPlayUrl('train/s1-guard.mp3');}catch(_){}
+    sel=null;mode=null;renderAll();await lessonNap(2200);if(!here())return;
+    var side=xs[0]&&xs[0].c>m.c?1:-1,at=null,ok=function(r,c){return inb(r,c)&&!solid(r,c)&&!droneAt(r,c);};
+    [[m.r,m.c+side],[m.r,m.c-side],[m.r-1,m.c],[m.r-1,m.c+side],[m.r-1,m.c-side]].forEach(function(p){if(!at&&ok(p[0],p[1]))at=p;});if(!at)return;
+    var g=mk(BOT,at[0],at[1],'G',2);S.drones.push(g);S.lesson.guard=g.id;try{sfx('born');}catch(_){}
+    note(t('A guard arrived beside the Bot\u2019s Command drone at {0}.',sq(at[0],at[1])));
+    S.lesson.step='swap3';renderAll();await lessonNap(900);if(S&&S.lesson&&S.gid===gid&&S.lesson.step==='swap3')stage1Voice(3);}
+  finally{lessonLock(false);if(S&&S.lesson&&S.gid===gid){if(S.lesson.step==='call')S.lesson.step='walk';save();renderAll();}}}
+function stage1Coach(){var Ls=S.lesson,lit=new Set();
+  var L=function(head,text,why,cells,calls,btn,arrows){(cells||[]).forEach(function(c){if(c)lit.add(key(c[0],c[1]));});return {head:head,text:text,why:why,lit:lit,calls:(calls||[]).map(function(k){return Object.assign({},k);}),btn:btn,arrows:arrows||[],ring:0};};
+  var build=function(P){return {cells:P.four.concat(P.three,[P.b]),calls:[{at:P.four[0],label:t('A line of 4')},{at:P.three[1],label:t('A line of 3 crossing it')},{at:P.b,label:t('Swap these two')}],arrows:[{a:P.b,b:P.a,kind:'swap'}]};};
+  var m=cmdOf(BOT),CMD=m?[m.r,m.c]:STAGE1_CMD,xs=dronesOf(YOU).filter(function(d){return d.kind==='X';}),g=dronesOf(BOT).find(function(d){return d.kind==='G';})||null;
+  var dist=function(p,q){return Math.max(Math.abs(p[0]-q[0]),Math.abs(p[1]-q[1]));},D=t('Do');
+  /* the steps move on from what is on the board */
+  if(Ls.step==='swap1'&&xs.length>=2){Ls.step='walk';stage1Voice(2);}
+  if(Ls.step==='walk'&&!Ls.guard&&xs.some(function(x){return dist([x.r,x.c],CMD)<=STAGE1_NEAR;})){Ls.step='call';stage1Call();}
+  if(Ls.step==='swap3'&&xs.length>=3){Ls.step='ram';stage1Voice(4);}
+  if((Ls.step==='ram'||Ls.step==='swap3')&&Ls.guard&&!g){Ls.step='take';stage1Voice(5);}
+  if(Ls.step==='take'&&xs.some(function(x){var ft=fireTargets(x);return ft.cmd&&!ft.guards.length;})){Ls.step='done';Ls.done=true;stage1Voice(6);try{localStorage.setItem('cc_stage1','1');}catch(_){}try{storyGateApply();}catch(_){}try{sfx('win');}catch(_){}}
+  Ls.made=Ls.step!=='swap1'&&Ls.step!=='swap3'; /* the words for a swap that is not allowed: after the swap the stars stay put */
+  if(Ls.step==='done'||Ls.done)return L(t('Done'),t('You took the Command drone. That is how the game is won. Launch and Story are open now.'),'',[CMD],[{at:CMD,label:t('Command drone taken: that wins the game')}]);
+  if(Ls.step==='swap1'){var B=build(SIEGE_SIDE.L),x0=xs[0];return L(D,t('Swap the two marked stars.'),t('A line of 4 crossing a line of 3, all one color, makes a siege drone.'),B.cells,B.calls.concat(x0?[{at:[x0.r,x0.c],label:t('Your siege drone')}]:[]),null,B.arrows);}
+  if(Ls.step==='call')return L(t('Bot'),'\u201c'+t('Guard! Get over here!')+'\u201d','',[CMD],[]);
+  if(Ls.step==='swap3'){var B3=build(SIEGE_SIDE.R),ga=g?[g.r,g.c]:null;return L(D,t('Swap the two marked stars.'),t('A guard stands beside the Command drone now. While it is there, your siege drones cannot take it. Build a third siege drone.'),B3.cells.concat(ga?[ga]:[]),B3.calls,null,B3.arrows);} /* no label on the guard here: the bot's speech bubble is over that part of the board */
+  if(!xs.length)return L(D,t('Tap a siege drone.'),'',[],[]);
+  var sd=sel&&sel.id?S.drones.find(function(x){return x.id===sel.id;}):null,mine=sd&&sd.side===YOU&&sd.kind==='X'?sd:null;
+  var near=xs.slice().sort(function(a,b){return dist([a.r,a.c],CMD)-dist([b.r,b.c],CMD)||b.id-a.id;})[0];
+  /* the next square for a siege drone: of the squares it can move to, the one nearest the Command drone (and nearest the guard while it stands) */
+  var step=function(x){var T=null,bd=1e9;targets(x).forEach(function(v,k){if(v!=='move')return;var p=rc(k),sc=dist(p,CMD)*10+(g?dist(p,[g.r,g.c]):0)+Math.abs(p[1]-x.c)*.1;if(sc<bd){bd=sc;T=p;}});return T;};
+  if(Ls.step==='ram'&&g){var rdy=xs.filter(function(x){return !!shieldedBy(x);});
+    if(rdy.length){var rx=mine&&shieldedBy(mine)?mine:rdy[0],ra=[rx.r,rx.c],gq=[g.r,g.c];
+      if(mine&&mine.id===rx.id)return L(D,t('Press Ram, at the bottom of the screen.'),t('A guard protects the Command drone. Ramming it costs the siege drone too.'),[ra,gq],[{at:ra,label:t('Now press Ram, at the bottom')}],'ram',[{a:ra,b:gq,kind:'fire'}]);
+      return L(D,t('Tap your siege drone.'),t('A guard is in the way.'),[ra],[{at:ra,label:t('Tap your siege drone')}]);}}
+  var x=mine||near,at=[x.r,x.c],T=step(x),go=T?[{a:at,b:T,kind:'move'}]:[],last=T&&dist(T,CMD)<=1;
+  if(mine)return L(D,t('Tap the marked square.'),Ls.step==='ram'?(last?t('Next to the Command drone it can ram the guard.'):t('One square a turn. Slow, and hard to stop.')):(last&&Ls.step==='take'?t('Next to the Command drone, with no guard beside it, it wins the game.'):t('One square a turn. Slow, and hard to stop.')),T?[T]:[],T?[{at:T,label:t('Tap here')}]:[],null,go);
+  if(Ls.step==='ram')return L(D,t('Tap a siege drone.'),t('Slam a siege drone into the guard: walk one next to the enemy Command drone, then press Ram. It costs you that siege drone.'),[at],[{at:at,label:t('Tap a siege drone')}].concat(g?[{at:[g.r,g.c],label:t('Ram this guard')}]:[]),null,go);
+  if(Ls.step==='take')return L(D,t('Tap a siege drone.'),t('The guard is gone. Move a siege drone next to the enemy Command drone.'),[at],[{at:at,label:t('Tap a siege drone')},{at:CMD,label:t('Walk it next to this')}],null,go);
+  return L(D,t('Tap a siege drone.'),t('It moves one square a turn. Walk your siege drones toward the enemy Command drone, and keep away from the asteroids.'),[at],[{at:at,label:t('Tap a siege drone')},{at:CMD,label:t('Enemy Command drone')},{at:STAGE1_ROCKS[1],label:t('Asteroid: keep away')}],null,go);}
 // ---------- the win scene (v1.125.0, drawn again in v1.127.0). User: "we should add a you win video. that is very short some confetti Then
 // these words popup 'Have a Good rest of your day Winner Winnerson from Winnerville.' Then you see the Command drone and the camera zooms in to
 // a hatch that opens. some hideous brain slime tentacles starts to pee. and it say I have been holding that this whole time."
