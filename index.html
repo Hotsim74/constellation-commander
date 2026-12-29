@@ -888,6 +888,25 @@ header button:disabled{opacity:.4}
 #rpbar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--panel);border-top:2px solid var(--you);padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.5)}
 #rpbar[hidden]{display:none}#rpText{white-space:pre-line;font-size:13px;line-height:1.35;color:var(--text);max-width:900px;margin:0 auto 6px;min-height:2.7em;max-height:5.6em;overflow:hidden}
 #rpbar .rprow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}#rpbar button{padding:8px 12px;font-size:13px}#rpPos{font-family:var(--mono);font-size:12px;color:var(--mute);margin:0 6px}
+/* v1.156.0: the buttons of a selected drone, in a box beside the drone (shipActsPlace in p3.js puts it there). In the box each button
+   shows its short name (data-short); the full words stay in the button for screen readers and for the bar at the bottom. */
+.boardwrap{position:relative}
+.acts.atship{position:absolute;left:0;top:0;right:auto;bottom:auto;z-index:31;margin:0;padding:3px;width:max-content;max-width:214px;display:grid;grid-template-columns:1fr auto;align-items:stretch;gap:3px;background:var(--panel);border:1px solid var(--you);border-radius:9px;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.acts.atship:empty{display:none}
+.acts.atship button{grid-column:1;font-size:11.5px;letter-spacing:.02em;line-height:1.2;padding:7px 8px;text-align:center}
+.acts.atship button[data-short]{font-size:0;white-space:nowrap}
+.acts.atship button[data-short]::before,.acts.atship button.larrowbtn[data-short]::before{content:attr(data-short);position:static;margin:0;border:0;filter:none;animation:none;font-size:11.5px;letter-spacing:.02em;line-height:1.2;pointer-events:auto}
+.acts.atship button.larrowbtn::after{display:none}
+.acts.atship button.larrowbtn{box-shadow:0 0 0 3px var(--you);animation:btnpulse .8s ease-in-out infinite alternate}
+.acts.atship button[data-a="cancel"]{grid-column:2;grid-row:1;padding:0;width:30px;min-height:30px}
+.acts.atship button[data-a="cancel"]::before{font-size:15px;line-height:1}
+.acts.atship.lone{padding:1px;border-radius:7px}
+.acts.atship.lone button[data-a="cancel"]{grid-column:1;width:calc(var(--cs,32px) - 4px);min-height:calc(var(--cs,32px) - 4px)}
+/* a small mark on a selected drone that has buttons: tap it again and they come up */
+.cell.hasacts::before{content:'\22EF';position:absolute;right:-4px;top:-6px;z-index:6;background:var(--you);color:#1a1200;font:700 12px/12px var(--display,sans-serif);padding:0 3px 1px;border-radius:7px;box-shadow:0 0 0 1px #000;pointer-events:none}
+#actsTie{position:absolute;height:2px;transform-origin:0 50%;z-index:30;pointer-events:none;background:linear-gradient(90deg,transparent 0,transparent var(--from,16px),var(--you) var(--from,16px));opacity:.85}
+.acts:not(.atship)+#actsTie,.acts:empty+#actsTie{display:none}
+@media (prefers-reduced-motion:reduce){.acts.atship button.larrowbtn{animation:none}}
 body.replay{padding-bottom:170px}body.replay .acts,body.replay header button,body.replay #over{display:none!important}
 .cell.rpchg{box-shadow:inset 0 0 0 3px #fff;animation:rpchg 1s ease-out forwards}@keyframes rpchg{from{box-shadow:inset 0 0 0 4px #fff}to{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}}
 /* v1.140.0: Settings in groups, each under a heading */
@@ -2241,6 +2260,19 @@ const FR={
 "It moves one square a turn. Walk your siege drones toward the enemy Command drone, and keep away from the asteroids.": "Il avance d'une case par tour. Amenez vos drones de siège vers le drone de commandement ennemi, et restez loin des astéroïdes.",
 "Asteroid: keep away": "Astéroïde : restez loin",
 "Launch and Story open when Training is done. To open them now, untick New player in Settings.": "Lancer et Histoire s'ouvrent quand l'Entraînement est fait. Pour les ouvrir maintenant, décochez Nouveau joueur dans les Réglages.",
+"Asteroid ({0})": "Astéroïde ({0})",
+"Fire bomb": "Tirer la bombe",
+"Fire ({0})": "Tirer ({0})",
+"Throw": "Lancer",
+"Field": "Champ",
+"Shield": "Bouclier",
+"Claim ({0})": "Revendiquer ({0})",
+"Claim": "Revendiquer",
+"Turret ({0})": "Tourelle ({0})",
+"Ram (both lost)": "Percuter (les deux perdus)",
+"Stack": "Empiler",
+"Tap the drone again for its buttons.": "Touchez encore le drone pour voir ses boutons.",
+"Tap the drone again. Its buttons come up beside it.": "Touchez encore le drone. Ses boutons apparaissent à côté.",
 "Skip": "Passer",
 "Tap for sound": "Touchez pour le son",
 "Watch the film": "Voir le film",
@@ -2317,6 +2349,7 @@ const FR={
 "One missile, one drone gone.": "Un missile, un drone de moins.",
 "Tap it to shoot": "Touchez-le pour tirer",
 "Press Fire missile, at the bottom of the screen.": "Appuyez sur Tirer le missile, en bas de l'écran.",
+"Press Fire missile, beside the drone.": "Appuyez sur Tirer le missile, à côté du drone.",
 "Shooting is free. You still get your move after.": "Tirer est gratuit. Vous gardez votre déplacement ensuite.",
 "Now press Fire missile, at the bottom": "Appuyez sur Tirer le missile, en bas",
 "It is loaded. Tap it.": "Il est chargé. Touchez-le.",
@@ -2328,6 +2361,7 @@ const FR={
 "Tap here": "Touchez ici",
 "Now go take some land.": "Allez maintenant prendre du terrain.",
 "Press Claim, at the bottom of the screen.": "Appuyez sur Revendiquer, en bas de l'écran.",
+"Press Claim, beside the drone.": "Appuyez sur Revendiquer, à côté du drone.",
 "The 3 × 3 around the scout becomes yours.": "Le 3 × 3 autour de l'éclaireur devient à vous.",
 "Now press Claim, at the bottom": "Appuyez sur Revendiquer, en bas",
 "Claiming land is how you win.": "Revendiquer du terrain, c'est ainsi qu'on gagne.",
@@ -2376,6 +2410,7 @@ const FR={
 "Done. A warp drone jumps anywhere, takes the 3 × 3 and destroys what stands beside it, except on the enemy's own land. You own {0} of the {1} squares that win.": "Terminé. Un drone de saut saute n'importe où, prend le 3 × 3 et détruit ce qui se trouve à côté, sauf sur le terrain de l'ennemi. Vous avez {0} des {1} cases qui font gagner.",
 "Any empty square works. This one has the most to take.": "N'importe quelle case vide convient. Celle-ci a le plus à prendre.",
 "Press Warp, at the bottom of the screen.": "Appuyez sur Sauter, en bas de l'écran.",
+"Press Warp, beside the drone.": "Appuyez sur Sauter, à côté du drone.",
 "Warping is its whole job. It gets one.": "Sauter est tout son travail. Il n'en a qu'un.",
 "Now press Warp, at the bottom": "Appuyez sur Sauter, en bas",
 "Tap your warp drone.": "Touchez votre drone de saut.",
@@ -2427,6 +2462,7 @@ const FR={
 "Then this one": "Puis celle-ci",
 "Tap it": "Touchez-la",
 "Press Fire missiles, at the bottom of the screen.": "Appuyez sur Tirer les missiles, en bas de l'écran.",
+"Press Fire missiles, beside the drone.": "Appuyez sur Tirer les missiles, à côté du drone.",
 "Shooting is free. It still gets its move after.": "Tirer est gratuit. Il garde son déplacement ensuite.",
 "Now press Fire missiles, at the bottom": "Appuyez sur Tirer les missiles, en bas",
 "Tap your hunter.": "Touchez votre chasseur.",
@@ -2472,6 +2508,7 @@ const FR={
 "One square a turn. Slow, and hard to stop.": "Une case par tour. Lent, et difficile à arrêter.",
 "Next to the Command drone, with no guard beside it, it wins the game.": "À côté du drone de commandement, sans bouclier près de lui, il gagne la partie.",
 "Press Ram, at the bottom of the screen.": "Appuyez sur Percuter, en bas de l'écran.",
+"Press Ram, beside the drone.": "Appuyez sur Percuter, à côté du drone.",
 "A guard protects the Command drone. Ramming it costs the siege drone too.": "Un bouclier protège le drone de commandement. Le percuter coûte aussi le drone de siège.",
 "Now press Ram, at the bottom": "Appuyez sur Percuter, en bas",
 "A guard is in the way.": "Un bouclier barre le passage.",
@@ -2591,6 +2628,7 @@ const FR={
 "A turret never moves. As each of your turns begins it fires at an enemy drone beside it: the scout is gone.": "Une tourelle ne bouge jamais. Au début de chacun de vos tours, elle tire sur un drone ennemi à côté d'elle : l'éclaireur a disparu.",
 "Done. The Command drone claims the square it stands on, keeps your missiles, and turns 10 of them into a turret. Lose it and the game is lost, so keep a guard beside it.": "Terminé. Le drone de commandement revendique la case où il se tient, garde vos missiles, et en transforme 10 en tourelle. Si vous le perdez, la partie est perdue : gardez un bouclier à côté de lui.",
 "Press Claim this square, at the bottom of the screen.": "Appuyez sur Revendiquer cette case, en bas de l'écran.",
+"Press Claim this square, beside the drone.": "Appuyez sur Revendiquer cette case, à côté du drone.",
 "It claims only the square it stands on, and that takes the turn.": "Il ne revendique que la case où il se tient, et cela prend le tour.",
 "Now press Claim this square, at the bottom": "Appuyez sur Revendiquer cette case, en bas",
 "Tap your Command drone.": "Touchez votre drone de commandement.",
@@ -2603,6 +2641,7 @@ const FR={
 "Home": "Chez lui",
 "A turret goes on an empty square you own. Beside an enemy drone is best.": "Une tourelle se pose sur une case vide qui vous appartient. À côté d'un drone ennemi, c'est le mieux.",
 "Press Build a turret, at the bottom of the screen.": "Appuyez sur Construire une tourelle, en bas de l'écran.",
+"Press Build a turret, beside the drone.": "Appuyez sur Construire une tourelle, à côté du drone.",
 "Ten missiles from its stock pay for it.": "Dix missiles de sa réserve la paient.",
 "Now press Build a turret, at the bottom": "Appuyez sur Construire une tourelle, en bas",
 "It holds enough missiles for a turret.": "Il a assez de missiles pour une tourelle.",
@@ -2746,6 +2785,7 @@ const FR={
 "Its fuse is lit. On the siege drone it will not go off.": "Sa mèche est allumée. Sur le drone de siège, elle n’explosera pas.",
 "Any square you can see works. This one covers all three enemy drones.": "N’importe quelle case que vous voyez convient. Celle-ci couvre les trois drones ennemis.",
 "Press Place the field, at the bottom of the screen.": "Appuyez sur Poser le champ, en bas de l’écran.",
+"Press Place the field, beside the drone.": "Appuyez sur Poser le champ, à côté du drone.",
 "Placing the field takes the turn.": "Poser le champ prend le tour.",
 "Now press Place the field, at the bottom": "Appuyez maintenant sur Poser le champ, en bas",
 "It carries the bomb now, so it can place a field.": "Il porte la bombe maintenant, il peut donc poser un champ.",
@@ -3563,6 +3603,19 @@ const ES={
 "It moves one square a turn. Walk your siege drones toward the enemy Command drone, and keep away from the asteroids.": "Avanza una casilla por turno. Lleva tus drones de asedio hacia el dron de mando enemigo y mantente lejos de los asteroides.",
 "Asteroid: keep away": "Asteroide: mantente lejos",
 "Launch and Story open when Training is done. To open them now, untick New player in Settings.": "Lanzar e Historia se abren cuando el Entrenamiento está hecho. Para abrirlos ahora, desmarca Jugador nuevo en Ajustes.",
+"Asteroid ({0})": "Asteroide ({0})",
+"Fire bomb": "Disparar bomba",
+"Fire ({0})": "Disparar ({0})",
+"Throw": "Lanzar",
+"Field": "Campo",
+"Shield": "Escudo",
+"Claim ({0})": "Reclamar ({0})",
+"Claim": "Reclamar",
+"Turret ({0})": "Torreta ({0})",
+"Ram (both lost)": "Embestir (se pierden los dos)",
+"Stack": "Apilar",
+"Tap the drone again for its buttons.": "Toca el dron otra vez para ver sus botones.",
+"Tap the drone again. Its buttons come up beside it.": "Toca el dron otra vez. Sus botones aparecen al lado.",
 "Skip": "Saltar",
 "Tap for sound": "Toca para el sonido",
 "Watch the film": "Ver la película",
@@ -3639,6 +3692,7 @@ const ES={
 "One missile, one drone gone.": "Un misil, un dron menos.",
 "Tap it to shoot": "Tócalo para disparar",
 "Press Fire missile, at the bottom of the screen.": "Pulsa Disparar misil, en la parte inferior de la pantalla.",
+"Press Fire missile, beside the drone.": "Pulsa Disparar misil, junto al dron.",
 "Shooting is free. You still get your move after.": "Disparar es gratis. Después aún tienes tu movimiento.",
 "Now press Fire missile, at the bottom": "Ahora pulsa Disparar misil, abajo",
 "It is loaded. Tap it.": "Está cargado. Tócalo.",
@@ -3650,6 +3704,7 @@ const ES={
 "Tap here": "Toca aquí",
 "Now go take some land.": "Ahora ve a tomar terreno.",
 "Press Claim, at the bottom of the screen.": "Pulsa Reclamar, en la parte inferior de la pantalla.",
+"Press Claim, beside the drone.": "Pulsa Reclamar, junto al dron.",
 "The 3 × 3 around the scout becomes yours.": "El 3 × 3 alrededor del explorador pasa a ser tuyo.",
 "Now press Claim, at the bottom": "Ahora pulsa Reclamar, abajo",
 "Claiming land is how you win.": "Reclamar terreno es como se gana.",
@@ -3698,6 +3753,7 @@ const ES={
 "Done. A warp drone jumps anywhere, takes the 3 × 3 and destroys what stands beside it, except on the enemy's own land. You own {0} of the {1} squares that win.": "Hecho. Un dron de salto salta a cualquier parte, toma el 3 × 3 y destruye lo que tenga al lado, salvo en el terreno del enemigo. Tienes {0} de las {1} casillas que dan la victoria.",
 "Any empty square works. This one has the most to take.": "Sirve cualquier casilla vacía. Esta es la que más da.",
 "Press Warp, at the bottom of the screen.": "Pulsa Saltar, en la parte inferior de la pantalla.",
+"Press Warp, beside the drone.": "Pulsa Saltar, junto al dron.",
 "Warping is its whole job. It gets one.": "Saltar es todo su trabajo. Solo tiene uno.",
 "Now press Warp, at the bottom": "Ahora pulsa Saltar, abajo",
 "Tap your warp drone.": "Toca tu dron de salto.",
@@ -3749,6 +3805,7 @@ const ES={
 "Then this one": "Luego este",
 "Tap it": "Tócalo",
 "Press Fire missiles, at the bottom of the screen.": "Pulsa Disparar misiles, en la parte inferior de la pantalla.",
+"Press Fire missiles, beside the drone.": "Pulsa Disparar misiles, junto al dron.",
 "Shooting is free. It still gets its move after.": "Disparar es gratis. Después aún le queda su movimiento.",
 "Now press Fire missiles, at the bottom": "Ahora pulsa Disparar misiles, abajo",
 "Tap your hunter.": "Toca tu cazador.",
@@ -3794,6 +3851,7 @@ const ES={
 "One square a turn. Slow, and hard to stop.": "Una casilla por turno. Lento, y difícil de detener.",
 "Next to the Command drone, with no guard beside it, it wins the game.": "Junto al dron de mando, sin un guardián a su lado, gana la partida.",
 "Press Ram, at the bottom of the screen.": "Pulsa Embestir, en la parte inferior de la pantalla.",
+"Press Ram, beside the drone.": "Pulsa Embestir, junto al dron.",
 "A guard protects the Command drone. Ramming it costs the siege drone too.": "Un guardián protege al dron de mando. Embestirlo cuesta también el dron de asedio.",
 "Now press Ram, at the bottom": "Ahora pulsa Embestir, abajo",
 "A guard is in the way.": "Hay un guardián en medio.",
@@ -3913,6 +3971,7 @@ const ES={
 "A turret never moves. As each of your turns begins it fires at an enemy drone beside it: the scout is gone.": "Una torreta nunca se mueve. Al empezar cada uno de tus turnos dispara a un dron enemigo que tenga al lado: el explorador ha desaparecido.",
 "Done. The Command drone claims the square it stands on, keeps your missiles, and turns 10 of them into a turret. Lose it and the game is lost, so keep a guard beside it.": "Hecho. El dron de mando reclama la casilla en la que está, guarda tus misiles, y convierte 10 de ellos en una torreta. Si lo pierdes, pierdes la partida: mantén un guardián a su lado.",
 "Press Claim this square, at the bottom of the screen.": "Pulsa Reclamar esta casilla, en la parte inferior de la pantalla.",
+"Press Claim this square, beside the drone.": "Pulsa Reclamar esta casilla, junto al dron.",
 "It claims only the square it stands on, and that takes the turn.": "Solo reclama la casilla en la que está, y eso gasta el turno.",
 "Now press Claim this square, at the bottom": "Ahora pulsa Reclamar esta casilla, abajo",
 "Tap your Command drone.": "Toca tu dron de mando.",
@@ -3925,6 +3984,7 @@ const ES={
 "Home": "Casa",
 "A turret goes on an empty square you own. Beside an enemy drone is best.": "Una torreta va en una casilla vacía que sea tuya. Lo mejor es al lado de un dron enemigo.",
 "Press Build a turret, at the bottom of the screen.": "Pulsa Construir una torreta, en la parte inferior de la pantalla.",
+"Press Build a turret, beside the drone.": "Pulsa Construir una torreta, junto al dron.",
 "Ten missiles from its stock pay for it.": "Diez misiles de su reserva la pagan.",
 "Now press Build a turret, at the bottom": "Ahora pulsa Construir una torreta, abajo",
 "It holds enough missiles for a turret.": "Tiene misiles suficientes para una torreta.",
@@ -4069,6 +4129,7 @@ const ES={
 "Its fuse is lit. On the siege drone it will not go off.": "Su mecha está encendida. Sobre el dron de asedio no estallará.",
 "Any square you can see works. This one covers all three enemy drones.": "Sirve cualquier casilla que veas. Esta cubre los tres drones enemigos.",
 "Press Place the field, at the bottom of the screen.": "Pulsa Colocar el campo, abajo en la pantalla.",
+"Press Place the field, beside the drone.": "Pulsa Colocar el campo, junto al dron.",
 "Placing the field takes the turn.": "Colocar el campo ocupa el turno.",
 "Now press Place the field, at the bottom": "Ahora pulsa Colocar el campo, abajo",
 "It carries the bomb now, so it can place a field.": "Ahora lleva la bomba, así que puede colocar un campo.",
@@ -4078,8 +4139,8 @@ const ES={
 // ================= Constellation Commander, one board =================
 // Rules: see rules.html (second draft, 2026-09-27). One 11x11 board, stars born at the seam row,
 // fog of war, drones born where the shape was made, free rides on their own star color.
-const VERSION='1.155.0';
-const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0','1.150.0','1.150.1','1.151.0','1.152.0','1.153.0','1.153.1','1.153.2','1.154.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
+const VERSION='1.156.0';
+const SAVE_OK=['1.101.2','1.101.3','1.101.4','1.101.5','1.102.0','1.102.1','1.103.0','1.103.1','1.103.2','1.104.0','1.104.1','1.104.2','1.105.0','1.106.0','1.107.0','1.107.1','1.108.0','1.109.0','1.110.0','1.111.0','1.112.0','1.113.0','1.114.0','1.114.1','1.114.2','1.115.0','1.116.0','1.116.1','1.117.0','1.118.0','1.119.0','1.120.0','1.121.0','1.122.0','1.123.0','1.123.1','1.123.2','1.123.3','1.123.4','1.123.5','1.123.6','1.123.7','1.123.8','1.124.0','1.125.0','1.126.0','1.126.1','1.127.0','1.128.0','1.129.0','1.130.0','1.131.0','1.131.1','1.132.0','1.133.0','1.133.1','1.133.2','1.134.0','1.134.1','1.135.0','1.136.0','1.137.0','1.138.0','1.138.1','1.139.0','1.140.0','1.141.0','1.142.0','1.143.0','1.144.0','1.145.0','1.146.0','1.147.0','1.148.0','1.149.0','1.150.0','1.150.1','1.151.0','1.152.0','1.153.0','1.153.1','1.153.2','1.154.0','1.155.0']; // older versions whose unfinished saved game has the same shape and still loads. Empty this list when the shape of S changes.
 let simQuiet=false; // true while the bot tries a move on a copy of the board: no sounds, no boss lines, no ratings
 const N=11,KINDS=5,ROCK=9,SEAM=5,YOU=1,BOT=2,MAXP=3,MAXD=9,RANGE=5,WIN_DEFAULT=69,HUNTER_STEPS=2,FUSE=3;
 const KNAME=LANG==='fr'?KNAME_FR:LANG==='es'?KNAME_ES:['red','gold','green','blue','violet'];
@@ -5148,7 +5209,7 @@ function onCell(r,c){
      on your own drone took the drone, so the star under it could not be swapped by tapping. */
   const starUp=!!(sel&&sel.star);
   if(starUp&&sel.star[0]===r&&sel.star[1]===c){sel=null;sfx('tap');setStatus(t('Swap two stars side by side, or tap one of your drones.'));renderBoard();renderActions();return;}
-  if(d&&d.side===YOU&&!starUp){sel={id:d.id};mode=null;aimList=[];sfx('tap');showTip(d);setStatus(describe(d)+t('. Tap a marked square to move, red to take, green to stack.'));renderBoard();renderActions();return;}
+  if(d&&d.side===YOU&&!starUp){{const fresh=tapFresh===d.id;tapFresh=null;shipMenu=(sd&&sd.id===d.id&&!fresh&&shipMenu!==d.id)?d.id:null;}sel={id:d.id};mode=null;aimList=[];sfx('tap');showTip(d);setStatus(describe(d)+t('. Tap a marked square to move, red to take, green to stack.'));renderBoard();renderActions();return;}
   if(d&&!starUp){sel=null;peek=(peek&&peek.id===d.id)?null:{id:d.id};showTip(d);setStatus(peek?t`That is ${own(BOT,d.kind)}. Blue dots: where it can go. Red: what it can take.`:t`That is ${own(BOT,d.kind)}.`);renderBoard();renderActions();return;}
   if(S.grid[r][c]===ROCK){sel=null;setStatus(t('An asteroid. A missile clears it.'));renderBoard();renderActions();return;}
   if(isWall(r,c)||isCmd(r,c)){sel=null;renderBoard();renderActions();return;}
@@ -5254,7 +5315,45 @@ const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return `${Math.floor(s/60)
 /* v1.103.2: the pinned button bar follows the visible part of the page. A fixed bar is fixed to the whole page's window; zoom in with two
    fingers and that window is bigger than the screen, so the bar ends up below what is showing. The browser reports the showing part
    (visualViewport): the bar is moved to its bottom edge and shrunk by the zoom, so it stays the size it has unzoomed. */
-function actsPin(vvTest){const a=$('acts');if(!a)return;const vv=vvTest||window.visualViewport;
+/* v1.156.0 (user: "when a ship is clicked on what you can do with other then move it should pop up around the ship other then at yhe bottom
+   of the screen", then: "So what if you click ship 2 times to bring up the options"). The first tap on one of your drones shows where it
+   can move, as before. A second tap on the same drone opens its buttons in a small box beside it (shipMenu holds that drone's id); a third
+   tap, the cross, or picking another drone closes it. The box takes the nearest block of squares within SHIPACTS_FAR that holds no marked
+   square and no drone; if there is none it sits right beside the drone over the fewest marked squares, and closing it gives them back.
+   A line joins the drone and its box. Once a button that asks for a square is pressed (aim, warp, turret, field, shield, throw) the
+   buttons left are in the bar at the bottom, as before. The stack question shows beside the drone without a second tap. */
+const SHIPACTS_FAR=1;
+let shipMenu=null,tapFresh=null; /* tapFresh: the finger that just landed selected this drone, so the same tap lifting is not the second tap */
+function shipMenuOpen(){if(sel&&sel.id){shipMenu=sel.id;renderActions();}}
+/* lessons: a step that wants a button pressed first asks for the second tap */
+function shipMenuAsk(c){if(!c||!c.btn||c.btn==='rock'||mode||document.body.classList.contains('lwatch'))return c;const sd=sel&&sel.id&&S?S.drones.find(x=>x.id===sel.id):null;if(!sd||sd.side!==YOU||shipMenu===sd.id)return c;
+  return Object.assign({},c,{text:t('Tap the drone again. Its buttons come up beside it.'),btn:null,calls:[{at:[sd.r,sd.c],label:t('Tap it again')}]});}
+const SHIPACTS_SHORT={rock:()=>t('Asteroid ({0})',throwsOf(YOU)),aim:d=>d&&d.bombAmmo?t('Fire bomb'):t('Fire ({0})',d?ammoOf(d):0),throw:()=>t('Throw'),field:()=>t('Field'),shield:()=>t('Shield'),
+  claim:d=>t('Claim ({0})',d?claimGain(d):0),warp:()=>t('Warp'),cclaim:()=>t('Claim'),turret:()=>t('Turret ({0})',TURRET_COST),ram:()=>t('Ram (both lost)'),ok:()=>t('Stack'),cancel:()=>'\u2715'};
+function shipActsNear(){const a=$('acts');return !!(a&&a.classList.contains('atship'));}
+function shipActsPlace(a){const sd=sel&&sel.id&&S?S.drones.find(x=>x.id===sel.id):null,wrap=a.offsetParent,bd=$('board');
+  for(const k of ['right','bottom','width','transform','transformOrigin'])a.style[k]='';
+  if(!sd||!wrap||!bd||!cells[key(sd.r,sd.c)])return false;
+  const W=wrap.getBoundingClientRect(),C=cells[key(sd.r,sd.c)].getBoundingClientRect(),s=C.width;
+  a.classList.toggle('lone',a.childElementCount===1);a.style.setProperty('--cs',s+'px');
+  const R=[],bad=[];for(let r=0;r<N;r++){R.push([]);bad.push([]);for(let c=0;c<N;c++){const el=cells[key(r,c)];R[r].push(el.getBoundingClientRect());bad[r].push((r===sd.r&&c===sd.c)?9:(droneAt(r,c)?1:0)+(/(^| )(mv|tk|st|warpto|aim|aimed|lit)( |$)/.test(el.className)?1:0)); /* a drone counts like a marked square: the player may want to tap it */}}
+  const w=a.offsetWidth,h=a.offsetHeight,pitch=N>1?Math.abs(R[0][1].left-R[0][0].left)||s:s,wc=Math.max(1,Math.ceil((w-1)/pitch)),hc=Math.max(1,Math.ceil((h-1)/pitch));
+  const cx=C.left+s/2,cy=C.top+s/2;let best=null;
+  for(const pass of [1,2]){if(best)break;for(let r0=0;r0+hc<=N;r0++)for(let c0=0;c0+wc<=N;c0++){let n=0;for(let r=r0;r<r0+hc;r++)for(let c=c0;c<c0+wc;c++)n+=bad[r][c];if(n>=9||(pass===1&&n))continue;
+    const A=R[r0][c0],Z=R[r0+hc-1][c0+wc-1],L=Math.min(A.left,Z.left),T=Math.min(A.top,Z.top),Rt=Math.max(A.right,Z.right),Bt=Math.max(A.bottom,Z.bottom);
+    const dx=Math.max(L-cx,0,cx-Rt),dy=Math.max(T-cy,0,cy-Bt),gap=Math.max(dx,dy)/pitch-.5; /* whole squares between the drone and the box */
+    if(pass===1&&gap>SHIPACTS_FAR+.2)continue;
+    /* the box sits in its block on the side nearest the drone */
+    const x=Math.max(L,Math.min(Rt-w,cx-w/2)),y=Math.max(T,Math.min(Bt-h,cy-h/2));
+    const sc=(pass===1?gap*100:gap*25+n*10)+Math.hypot(x+w/2-cx,y+h/2-cy)/pitch+(y+h/2<cy?.3:0); /* nearest first; a tie goes to the place below the drone */
+    if(!best||sc<best.sc)best={x,y,sc,gap,n};}}
+  if(!best)return false;
+  a.style.left=(best.x-W.left)+'px';a.style.top=(best.y-W.top)+'px';a.dataset.out=String(Math.round(best.gap));a.dataset.over=String(best.n);
+  /* a thin line from the drone to its box, so a box that had to sit a few squares away still reads as that drone's */
+  let tie=$('actsTie');if(!tie){tie=document.createElement('div');tie.id='actsTie';a.parentNode.insertBefore(tie,a.nextSibling);}
+  const bx=best.x+w/2,by=best.y+h/2;tie.style.left=(cx-W.left)+'px';tie.style.top=(cy-W.top-1)+'px';tie.style.width=Math.hypot(bx-cx,by-cy)+'px';tie.style.transform='rotate('+Math.atan2(by-cy,bx-cx)+'rad)';tie.style.setProperty('--from',(s*.5)+'px');
+  return true;}
+function actsPin(vvTest){const a=$('acts');if(!a)return;if(a.classList.contains('atship')&&a.childElementCount){if(shipActsPlace(a))return;a.classList.remove('atship');}const vv=vvTest||window.visualViewport;
   const clear=()=>{for(const k of ['left','right','top','bottom','width','transform','transformOrigin'])a.style[k]='';};
   if(!vv||!a.childElementCount||getComputedStyle(a).position!=='fixed'){clear();return;}
   const s=vv.scale||1;if(Math.abs(s-1)<0.02&&Math.abs(vv.offsetLeft)<1&&Math.abs(vv.offsetTop)<1){clear();return;}
@@ -5284,14 +5383,20 @@ function renderActions(){
     acts.push('<button data-a="cancel">'+t('Cancel')+'</button>');
   }else if(mine&&sel&&sel.star)acts.push('<button data-a="cancel">'+t('Cancel')+'</button>');
   if(mine&&!sd&&!sel){hint.push(dronesOf(YOU).some(canShoot)?t('Tap a scout or hunter to fire a missile first, or swap two stars, or tap a drone to move it.'):t('Swap two stars side by side, or tap one of your drones.'));}
-  $('acthint').textContent=hint.join(' ');$('acts').innerHTML=acts.join('');
+  if(shipMenu&&(!mine||!sd||shipMenu!==sd.id))shipMenu=null;
+  let menuOpen=!!(mine&&sd&&shipMenu===sd.id),menuHas=0; /* v1.156.0: a drone's buttons come up beside it on the second tap */
+  if(mine&&sd&&!menuOpen&&!mode&&S.tut){const c=coach();if(c&&c.btn&&c.btn!=='rock')menuOpen=true;} /* the coached first game asks for a button by name: there the box opens on the first tap */
+  if(mine&&sd&&(!mode||mode==='confirm')){menuHas=acts.filter(x=>!/data-a="(rock|cancel|ok)"/.test(x)).length;
+    if(!menuOpen){const keep=mode==='confirm'?/data-a="(rock|ok|cancel)"/:/data-a="rock"/;for(let i=acts.length-1;i>=0;i--)if(!keep.test(acts[i]))acts.splice(i,1);if(!mode&&menuHas)hint.push(t('Tap the drone again for its buttons.'));}}
+  $('acthint').textContent=hint.join(' ');$('acts').classList.toggle('atship',!!(mine&&sd&&((menuOpen&&!mode)||mode==='confirm')));$('acts').innerHTML=acts.join('');for(const b of $('acts').children){const f=SHIPACTS_SHORT[b.dataset.a];if(f)b.dataset.short=f(sd);}actsPin();
+  for(const el of document.querySelectorAll('#board .cell.hasacts'))el.classList.remove('hasacts');if(mine&&sd&&!menuOpen&&!mode&&menuHas&&cells[key(sd.r,sd.c)])cells[key(sd.r,sd.c)].classList.add('hasacts'); /* a small mark on a selected drone that has buttons */
   if(S&&S.tut){const c=coach();if(c&&c.btn){const bt=$('acts').querySelector(`button[data-a="${c.btn}"]`);if(bt)bt.classList.add('callbtn');}} // the buttons were just rebuilt: put the coach's pulse back
   /* v1.116.0: in a lesson the panel, the blurbs and the arrow on the button follow every tap. Before, they were redrawn only by renderAll, so
      after "Tap your scout" the lesson kept saying it while the player looked for what to press next. */
   document.body.classList.toggle('stage1',!!(S&&S.lesson&&S.lesson.id==='stage1')); /* v1.155.0: Settings is dark in Stage 1 */
   if(S&&S.lesson&&typeof lessonGuide==='function')lessonGuide();
 }
-$('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const a=b.dataset.a;if(rockWait&&a!=='rock'&&a!=='cancel'){rockPopClose();rockDone();return;}const sd=sel&&sel.id?S.drones.find(x=>x.id===sel.id):null;
+$('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const a=b.dataset.a;shipMenu=null;if(rockWait&&a!=='rock'&&a!=='cancel'){rockPopClose();rockDone();return;}const sd=sel&&sel.id?S.drones.find(x=>x.id===sel.id):null;
   if(a==='cancel'){const wasRock=mode==='rock';sel=null;mode=null;pending=null;aimList=[];renderAll();if(wasRock)rockDone();return;}
   if(a==='rock'){if(throwsOf(YOU)>0){mode='rock';sel=null;aimList=[];setStatus(t('Tap the middle of a 3 × 3 you can see. The asteroid lands on one of its nine squares at random: a lone drone there is destroyed, a stack loses one power.'));renderBoard();renderActions();}return;} /* v1.123.0: this branch sat below the line that returns when no drone is selected, so the button did nothing unless one was; the popup that comes up when an asteroid is earned was the only way that always worked */
   if(!sd)return;
@@ -5567,10 +5672,10 @@ let drag=null,dragDrop=0; /* dragDrop: the id of a drone just dropped by hand; m
   window.addEventListener('pointercancel',()=>{down=-1;});})();
 /* v1.98: the squares light the moment the finger lands on your ship, not when it lifts. Only when nothing else is going on
    (no aim, warp, throw, stack question), and never on a square the ship already in hand could stack onto: that tap keeps its meaning. */
-$('board').addEventListener('pointerdown',e=>{if(rockWait||busy||!S||S.over||S.turn!==YOU||netSpec()||mode||(sel&&sel.star)||Date.now()-swDone<350)return;if(e.pointerType==='mouse'&&e.button!==0)return;
+$('board').addEventListener('pointerdown',e=>{tapFresh=null;if(rockWait||busy||!S||S.over||S.turn!==YOU||netSpec()||mode||(sel&&sel.star)||Date.now()-swDone<350)return;if(e.pointerType==='mouse'&&e.button!==0)return;
   const cell=e.target.closest('.cell');if(!cell)return;const i=cells.indexOf(cell);if(i<0)return;const [r,c]=rc(i);const d=droneAt(r,c);if(!d||d.side!==YOU)return;
   if(sel&&sel.id===d.id)return;const sd=sel&&sel.id?S.drones.find(x=>x.id===sel.id):null;if(sd&&targets(sd).has(key(r,c)))return;
-  sel={id:d.id};aimList=[];pending=null;renderBoard();renderActions();});
+  sel={id:d.id};tapFresh=d.id;shipMenu=null;aimList=[];pending=null;renderBoard();renderActions();});
 $('inSwipe').addEventListener('change',()=>{swipeOn=$('inSwipe').checked;try{localStorage.setItem('cc_swipe',swipeOn?'1':'0');}catch(_){}$('board').style.touchAction=swipeOn?'none':'';});
 $('inSwipe').checked=swipeOn;$('board').style.touchAction=swipeOn?'none':'';
 $('inAhead').value=(()=>{try{return localStorage.getItem('cc_ahead')||'auto';}catch(_){return 'auto';}})();if(!$('inAhead').value)$('inAhead').value='auto';
@@ -7371,7 +7476,7 @@ function lessonCoachWarp(){const Ls=S.lesson,lit=new Set();
   if(!pw){const B=build(P,t('Swap these two'));return L(D,t('Swap the two marked stars.'),t('Five of one color in a line with three more crossing them make a warp drone.'),B.cells,B.calls,null,B.arrows);}
   Ls.made=true;const at=[pw.r,pw.c],sd=sel&&sel.id?S.drones.find(x=>x.id===sel.id):null,mine=sd&&sd.id===pw.id,go=[{a:at,b:P.t,kind:'move'}];
   if(mine&&mode==='warp')return L(D,t('Tap the marked square.'),t('Any empty square works. This one has the most to take.'),[P.t],[{at:P.t,label:t('Tap here')}],null,go);
-  if(mine)return L(D,t('Press Warp, at the bottom of the screen.'),t('Warping is its whole job. It gets one.'),[at],[{at,label:t('Now press Warp, at the bottom')}],'warp',go);
+  if(mine)return L(D,(shipActsNear()?t('Press Warp, beside the drone.'):t('Press Warp, at the bottom of the screen.')),t('Warping is its whole job. It gets one.'),[at],(shipActsNear()?[]:[{at,label:t('Now press Warp, at the bottom')}]),'warp',go);
   return L(D,t('Tap your warp drone.'),t('It can jump to any empty square on the board.'),[at],[{at,label:t('Tap your warp drone')},{at:P.t,label:t('It will land here')}],null,go);}
 function lessonCoachHunter(){const Ls=S.lesson,lit=new Set();
   const L=(head,text,why,cells,calls,btn,arrows,ring)=>{for(const c of cells||[])lit.add(key(c[0],c[1]));return {head,text,why,lit,calls:(calls||[]).map(k=>({...k})),btn,arrows:arrows||[],ring:ring||0};};
@@ -7397,7 +7502,7 @@ function lessonCoachHunter(){const Ls=S.lesson,lit=new Set();
   if(alive.length&&canShoot(ph)){const shots=alive.map(p=>({a:at,b:p,kind:'fire'}));
     if(mine&&mode==='aim'){const left=alive.filter(p=>!aimList.some(a=>a.r===p[0]&&a.c===p[1]));
       return L(D,aimList.length?t('Tap the second target. Both fire together.'):t('Tap the first target.'),t('A hunter aims two missiles and they land at once.'),left,left.map((p,n)=>({at:p,label:n?t('Then this one'):t('Tap it')})),null,shots);}
-    if(mine)return L(D,t('Press Fire missiles, at the bottom of the screen.'),t('Shooting is free. It still gets its move after.'),[at],[{at,label:t('Now press Fire missiles, at the bottom')}],'aim',shots);
+    if(mine)return L(D,(shipActsNear()?t('Press Fire missiles, beside the drone.'):t('Press Fire missiles, at the bottom of the screen.')),t('Shooting is free. It still gets its move after.'),[at],(shipActsNear()?[]:[{at,label:t('Now press Fire missiles, at the bottom')}]),'aim',shots);
     return L(D,t('Tap your hunter.'),t('It was born with two missiles. Both players can see them.'),[at],[{at,label:t('Tap your hunter'),ring:1}],null,shots,ph.id);}
   if(wrecks.length&&ammoOf(ph)<shotsOf(ph)){const w=wrecks[0],go=[{a:at,b:w,kind:'move'}];
     if(mine)return L(D,t('Tap the marked wreck.'),t('A hunter takes one missile from each wreck it stands on.'),[w],[{at:w,label:t('Tap here')}],null,go);
@@ -7426,7 +7531,7 @@ function lessonCoachSiege(){const Ls=S.lesson,lit=new Set();
   Ls.made=true;const at=[ps.r,ps.c],sd=sel&&sel.id?S.drones.find(x=>x.id===sel.id):null,mine=sd&&sd.id===ps.id,ft=fireTargets(ps);
   if(ft.cmd&&!ft.guards.length){Ls.done=true;return lessonCoachSiege();} /* in a real game checkSiegeWin ends it here; a lesson goes on to its Finish button */
   if(ft.cmd){const g=ft.guards[0],ga=[g.r,g.c]; /* only if the game's own siege did not clear the guard */
-    if(mine)return L(D,t('Press Ram, at the bottom of the screen.'),t('A guard protects the Command drone. Ramming it costs the siege drone too.'),[at,ga],[{at,label:t('Now press Ram, at the bottom')}],'ram',[{a:at,b:ga,kind:'fire'}]);
+    if(mine)return L(D,(shipActsNear()?t('Press Ram, beside the drone.'):t('Press Ram, at the bottom of the screen.')),t('A guard protects the Command drone. Ramming it costs the siege drone too.'),[at,ga],(shipActsNear()?[]:[{at,label:t('Now press Ram, at the bottom')}]),'ram',[{a:at,b:ga,kind:'fire'}]);
     return L(D,t('Tap your siege drone.'),t('A guard is in the way.'),[at],[{at,label:t('Tap your siege drone')}]);}
   /* the next step is read from the board: of the squares it can move to, the one nearest the square beside the Command drone */
   const dist=(p,q)=>Math.max(Math.abs(p[0]-q[0]),Math.abs(p[1]-q[1]));let T=null,bd=99;
@@ -7486,7 +7591,7 @@ function lessonCoachField(){const Ls=S.lesson,lit=new Set();
     return L(D,t('Tap your bomb.'),t('Its fuse is lit. On the siege drone it will not go off.'),[ba],[{at:ba,label:t('Tap your bomb')},{at:xa,label:t('Your siege drone')}],null,go);}
   const mine=sd&&sd.id===x.id;
   if(mine&&mode==='field')return L(D,t('Tap the marked square.'),t('Any square you can see works. This one covers all three enemy drones.'),[P.t],[{at:P.t,label:t('Tap here')}]);
-  if(mine)return L(D,t('Press Place the field, at the bottom of the screen.'),t('Placing the field takes the turn.'),[xa],[{at:xa,label:t('Now press Place the field, at the bottom')}],'field');
+  if(mine)return L(D,(shipActsNear()?t('Press Place the field, beside the drone.'):t('Press Place the field, at the bottom of the screen.')),t('Placing the field takes the turn.'),[xa],(shipActsNear()?[]:[{at:xa,label:t('Now press Place the field, at the bottom')}]),'field');
   return L(D,t('Tap your siege drone.'),t('It carries the bomb now, so it can place a field.'),[xa],[{at:xa,label:t('Tap your siege drone')},{at:P.t,label:t('The field will go here')}]);}
 function lessonCoachGuard(){const Ls=S.lesson,lit=new Set();
   const L=(head,text,why,cells,calls,btn,arrows)=>{for(const c of cells||[])lit.add(key(c[0],c[1]));return {head,text,why,lit,calls:(calls||[]).map(k=>({...k})),btn,arrows:arrows||[],ring:0};};
@@ -7562,7 +7667,7 @@ function lessonCoachCommand(){const Ls=S.lesson,lit=new Set();
   const P=CMD_SIDE.R,D=t('Do'),mine=!!(sel&&sel.id===m.id),holeMine=S.own[key(P.hole[0],P.hole[1])]===YOU,pt=dronesOf(YOU).find(x=>x.kind==='T'&&x.id!==Ls.demoTur);
   if(Ls.done||pt||(holeMine&&same(at,HOME)&&!canTurret(YOU))){Ls.done=true;return L(t('Done'),t('Done. The Command drone claims the square it stands on, keeps your missiles, and turns 10 of them into a turret. Lose it and the game is lost, so keep a guard beside it.'),'',pt?[[pt.r,pt.c]]:[],pt&&!up(P.foe)?[{at:P.foe,label:t('Destroyed')}]:[]);}
   if(!holeMine){
-    if(same(at,P.hole))return mine?L(D,t('Press Claim this square, at the bottom of the screen.'),t('It claims only the square it stands on, and that takes the turn.'),[at],[{at,label:t('Now press Claim this square, at the bottom')}],'cclaim')
+    if(same(at,P.hole))return mine?L(D,(shipActsNear()?t('Press Claim this square, beside the drone.'):t('Press Claim this square, at the bottom of the screen.')),t('It claims only the square it stands on, and that takes the turn.'),[at],(shipActsNear()?[]:[{at,label:t('Now press Claim this square, at the bottom')}]),'cclaim')
       :L(D,t('Tap your Command drone.'),t('It stands on the gap. Now it can claim it.'),[at],[{at,label:t('Tap your Command drone')}]);
     const T=step(P.hole),go=[{a:at,b:T,kind:'move'}];
     return mine?L(D,t('Tap the marked square.'),t('It moves 1 square a turn.'),[T],[{at:T,label:t('Tap here')}],null,go)
@@ -7571,7 +7676,7 @@ function lessonCoachCommand(){const Ls=S.lesson,lit=new Set();
     return mine?L(D,t('Tap the marked square.'),t('Home, among its own land, is the safe place.'),[T],[{at:T,label:t('Tap here')}],null,go)
       :L(D,t('Tap your Command drone.'),t('Claimed. Now take it home.'),[at],[{at,label:t('Tap your Command drone')},{at:HOME,label:t('Home')}],null,go);}
   if(mine&&mode==='turret')return L(D,t('Tap the marked square.'),t('A turret goes on an empty square you own. Beside an enemy drone is best.'),[P.tur],[{at:P.tur,label:t('Tap here')}]); /* one blurb only here: with the scout named too, the two sat on top of each other */
-  if(mine)return L(D,t('Press Build a turret, at the bottom of the screen.'),t('Ten missiles from its stock pay for it.'),[at],[{at,label:t('Now press Build a turret, at the bottom')}],'turret');
+  if(mine)return L(D,(shipActsNear()?t('Press Build a turret, beside the drone.'):t('Press Build a turret, at the bottom of the screen.')),t('Ten missiles from its stock pay for it.'),[at],(shipActsNear()?[]:[{at,label:t('Now press Build a turret, at the bottom')}]),'turret');
   return L(D,t('Tap your Command drone.'),t('It holds enough missiles for a turret.'),[at],[{at,label:t('Tap your Command drone')},{at:P.tur,label:t('A turret could stand here')}]);}
 /* where the last thrown asteroid came down. A throw closes its own action, which moves the turn's events from S.ev into S.last.ev, so both are read */
 function lessonRockHit(){const e=[...((S.last&&S.last.ev)||[]),...(S.ev||[])].filter(x=>x.why==='rock').pop();return e&&e.at&&e.at[0]?e.at[0]:null;}
@@ -7597,7 +7702,8 @@ function lessonCoachAsteroid(){const Ls=S.lesson,lit=new Set();
   if(!Ls.made){const B=build(P,t('Swap these two'));return L(D,t('Swap the two marked stars.'),t('Two lines of 4 at once clear 8 stars, and 8 in one turn make the asteroids drift.'),B.cells,B.calls,null,B.arrows);}
   if(mode==='rock')return L(D,t('Tap the marked square: the middle of the 3 × 3.'),t('It lands on one of the nine squares, by chance.'),[P.aim],[{at:P.aim,label:t('Tap here')}]);
   return L(D,t('Press Throw an asteroid, at the bottom of the screen.'),t('The asteroids drifted, and one rolled over the enemy scout. Now throw one.'),up(P.victim)?[]:[P.victim],up(P.victim)?[]:[{at:P.victim,label:t('Rolled over: destroyed')}],'rock');}
-function lessonCoach(){if(!S||!S.lesson)return null;if(S.lesson.id==='stage1')return stage1Coach();if(S.lesson.id==='asteroid')return lessonCoachAsteroid();if(S.lesson.id==='command')return lessonCoachCommand();if(S.lesson.id==='raider')return lessonCoachRaider();if(S.lesson.id==='guard')return lessonCoachGuard();if(S.lesson.id==='bomb')return lessonCoachBomb();if(S.lesson.id==='field')return lessonCoachField();if(S.lesson.id==='warp')return lessonCoachWarp();if(S.lesson.id==='hunter')return lessonCoachHunter();if(S.lesson.id==='siege')return lessonCoachSiege();const Ls=S.lesson,lit=new Set();
+function lessonCoach(){return shipMenuAsk(lessonCoach0());}
+function lessonCoach0(){if(!S||!S.lesson)return null;if(S.lesson.id==='stage1')return stage1Coach();if(S.lesson.id==='asteroid')return lessonCoachAsteroid();if(S.lesson.id==='command')return lessonCoachCommand();if(S.lesson.id==='raider')return lessonCoachRaider();if(S.lesson.id==='guard')return lessonCoachGuard();if(S.lesson.id==='bomb')return lessonCoachBomb();if(S.lesson.id==='field')return lessonCoachField();if(S.lesson.id==='warp')return lessonCoachWarp();if(S.lesson.id==='hunter')return lessonCoachHunter();if(S.lesson.id==='siege')return lessonCoachSiege();const Ls=S.lesson,lit=new Set();
   /* v1.104.0 (user: more explanation, "wrote in blurbs and arrows", "like you are explaining this to a busy adult with stuff going on and half
      paying attention"). The telling is on the board now: one or two short blurbs a step, each with an arrow to the very thing it is about (the
      stars, the Command drone, the missile on the scout's corner, the land). The panel above says the same in one plain sentence.
@@ -7634,14 +7740,14 @@ function lessonCoach(){if(!S||!S.lesson)return null;if(S.lesson.id==='stage1')re
       :L(D,t('Tap your scout.'),t('It needs a missile. Missiles sit on the Command drone.'),[at],[tap,{at:CMD,label:kept}],null,go);}
   if(foeUp){const shot=[{a:at,b:P.foe,kind:'fire'}];
     if(mode==='aim'&&mine)return L(D,t('Tap the enemy scout.'),t('One missile, one drone gone.'),[P.foe],[{at:P.foe,label:t('Tap it to shoot')}],null,shot);
-    if(mine)return L(D,t('Press Fire missile, at the bottom of the screen.'),t('Shooting is free. You still get your move after.'),[at],[{at,label:t('Now press Fire missile, at the bottom')}],'aim',shot);
+    if(mine)return L(D,(shipActsNear()?t('Press Fire missile, beside the drone.'):t('Press Fire missile, at the bottom of the screen.')),t('Shooting is free. You still get your move after.'),[at],(shipActsNear()?[]:[{at,label:t('Now press Fire missile, at the bottom')}]),'aim',shot);
     return L(D,t('It is loaded. Tap it.'),t('That enemy scout came to take your land. Shoot it first.'),[at],[{at,label:t('Locked and loaded. Tap it.'),ring:1},{at:P.foe,label:t('Enemy scout')}],null,shot,sc.id);}
   const second=sc.claims<2,T=second?P.up2:P.up; /* first claim from one spot, the second from the next */
   if(!(sc.r===T[0]&&sc.c===T[1])){const go=[{a:at,b:T,kind:'move'}];
     if(mine)return L(D,t('Tap the marked square.'),second?t('More land nobody owns lies beyond it.'):t('Stand on land nobody owns.'),[T],[{at:T,label:t('Tap here')}],null,go);
     return second?L(D,t('One claim used, one left. Tap your scout.'),t('A scout carries two loads of settlers, one in each half of its hull.'),[at],[{at,label:t('One half empty. One load of settlers left.')},{at:T,label:t('More open land beyond')}],null,go)
       :L(D,t('Tap your scout.'),t('Now go take some land.'),[at],[tap,{at:T,label:t('Land nobody owns')}],null,go);}
-  return mine?L(D,t('Press Claim, at the bottom of the screen.'),second?t('That lands the second load of settlers.'):t('The 3 × 3 around the scout becomes yours.'),ringOf(at),[{at,label:t('Now press Claim, at the bottom')}],'claim')
+  return mine?L(D,(shipActsNear()?t('Press Claim, beside the drone.'):t('Press Claim, at the bottom of the screen.')),second?t('That lands the second load of settlers.'):t('The 3 × 3 around the scout becomes yours.'),ringOf(at),(shipActsNear()?[]:[{at,label:t('Now press Claim, at the bottom')}]),'claim')
     :L(D,t('Tap your scout.'),second?t('One more claim and it has done its work.'):t('Claiming land is how you win.'),ringOf(at),[tap]);}
 /* v1.103.1 (user: "the words are on top of the moves, I think you will need to use longer arrows to show moves"). The coached game's word
    bubbles sit right above the square they name, which in a lesson is the other half of the move. Here a move is an arrow drawn on the board
@@ -7699,7 +7805,7 @@ function lessonGuide(){const g=$('guide'),c=lessonCoach();if(!c){g.hidden=true;r
     mkb('lessonFin',nx?'lessonFin':'primary lessonFin',t('Finish lesson'),()=>{lessonLeave();showCover();});}}
 function lessonLock(on){document.body.classList.toggle('lwatch',!!on);}
 const lessonNap=ms=>new Promise(r=>setTimeout(r,ms));
-async function lessonPress(a){const bt=$('acts').querySelector('button[data-a="'+a+'"]');if(bt){bt.classList.add('lpress');await lessonNap(480);}}
+async function lessonPress(a){shipMenuOpen();const bt=$('acts').querySelector('button[data-a="'+a+'"]');if(bt){bt.classList.add('lpress');await lessonNap(480);}}
 async function lessonDemoWarp(){const gid=S.gid,P=WARP_SIDE.L;const here=()=>S&&S.lesson&&S.gid===gid&&S.lesson.phase==='watch';
   const say=async(w,ms)=>{S.lesson.w=w;renderAll();await lessonNap(ms);};
   lessonLock(true);
@@ -7833,7 +7939,7 @@ async function lessonDemo(){if(S.lesson.id==='stage1')return stage1Begin(); /* v
     const foe=droneAt(P.foe[0],P.foe[1]);
     /* v1.104.2 (user: "this is the very first lesson so lets have an arrow point down to the fire missile button and claim the space button"): the
        scout is selected, so the real button is in the bar with the arrow on it; a pause; the button is seen to be pressed; then the thing happens. */
-    const press=async a=>{const bt=$('acts').querySelector('button[data-a="'+a+'"]');if(bt){bt.classList.add('lpress');await lessonNap(480);}};
+    const press=async a=>{shipMenuOpen();const bt=$('acts').querySelector('button[data-a="'+a+'"]');if(bt){bt.classList.add('lpress');await lessonNap(480);}};
     if(canShoot(sc)&&foe){await say(3,3000);if(!here())return;sel={id:sc.id};mode=null;await say(4,3800);if(!here())return;await press('aim');if(!here())return;await humanShots(sc,[{r:P.foe[0],c:P.foe[1]}]);sel=null;if(!here())return;}
     await say(5,2600);if(!here())return;await humanMove(sc,P.up[0],P.up[1]);if(!here())return;
     sel={id:sc.id};mode=null;await say(6,3600);if(!here())return;await press('claim');if(!here())return;await humanClaim(sc);sel=null;if(!here())return;
@@ -7925,7 +8031,7 @@ function stage1Coach(){var Ls=S.lesson,lit=new Set();
   var step=function(x){var T=null,bd=1e9;targets(x).forEach(function(v,k){if(v!=='move')return;var p=rc(k),sc=dist(p,CMD)*10+(g?dist(p,[g.r,g.c]):0)+Math.abs(p[1]-x.c)*.1;if(sc<bd){bd=sc;T=p;}});return T;};
   if(Ls.step==='ram'&&g){var rdy=xs.filter(function(x){return !!shieldedBy(x);});
     if(rdy.length){var rx=mine&&shieldedBy(mine)?mine:rdy[0],ra=[rx.r,rx.c],gq=[g.r,g.c];
-      if(mine&&mine.id===rx.id)return L(D,t('Press Ram, at the bottom of the screen.'),t('A guard protects the Command drone. Ramming it costs the siege drone too.'),[ra,gq],[{at:ra,label:t('Now press Ram, at the bottom')}],'ram',[{a:ra,b:gq,kind:'fire'}]);
+      if(mine&&mine.id===rx.id)return L(D,(shipActsNear()?t('Press Ram, beside the drone.'):t('Press Ram, at the bottom of the screen.')),t('A guard protects the Command drone. Ramming it costs the siege drone too.'),[ra,gq],(shipActsNear()?[]:[{at:ra,label:t('Now press Ram, at the bottom')}]),'ram',[{a:ra,b:gq,kind:'fire'}]);
       return L(D,t('Tap your siege drone.'),t('A guard is in the way.'),[ra],[{at:ra,label:t('Tap your siege drone')}]);}}
   var x=mine||near,at=[x.r,x.c],T=step(x),go=T?[{a:at,b:T,kind:'move'}]:[],last=T&&dist(T,CMD)<=1;
   if(mine)return L(D,t('Tap the marked square.'),Ls.step==='ram'?(last?t('Next to the Command drone it can ram the guard.'):t('One square a turn. Slow, and hard to stop.')):(last&&Ls.step==='take'?t('Next to the Command drone, with no guard beside it, it wins the game.'):t('One square a turn. Slow, and hard to stop.')),T?[T]:[],T?[{at:T,label:t('Tap here')}]:[],null,go);
